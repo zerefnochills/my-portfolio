@@ -1,0 +1,299 @@
+/* ==========================================================
+   DOODLE STUDIO: MANGA INK RESTYLE (laptop, tablet, Android)
+   Loaded after doodle.html's inline <style>.
+   ========================================================== */
+
+html:not([data-theme]),
+[data-theme="parchment"] {
+  --paper: #f6f1e7;
+  --paper-card: #fffcf5;
+  --paper-sticky: rgba(255, 252, 245, 0.98);
+}
+
+body {
+  background-image: none;
+}
+
+/* Screentone in the corners, behind everything */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--ink) 1.05px, transparent 1.45px) 0 0 / 11px 11px;
+  opacity: 0.1;
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 0, transparent 38%);
+  mask-image: radial-gradient(circle at 100% 100%, #000 0, transparent 38%);
+}
+
+/* ---------- Header ---------- */
+header.studio-header {
+  background: var(--paper-card);
+  border-bottom: 3px solid var(--ink);
+  box-shadow: 0 4px 0 var(--accent);
+}
+
+.studio-title {
+  font-family: var(--font-spicy);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  font-size: 1.7rem;
+}
+
+.studio-title span {
+  color: var(--accent);
+}
+
+.back-btn,
+.tool-btn {
+  border-radius: 6px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-chewy);
+  font-size: 1.05rem;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.back-btn:hover,
+.tool-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--paper-card);
+}
+
+.back-btn:active,
+.tool-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.tool-btn:disabled {
+  box-shadow: none;
+  border-style: dashed;
+}
+
+.tool-btn.primary {
+  background: var(--accent);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.tool-btn.primary:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+/* ---------- Toolbox ---------- */
+.toolbox {
+  background: var(--paper-card);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* Section titles become narration boxes */
+.tool-section-title {
+  border-bottom: none;
+  margin-bottom: 10px;
+}
+
+.tool-section-title > span:first-child {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper-card);
+  font-family: var(--font-spicy);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  transform: skewX(-8deg);
+}
+
+.brush-card,
+.pattern-btn,
+.stamp-btn {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper-card);
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.brush-card:hover,
+.pattern-btn:hover,
+.stamp-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.brush-card.active,
+.pattern-btn.active,
+.stamp-btn.active {
+  background: var(--ink);
+  color: var(--paper-card);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+.palette-pill {
+  border-radius: 4px;
+  font-family: var(--font-chewy);
+}
+
+.palette-pill.active {
+  background: var(--accent);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.swatch-btn.active {
+  box-shadow: 0 0 0 3px var(--paper-card), 0 0 0 5.5px var(--accent);
+}
+
+.custom-range,
+input[type=range].mob-range {
+  accent-color: var(--accent);
+}
+
+/* ---------- Canvas: a manga panel ---------- */
+.canvas-card {
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.canvas-status-bar {
+  border-top: 2px solid var(--ink);
+  background: var(--paper-card);
+  font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Tablets & small laptops (769–1100px) ---------- */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .toolbox {
+    width: 270px;
+    min-width: 270px;
+  }
+
+  .studio-title { font-size: 1.35rem; }
+  .header-actions { gap: 6px; }
+  .tool-btn { padding: 4px 9px; font-size: 0.95rem; }
+}
+
+/* ---------- Phones / Android (≤768px) ---------- */
+@media (max-width: 768px) {
+  header.studio-header {
+    box-shadow: 0 3px 0 var(--accent);
+  }
+
+  .studio-title { font-size: 1.15rem !important; }
+
+  .back-btn {
+    box-shadow: 2px 2px 0 var(--ink);
+    font-size: 0.9rem;
+  }
+
+  .studio-container {
+    padding: 10px 10px 0;
+  }
+
+  .canvas-card {
+    box-shadow: 4px 4px 0 var(--ink);
+    border-width: 2.5px;
+  }
+
+  /* Keyboard shortcuts mean nothing on a phone */
+  .canvas-status-bar span:last-child { display: none; }
+
+  /* Ink-black bottom toolbar */
+  .mobile-toolbar {
+    background: #0b0b0d;
+    border-top: 3px solid var(--accent);
+    box-shadow: none;
+    height: 60px;
+    padding: 0 6px env(safe-area-inset-bottom, 0px);
+  }
+
+  .mob-tool-btn {
+    color: #f4f4f5;
+    font-family: var(--font-chewy);
+    font-size: 0.68rem;
+    border-radius: 6px;
+  }
+
+  .mob-tool-btn .mob-icon {
+    filter: grayscale(0.2);
+  }
+
+  .mob-tool-btn.active,
+  .mob-tool-btn:active {
+    background: #f4f4f5;
+    color: #0b0b0d;
+    border-color: #f4f4f5;
+  }
+
+  .mob-tool-btn:disabled { opacity: 0.4; }
+
+  .mob-tool-btn.accent-btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    border-radius: 6px;
+  }
+
+  .mob-color-swatch {
+    border-color: #f4f4f5;
+    box-shadow: 0 0 0 2px #0b0b0d, 0 0 0 4px var(--accent);
+  }
+
+  /* Tools sheet sits above the 60px bar, with a grab handle */
+  .mobile-settings-panel {
+    bottom: 60px;
+    border: 3px solid var(--ink);
+    border-bottom: none;
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -6px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .mobile-settings-panel::before {
+    content: "";
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--ink-faint);
+    margin: 8px auto 0;
+    flex-shrink: 0;
+  }
+
+  .mob-panel-title {
+    font-family: var(--font-spicy);
+    font-weight: 400;
+  }
+
+  .mob-brush-card,
+  .mob-pattern-btn,
+  .mob-stamp {
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .mob-brush-card.active,
+  .mob-pattern-btn.active,
+  .mob-stamp.active {
+    background: var(--ink);
+    color: var(--paper-card);
+    box-shadow: 2px 2px 0 var(--accent);
+  }
+
+  .mob-palette-pill.active {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .studio-container {
+    height: calc(100vh - 48px - 60px);
+    height: calc(100dvh - 48px - 60px);
+  }
+}

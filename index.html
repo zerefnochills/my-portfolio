@@ -8,10 +8,17 @@
     content="A hand-crafted developer and designer portfolio sketched in ink and paper with interactive doodles, live projects, and playful animations.">
   <meta name="theme-color" content="#fcf3c6">
   <!-- OpenGraph / Social Metadata -->
-  <meta property="og:title" content="Portfolio &amp; Digital Sketchbook">
+  <meta property="og:title" content="Deepak Pandey – Founder @ Synapse Calyx | Portfolio">
   <meta property="og:description"
     content="A hand-crafted developer and designer portfolio sketched in ink and paper with sound effects and digital sketchbook studio.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zerefnochills.vercel.app/">
+  <meta property="og:image" content="https://zerefnochills.vercel.app/images/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zerefnochills.vercel.app/images/og-preview.jpg">
+  <link rel="canonical" href="https://zerefnochills.vercel.app/">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="images/avatar-seal.png">
@@ -26,6 +33,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <link rel="stylesheet" href="css/polish.css">
   <link rel="stylesheet" href="css/page-transition.css">
+  <link rel="stylesheet" href="css/manga.css">
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -42,9 +50,9 @@
       }
     })();
   </script>
-<script>(function(){try{var t=localStorage.getItem("portfolio_theme")||"parchment";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","parchment");}})();</script></head>
+<script>document.documentElement.setAttribute("data-theme","parchment");try{localStorage.removeItem("portfolio_theme")}catch(e){}</script></head>
 
-<body class="zoro-cursor-active">
+<body>
 
   <!-- CINEMATIC SHUTTER CURTAIN TRANSITION -->
   <div class="page-curtain-transition" id="pageCurtainTransition" aria-hidden="true">
@@ -70,67 +78,28 @@
     </filter>
   </svg>
 
-  <!-- Interactive Coffee Cup Stain -->
-  <div class="coffee-stain" id="coffeeStain" title="Click for fresh tea drops!"
-    aria-label="Interactive coffee cup stain"></div>
-
-  <!-- FLOATING LEFT IRL & INSIGHTS RIBBON BUTTON (ABOVE SKETCHBOOK) -->
-  <button class="irl-ribbon-btn" id="irlRibbonBtn" type="button" aria-label="Open IRL & Personal Insights Board"
-    title="Click to open IRL & Personal Insights (half screen)">
-    <div class="ribbon-crease" aria-hidden="true"></div>
-    <div class="ribbon-content">
-      <div class="ribbon-icon-wrap">
-        <svg class="doodle ribbon-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-          <line x1="16" y1="13" x2="8" y2="13"></line>
-          <line x1="16" y1="17" x2="8" y2="17"></line>
-          <polyline points="10 9 9 9 8 9"></polyline>
-        </svg>
-        <span class="ribbon-text">IRL &bull; Insights</span>
+  <!-- LOADER: manga title page -->
+  <div id="loader" role="status" aria-label="Loading portfolio">
+    <div class="mg-loader-lines" aria-hidden="true"></div>
+    <div class="mg-loader-card">
+      <div class="mg-loader-top">
+        <span class="mg-loader-kicker">VOL.01 · THE PORTFOLIO</span>
+        <button class="hat-wrapper mg-seal" id="hatClicker" type="button" title="Stamp the seal" aria-label="Stamp the seal">DP</button>
       </div>
-      <span class="ribbon-fold-hint">open paper ⮞</span>
-    </div>
-  </button>
-
-  <!-- FLOATING LEFT SKETCHBOOK RIBBON BUTTON -->
-  <button class="sketchbook-ribbon-btn" id="sketchbookRibbonBtn" type="button"
-    aria-label="Open Digital Sketchbook Studio" title="Open Digital Sketchbook (Turn Page)">
-    <div class="ribbon-crease" aria-hidden="true"></div>
-    <div class="ribbon-content">
-      <div class="ribbon-icon-wrap">
-        <svg class="doodle ribbon-quill" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
-          <path d="M26 4 C24 10 16 16 6 26" stroke-width="2.4" />
-          <path d="M26 4 C18 4 12 12 10 20" stroke-width="2" />
-          <path d="M6 26 L10 27 L11 23 Z" fill="var(--ink)" />
-          <circle cx="25" cy="5" r="1.5" fill="var(--accent)" />
-        </svg>
-        <span class="ribbon-text">Doodle Studio</span>
+      <div class="mg-loader-name" aria-hidden="true">DEEPAK<br><span>PANDEY</span></div>
+      <div class="mg-bubble">
+        <div class="quote" id="q">“As long as I live, there are infinite chances.”</div>
+        <div class="by" id="by">— Monkey D. Luffy</div>
       </div>
-      <span class="ribbon-fold-hint">turn page ⮞</span>
-    </div>
-  </button>
-
-  <!-- LOADER -->
-  <div id="loader" role="status" aria-label="Loading sketchpad portfolio">
-    <div>
-      <div class="hat-wrapper" id="hatClicker" title="Click Luffy's straw hat!">
-        <svg class="doodle hat" viewBox="0 0 200 120" aria-hidden="true">
-          <path pathLength="1" d="M10 80C10 60 60 52 100 52S190 60 190 80 140 108 100 108 10 100 10 80Z" />
-          <path pathLength="1" d="M55 62C52 14 148 14 145 62" />
-          <path pathLength="1" d="M57 50C90 60 110 60 143 50" />
-          <path pathLength="1" d="M56 58C90 68 110 68 144 58" />
-          <path pathLength="1" d="M20 66L6 50M180 66L194 50M100 14L100 2M70 20L62 8M130 20L138 8" />
+      <div class="mg-loader-foot">
+        <svg class="mg-loader-bar" id="bar" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
+          <path class="mg-bar-base" d="M4 13C70 7 150 17 316 11" />
+          <path class="mg-bar-ink" pathLength="1" d="M4 13C70 7 150 17 316 11" />
         </svg>
+        <div class="pct" id="pct">0%</div>
       </div>
-      <div class="quote write" id="q" style="--t:1.8s">“As long as I live, there are infinite chances.”</div>
-      <div class="by ink" id="by">— Monkey D. Luffy</div>
-      <svg class="doodle bar" id="bar" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
-        <path pathLength="1" d="M4 12C30 2 50 22 80 12S130 2 160 12 210 22 240 12 290 4 316 12" />
-      </svg>
-      <div class="pct" id="pct">0%</div>
-      <button class="skip-loader-btn" id="skipLoaderBtn" type="button" aria-label="Skip introductory loading animation">
-        <span>Skip Intro ⮞</span>
+      <button class="skip-loader-btn" id="skipLoaderBtn" type="button" aria-label="Skip intro">
+        <span>Skip ➜</span>
       </button>
     </div>
   </div>
@@ -159,92 +128,15 @@
           <li><a class="nav-link" href="#work" data-section="work"><span>work</span></a></li>
           <li><a class="nav-link" href="#journey" data-section="journey"><span>journey</span></a></li>
           <li><a class="nav-link" href="#skills" data-section="skills"><span>skills</span></a></li>
-          <li><a class="nav-link" href="#hall-of-fame" data-section="hall-of-fame"><span>fame</span></a></li>
+          <li><a class="nav-link" href="#hall-of-fame" data-section="hall-of-fame"><span>awards</span></a></li>
           <li><a class="nav-link" href="#contact" data-section="contact"><span>contact</span></a></li>
         </ul>
 
-        <!-- Tactile Toolbar Controls with Descriptive Tooltips -->
-        <div class="controls-bar" style="position:relative">
-          <button class="control-btn" id="soundToggle" type="button"
-            title="Toggle sound effects: tactual paper rustles & ocean audio"
-            aria-label="Toggle sound effects">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" width="16" height="16" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path id="soundWave1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              <path id="soundWave2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-            </svg>
-            <span id="soundLabel">sound off</span>
-          </button>
-
-          <button class="control-btn active" id="cursorToggle" type="button"
-            title="Toggle Zoro's legendary Enma katana custom cursor"
-            aria-label="Toggle Zoro custom cursor">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="14.5" y1="17.5" x2="3" y2="6"></line>
-              <path d="M14 6l7 7"></path>
-              <path d="M19 1l4 4"></path>
-            </svg>
-            <span id="cursorLabel">zoro</span>
-          </button>
-
-          <button class="control-btn" id="themeBtn" type="button"
-            title="Select ink & parchment theme (Crimson White, Obsidian, Manga Noir, Bloodline)"
-            aria-label="Choose ink theme">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-            </svg>
-            <span>ink</span>
-          </button>
-
-          <div class="theme-picker-menu" id="themeMenu" role="menu" aria-label="Theme selection menu">
-            <button class="theme-opt" data-theme-val="parchment" type="button"><span class="color-dot"
-                style="background:#dc2626"></span> Crimson White</button>
-            <button class="theme-opt" data-theme-val="sepia" type="button"><span class="color-dot"
-                style="background:#ef4444"></span> Obsidian Red</button>
-            <button class="theme-opt" data-theme-val="botanical" type="button"><span class="color-dot"
-                style="background:#b91c1c"></span> Manga Noir</button>
-            <button class="theme-opt" data-theme-val="blueprint" type="button"><span class="color-dot"
-                style="background:#f43f5e"></span> Bloodline Dark</button>
-          </div>
-        </div>
       </nav>
     </header>
 
-    <!-- MARGIN DOODLES (Visible on wide screens) -->
-    <svg class="doodle draw side" style="top:26%;left:-110px;width:70px" viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M20 3L24 15L37 15L27 23L31 36L20 28L9 36L13 23L3 15L16 15Z" />
-    </svg>
-    <svg class="doodle draw side" style="top:44%;right:-115px;width:75px" viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M20 20C20 14 28 14 28 20S16 30 14 20 22 6 32 14 36 34 18 36 2 22 8 10" />
-    </svg>
-    <svg class="doodle draw side" style="top:62%;left:-120px;width:75px" viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M20 38L20 20M20 28Q10 26 9 20Q16 20 20 28M20 14a6 6 0 1 0 .1 0M14 12Q8 6 14 4M26 12Q32 6 26 4" />
-    </svg>
-    <svg class="doodle draw side" style="top:80%;right:-110px;width:75px" viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M4 30C14 4 30 4 36 24M28 22L36 25L38 15" />
-    </svg>
-
     <!-- HERO SECTION -->
     <header class="hero" id="top">
-      <!-- Faint Scattered Background Doodles (Subtle Hand-Drawn Depth) -->
-      <div class="hero-bg-doodles" aria-hidden="true">
-        <svg class="hero-bg-doodle hero-bg-star-1" viewBox="0 0 32 32">
-          <path d="M16 2 L20 12 L30 14 L22 22 L24 32 L16 26 L8 32 L10 22 L2 14 L12 12 Z" />
-        </svg>
-        <svg class="hero-bg-doodle hero-bg-squiggle-1" viewBox="0 0 60 20">
-          <path d="M4 10 Q16 2 28 10 T52 10" />
-        </svg>
-        <svg class="hero-bg-doodle hero-bg-arrow-1" viewBox="0 0 40 40">
-          <path d="M8 32 L32 8 M32 8 L20 8 M32 8 L32 20" />
-        </svg>
-        <svg class="hero-bg-doodle hero-bg-star-2" viewBox="0 0 24 24">
-          <path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" />
-        </svg>
-      </div>
-
       <!-- Hero Content Row: Balanced Columns -->
       <div class="hero-content-row">
         <div class="hero-left-col">
@@ -273,21 +165,6 @@
             </a>
           </div>
 
-          <!-- Captain's Secret Stash Discovery Button (Bold Red Button with Strawhat) -->
-          <div class="captain-stash-wrap">
-            <a href="stash-trial.html" class="treasure-chest-widget" id="treasureChestBtn"
-              title="Click to embark on the Captain's Trial &amp; unlock secret treasure stash!">
-              <span class="stash-inline-strawhat" aria-hidden="true">
-                <svg viewBox="0 0 120 70" width="28" height="17" class="strawhat-svg">
-                  <path d="M34 40 C32 14 88 14 86 40 Z" fill="#dc2626" stroke="var(--ink, #111)" stroke-width="3" stroke-linejoin="round" />
-                  <path d="M33 34 C48 40 72 40 87 34 L88 39 C72 45 48 45 32 39 Z" fill="#18181b" stroke="var(--ink, #111)" stroke-width="2.2" stroke-linejoin="round" />
-                  <path d="M8 46 C8 32 34 30 60 30 C86 30 112 32 112 46 C96 58 78 60 60 60 C42 60 24 58 8 46 Z" fill="#ef4444" stroke="var(--ink, #111)" stroke-width="3" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <span class="chest-icon">✦</span>
-              <span>Unlock Captain's Secret Stash &rarr;</span>
-            </a>
-          </div>
         </div>
 
       <!-- Clean Straight Hero Portrait Frame -->
@@ -301,12 +178,6 @@
     <!-- Compact Hero Bottom Bar: Stats Row & Animated Scroll Hint -->
     <div class="hero-bottom-bar" role="region" aria-label="Quick Highlights &amp; Navigation">
       <div class="hero-stats-row">
-        <span class="hero-stat-pill live-viewer-pill" id="liveViewerPill" title="Live active voyagers on site · Powered by Vercel Analytics" role="status" aria-live="polite">
-          <span class="live-pulse-dot" aria-hidden="true"></span>
-          <strong class="stat-num live-viewer-count" id="liveViewerCount">1</strong>
-          <span class="live-viewer-label">online</span>
-        </span>
-        <span class="hero-stat-sep" aria-hidden="true">&middot;</span>
         <span class="hero-stat-pill"><strong class="stat-num">3+ yrs</strong> experience</span>
         <span class="hero-stat-sep" aria-hidden="true">&middot;</span>
         <span class="hero-stat-pill"><strong class="stat-num">10+</strong> projects</span>
@@ -322,304 +193,58 @@
     </div>
   </header>
 
-    <!-- DIVIDER -->
-    <div class="nautical-divider">
-      <!-- Sailing Ship Silhouette Doodle -->
-      <div class="sailing-ship-doodle" aria-hidden="true">
-        <svg viewBox="0 0 50 36" width="38" height="28" class="doodle">
-          <!-- Ship Hull -->
-          <path d="M6 24 C14 30 36 30 44 24 L40 20 L10 20 Z" fill="#dc2626" stroke="var(--ink)" stroke-width="1.8" />
-          <!-- Mast & Sails -->
-          <line x1="25" y1="6" x2="25" y2="20" stroke="var(--ink)" stroke-width="2" />
-          <path d="M25 6 Q35 12 25 18" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" />
-          <path d="M25 8 Q15 13 25 18" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" />
-          <!-- Straw Hat Jolly Roger Flag on Top -->
-          <path d="M25 6 L32 4 L25 2" fill="#ef4444" stroke="var(--ink)" stroke-width="1.2" />
-        </svg>
-      </div>
-      <svg class="doodle draw" style="width:100%;height:14px;display:block" viewBox="0 0 600 14"
-        preserveAspectRatio="none" aria-hidden="true">
-        <path d="M2 8C50 0 100 14 150 7S250 1 300 8 400 14 450 7 550 1 598 8" />
-      </svg>
-    </div>
-
     <!-- ABOUT SECTION: CAPTAIN'S LOGBOOK & MANIFESTO -->
     <section class="about-container" id="about">
-      <!-- Top Infinite Looping Ticker Tape (Inspired by Image 3) -->
-      <div class="skills-ticker-tape skills-ticker-wrap skills-ticker-track skills-ticker skills-strip"
-        aria-label="Animated loop of core software, languages, and frameworks">
-        <div class="skills-ticker-loop-track">
-          <div class="ticker-content-loop">
-
-            <span class="ticker-pill">
-              <i class="devicon-typescript-plain colored"></i>
-              <span>TYPESCRIPT</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-react-original colored"></i>
-              <span>REACT</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-nextjs-plain"></i>
-              <span>NEXT.JS</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-python-plain colored"></i>
-              <span>PYTHON</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-nodejs-plain colored"></i>
-              <span>NODE.JS</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-postgresql-plain colored"></i>
-              <span>POSTGRESQL</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-docker-plain colored"></i>
-              <span>DOCKER</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
-              <span>AWS</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-tailwindcss-plain colored"></i>
-              <span>TAILWIND CSS</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-threejs-original"></i>
-              <span>SYNAPSE CALYX</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-fastapi-plain colored"></i>
-              <span>FASTAPI</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-prisma-original"></i>
-              <span>PRISMA</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-redis-plain colored"></i>
-              <span>REDIS</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-figma-plain colored"></i>
-              <span>FIGMA</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-git-plain colored"></i>
-              <span>CLUSTER COMMUNITY | GU</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-github-original"></i>
-              <span>GIT & GITHUB</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-blender-original colored"></i>
-              <span>BLENDER 3D</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-pytorch-original colored"></i>
-              <span>PYTORCH</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-linux-plain"></i>
-              <span>RALPH CO. TECH LEAD</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
+      <!-- Manga ink tape: two crossing bands (replaces the running-guy ticker) -->
+      <div class="ink-tape-cross" aria-label="Core stack and focus areas">
+        <div class="ink-tape ink-tape-back" aria-hidden="true">
+          <div class="ink-tape-track ink-tape-reverse">
+            <div class="ink-tape-group">
+              <span class="ink-word outline">FULL-STACK</span><span class="ink-sfx">ドン!</span>
+              <span class="ink-word outline">FOUNDER</span><span class="ink-sfx">ゴゴゴ</span>
+              <span class="ink-word outline">CREATIVE CODE</span><span class="ink-sfx">ドン!</span>
+              <span class="ink-word outline">DESIGN × ENGINEERING</span><span class="ink-sfx">ゴゴゴ</span>
+            </div>
+            <div class="ink-tape-group">
+              <span class="ink-word outline">FULL-STACK</span><span class="ink-sfx">ドン!</span>
+              <span class="ink-word outline">FOUNDER</span><span class="ink-sfx">ゴゴゴ</span>
+              <span class="ink-word outline">CREATIVE CODE</span><span class="ink-sfx">ドン!</span>
+              <span class="ink-word outline">DESIGN × ENGINEERING</span><span class="ink-sfx">ゴゴゴ</span>
+            </div>
           </div>
-          <div class="ticker-content-loop" aria-hidden="true">
-
-            <span class="ticker-pill">
-              <i class="devicon-typescript-plain colored"></i>
-              <span>TYPESCRIPT</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-react-original colored"></i>
-              <span>REACT</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-nextjs-plain"></i>
-              <span>NEXT.JS</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-python-plain colored"></i>
-              <span>PYTHON</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-nodejs-plain colored"></i>
-              <span>NODE.JS</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-postgresql-plain colored"></i>
-              <span>POSTGRESQL</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-docker-plain colored"></i>
-              <span>DOCKER</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
-              <span>AWS</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-tailwindcss-plain colored"></i>
-              <span>TAILWIND CSS</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-threejs-original"></i>
-              <span>SYNAPSE CALYX</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-fastapi-plain colored"></i>
-              <span>FASTAPI</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-prisma-original"></i>
-              <span>PRISMA</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-redis-plain colored"></i>
-              <span>REDIS</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-figma-plain colored"></i>
-              <span>FIGMA</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-git-plain colored"></i>
-              <span>CLUSTER COMMUNITY | GU</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-github-original"></i>
-              <span>GIT & GITHUB</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-blender-original colored"></i>
-              <span>BLENDER 3D</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-pytorch-original colored"></i>
-              <span>PYTORCH</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
-            <span class="ticker-pill">
-              <i class="devicon-linux-plain"></i>
-              <span>RALPH CO. TECH LEAD</span>
-            </span>
-            <span class="ticker-runner" aria-hidden="true"><img src="images/running-guy.png"
-                alt="Running Anime Character" class="runner-sprite" width="46" height="46"></span>
-
+        </div>
+        <div class="skills-ticker-tape ink-tape ink-tape-front">
+          <div class="ink-tape-track">
+            <div class="ink-tape-group">
+              <span class="ink-word">TypeScript</span><span class="ink-burst" aria-hidden="true"></span>
+              <span class="ink-word">React</span><span class="ink-burst" aria-hidden="true"></span>
+              <span class="ink-word">Next.js</span><span class="ink-burst" aria-hidden="true"></span>
+              <span class="ink-word">Python</span><span class="ink-burst" aria-hidden="true"></span>
+              <span class="ink-word">Node.js</span><span class="ink-burst" aria-hidden="true"></span>
+              <span class="ink-word">PostgreSQL</span><span class="ink-burst" aria-hidden="true"></span>
+              <span class="ink-word">Docker</span><span class="ink-burst" aria-hidden="true"></span>
+              <span class="ink-word">AWS</span><span class="ink-burst" aria-hidden="true"></span>
+              <span class="ink-word">FastAPI</span><span class="ink-burst" aria-hidden="true"></span>
+              <span class="ink-word">Redis</span><span class="ink-burst" aria-hidden="true"></span>
+              <span class="ink-word">Figma</span><span class="ink-burst" aria-hidden="true"></span>
+              <span class="ink-word">Blender</span><span class="ink-burst" aria-hidden="true"></span>
+              <span class="ink-word">PyTorch</span><span class="ink-burst" aria-hidden="true"></span>
+            </div>
+            <div class="ink-tape-group" aria-hidden="true">
+              <span class="ink-word">TypeScript</span><span class="ink-burst"></span>
+              <span class="ink-word">React</span><span class="ink-burst"></span>
+              <span class="ink-word">Next.js</span><span class="ink-burst"></span>
+              <span class="ink-word">Python</span><span class="ink-burst"></span>
+              <span class="ink-word">Node.js</span><span class="ink-burst"></span>
+              <span class="ink-word">PostgreSQL</span><span class="ink-burst"></span>
+              <span class="ink-word">Docker</span><span class="ink-burst"></span>
+              <span class="ink-word">AWS</span><span class="ink-burst"></span>
+              <span class="ink-word">FastAPI</span><span class="ink-burst"></span>
+              <span class="ink-word">Redis</span><span class="ink-burst"></span>
+              <span class="ink-word">Figma</span><span class="ink-burst"></span>
+              <span class="ink-word">Blender</span><span class="ink-burst"></span>
+              <span class="ink-word">PyTorch</span><span class="ink-burst"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -638,38 +263,6 @@
       <div class="logbook-spread">
         <!-- Page 1: The Drive & Manifesto -->
         <div class="logbook-page" style="position:relative;">
-          <!-- Chopper Spot 2: Doctor Chopper with Mortar & Medicine -->
-          <div class="chopper-doctor-wrap" id="chopperDoctor" title="Doctor Chopper brewing clean code medicine!">
-            <svg viewBox="0 0 100 100" width="70" height="70" class="doodle" aria-hidden="true">
-              <!-- Hat & Antlers -->
-              <path d="M18 30 C10 20 8 10 16 6 C19 12 21 18 24 24" fill="#a16207" stroke="var(--ink)"
-                stroke-width="2" />
-              <path d="M82 30 C90 20 92 10 84 6 C81 12 79 18 76 24" fill="#a16207" stroke="var(--ink)"
-                stroke-width="2" />
-              <path d="M28 34 C26 12 74 12 72 34 Z" fill="#ec4899" stroke="var(--ink)" stroke-width="2" />
-              <path d="M47 16 H53 V28 H47 Z" fill="#ffffff" />
-              <path d="M41 20 H59 V24 H41 Z" fill="#ffffff" />
-              <ellipse cx="50" cy="35" rx="28" ry="8" fill="#06b6d4" stroke="var(--ink)" stroke-width="2" />
-              <!-- Face -->
-              <circle cx="50" cy="52" r="22" fill="#d97706" stroke="var(--ink)" stroke-width="2" />
-              <!-- Eyes & Blue Nose -->
-              <ellipse cx="41" cy="49" rx="4" ry="5.5" fill="#1e1b4b" />
-              <circle cx="39.5" cy="47" r="1.5" fill="#ffffff" />
-              <ellipse cx="59" cy="49" rx="4" ry="5.5" fill="#1e1b4b" />
-              <circle cx="57.5" cy="47" r="1.5" fill="#ffffff" />
-              <ellipse cx="50" cy="55" rx="4.5" ry="3" fill="#0284c7" stroke="var(--ink)" stroke-width="1.5" />
-              <ellipse cx="36" cy="55" rx="4" ry="2.5" fill="#f43f5e" opacity="0.8" />
-              <ellipse cx="64" cy="55" rx="4" ry="2.5" fill="#f43f5e" opacity="0.8" />
-              <!-- Mortar & Pestle in little hooves -->
-              <path d="M36 68 C36 82 64 82 64 68 Z" fill="#dc2626" stroke="var(--ink)" stroke-width="2" />
-              <line x1="44" y1="62" x2="56" y2="74" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
-              <circle cx="48" cy="66" r="2.5" fill="#10b981" />
-              <circle cx="53" cy="67" r="2" fill="#38bdf8" />
-            </svg>
-            <div class="chopper-bubble">
-              “Doctor Chopper's Rx: 8 hours of sleep and clean code!”
-            </div>
-          </div>
           <div class="logbook-page-header">
             <h3 class="logbook-page-title">Voyage Entry &middot; Soul &amp; Iron</h3>
             <span class="logbook-page-num">PAGE 01</span>
@@ -739,16 +332,7 @@
     <!-- WORK SECTION -->
     <section id="work">
       <h2 class="section-title write">things I’ve made</h2>
-      <p class="section-subtitle ink">A selection of projects crafted with precision, care, and attention to detail.
-        Click any card to inspect the sketchbook case study.</p>
-
-      <!-- Filter Bar -->
-      <div class="filter-bar ink" id="projectFilterBar">
-        <button class="filter-pill active" data-filter="all" type="button">All Sketches</button>
-        <button class="filter-pill" data-filter="fullstack" type="button">Full Stack</button>
-        <button class="filter-pill" data-filter="frontend" type="button">Creative UI</button>
-        <button class="filter-pill" data-filter="tools" type="button">Tools &amp; Experiments</button>
-      </div>
+      <p class="section-subtitle ink">Selected projects. Open a card for the full case study.</p>
 
       <!-- Project Cards Grid -->
       <div class="project-grid" id="projectGrid">
@@ -816,6 +400,14 @@
           </div>
         </article>
       </div>
+
+      <!-- Playground: link to the Doodle Studio -->
+      <a class="playground-card" href="doodle.html" id="sketchbookRibbonBtn">
+        <span class="playground-kicker">Playground</span>
+        <span class="playground-title">Doodle Studio</span>
+        <span class="playground-text">A drawing app built into this site: brushes, ink palettes, stamps and PNG export. Works on phones too.</span>
+        <span class="playground-cta">Open the studio ➜</span>
+      </a>
     </section>
 
     <!-- SKETCHBOOK MODAL (Case Study Viewer) -->
@@ -857,310 +449,90 @@
       <path d="M2 7C60 14 110 0 170 7S260 13 320 6 420 0 480 8 560 12 598 6" />
     </svg>
 
-    <!-- JOURNEY SECTION: INTERACTIVE GRAND LINE VOYAGE -->
-    <section id="journey" class="journey-voyage-section">
+    <!-- JOURNEY SECTION: MANGA PAGE (4 PANELS) -->
+    <section id="journey" class="journey-manga-section">
       <div class="journey-header-block">
-        <div class="hof-meta-tag">03 / GRAND LINE EXPEDITIONS</div>
+        <div class="hof-meta-tag">03 / THE STORY SO FAR</div>
         <h2 class="section-title write">my journey</h2>
         <svg class="doodle draw" style="width:min(320px,75%);height:14px;display:block;margin:8px auto"
           viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
           <path d="M4 10C70 2 140 14 200 8S280 4 316 9" />
         </svg>
         <p class="section-subtitle ink">
-          Milestones along the Grand Line voyage—from engineering leadership and community organizing to founding
-          Synapse Calyx.
+          Four chapters so far, from engineering leadership and community building to founding Synapse Calyx.
         </p>
       </div>
 
-      <div class="voyage-sticky-stage" id="voyageStickyStage">
-        <div class="voyage-dock-rail" id="voyageDockRail">
-      <!-- GRAND LINE WAYPOINT ROUTE BAR -->
-      <div class="voyage-route-dock" id="voyageRouteDock" aria-label="Grand Line Voyage Navigation">
-        <div class="voyage-route-header">
-          <div class="voyage-route-title">
-            <span class="route-icon">🧭</span>
-            <span>GRAND LINE ROUTE LOG</span>
-          </div>
-          <div class="voyage-route-counter" id="voyageRouteCounter">
-            <span class="count-pill">Chapter 1 of 4 Unfurled</span>
-          </div>
-        </div>
-
-        <div class="voyage-route-track" id="voyageRouteTrack">
-          <!-- Connecting Progress Bar -->
-          <div class="voyage-track-line">
-            <div class="voyage-track-fill" id="voyageTrackFill" style="width: 0%;"></div>
-          </div>
-
-          <!-- Sailing Ship Indicator -->
-          <div class="voyage-ship-avatar" id="voyageShipAvatar" style="left: 0%;"
-            title="Going Merry cruising through the Grand Line!">
-            <svg viewBox="0 0 64 64" width="38" height="38" class="ship-svg" aria-hidden="true">
-              <!-- Jolly Roger Flag -->
-              <path d="M32 6 L32 24" stroke="#09090b" stroke-width="2.5" stroke-linecap="round" />
-              <path d="M32 8 C38 6 42 12 36 15 C34 16 32 17 32 17 Z" fill="#dc2626" stroke="#09090b"
-                stroke-width="1.5" />
-              <!-- Main Sail -->
-              <path d="M20 18 C30 16 42 16 48 18 C46 29 44 34 22 34 Z" fill="#ffffff" stroke="#09090b"
-                stroke-width="2" />
-              <path d="M34 20 C34 26 38 28 34 32" stroke="#dc2626" stroke-width="2" fill="none" />
-              <circle cx="34" cy="24" r="3" fill="#dc2626" />
-              <!-- Hull / Caravel Ship -->
-              <path d="M12 36 C14 48 50 48 54 36 Z" fill="#78350f" stroke="#09090b" stroke-width="2.5" />
-              <path d="M10 36 H56" stroke="#09090b" stroke-width="2.5" stroke-linecap="round" />
-              <!-- Figurehead (Merry Sheep) -->
-              <circle cx="56" cy="34" r="4.5" fill="#dc2626" stroke="#09090b" stroke-width="1.5" />
-              <path d="M57 32 C59 30 61 34 58 36" stroke="#09090b" stroke-width="1.5" fill="none" />
-              <!-- Wave ripples underneath -->
-              <path d="M8 44 C16 42 22 46 30 44 C38 42 46 46 56 44" stroke="#0284c7" stroke-width="2"
-                stroke-linecap="round" fill="none" />
-            </svg>
-          </div>
-
-          <!-- Waypoint Nodes -->
-          <button class="voyage-waypoint active" data-chapter="1" type="button" title="Jump to Chapter 1: Ralph Co.">
-            <span class="waypoint-num">01</span>
-            <span class="waypoint-label">Ralph Co.</span>
-            <span class="waypoint-year">2024–25</span>
-          </button>
-
-          <button class="voyage-waypoint" data-chapter="2" type="button" title="Jump to Chapter 2: Cluster Community">
-            <span class="waypoint-num">02</span>
-            <span class="waypoint-label">Cluster GU</span>
-            <span class="waypoint-year">2025–Pres</span>
-          </button>
-
-          <button class="voyage-waypoint" data-chapter="3" type="button" title="Jump to Chapter 3: Synapse Calyx">
-            <span class="waypoint-num">03</span>
-            <span class="waypoint-label">Synapse Calyx</span>
-            <span class="waypoint-year">2025–26</span>
-          </button>
-
-          <button class="voyage-waypoint" data-chapter="4" type="button" title="Jump to Chapter 4: Next Horizon">
-            <span class="waypoint-num">04</span>
-            <span class="waypoint-label">Next Horizon</span>
-            <span class="waypoint-year">2026+</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Scroll hint pill -->
-      <div class="voyage-scroll-hint" id="voyageScrollHint" aria-hidden="true">
-        <span>↓ Scroll naturally to cruise the Grand Line</span>
-      </div>
-        </div>
-
-      <!-- PROGRESSIVE MILESTONES STREAM / SCROLL DECK TRACK -->
-      <div class="voyage-deck-track voyage-stream-trail" id="voyageDeckTrack">
-
-        <!-- STEP 1 -->
-        <div class="voyage-card-step" data-step="1" id="step-1">
-          <article class="voyage-milestone-card stack-card is-stacked is-active" data-milestone="1" id="milestone-1">
-          <div class="voyage-card-spine">
-            <div class="spine-node">
-              <span class="node-dot">01</span>
-            </div>
-            <div class="spine-line"></div>
-          </div>
-
-          <div class="voyage-card-body">
-            <div class="voyage-card-top">
-              <div class="voyage-meta-badges">
-                <span class="voyage-chapter-badge">CHAPTER 01 · FOUNDATIONS</span>
-                <span class="voyage-year-badge">2024 – 2025</span>
-                <span class="voyage-status-pill past">Leadership Tour</span>
-              </div>
-            </div>
-
-            <h3 class="voyage-role-title">Tech Lead — Ralph Co.</h3>
-
-            <p class="voyage-narrative">
-              Served as Tech Lead managing engineering sprints, architecting resilient web platforms, establishing code
-              review and test standards, and mentoring full-stack engineers to ship production releases on time.
-            </p>
-
-            <div class="voyage-highlights-box">
-              <div class="highlights-title">Key Voyage Log &amp; Achievements:</div>
-              <ul class="highlights-list">
-                <li>Directed agile engineering sprints across multi-disciplinary developers, achieving 100% on-time
-                  milestone delivery.</li>
-                <li>Architected modular, resilient full-stack web applications with high test coverage and zero-downtime
-                  CI/CD workflows.</li>
-                <li>Mentored junior and mid-level software engineers on clean architecture, modern React state
-                  management, and Node APIs.</li>
-              </ul>
-            </div>
-
-            <div class="voyage-stack-row">
-              <span class="voyage-chip">Technical Leadership</span>
-              <span class="voyage-chip">Sprint Planning</span>
-              <span class="voyage-chip">Full-Stack Architecture</span>
-              <span class="voyage-chip">Team Mentorship</span>
-              <span class="voyage-chip">React / Node.js</span>
-              <span class="voyage-chip">CI/CD Standards</span>
-            </div>
-          </div>
+      <div class="manga-page">
+        <article class="manga-panel panel-1" id="milestone-1">
+          <span class="panel-num" aria-hidden="true">01</span>
+          <div class="panel-meta"><span class="panel-chip">Ch.01 · Foundations</span><span class="panel-years">2024 – 2025</span></div>
+          <h3 class="panel-role">Tech Lead</h3>
+          <p class="panel-org">Ralph Co.</p>
+          <p class="panel-caption">Ran engineering sprints, set code-review and test standards, and mentored full-stack engineers to ship production releases on time.</p>
+          <details class="panel-more">
+            <summary>Read chapter</summary>
+            <ul>
+              <li>Directed agile sprints across multi-disciplinary developers with 100% on-time milestone delivery.</li>
+              <li>Architected modular full-stack web apps with high test coverage and zero-downtime CI/CD.</li>
+              <li>Mentored junior and mid-level engineers on clean architecture, React state management and Node APIs.</li>
+            </ul>
+            <div class="panel-tags"><span>Technical Leadership</span><span>Sprint Planning</span><span>Full-Stack Architecture</span><span>React / Node.js</span><span>CI/CD</span></div>
+          </details>
         </article>
-        </div>
 
-        <!-- STEP 2 -->
-        <div class="voyage-card-step" data-step="2" id="step-2">
-          <article class="voyage-milestone-card stack-card" data-milestone="2" id="milestone-2">
-          <div class="voyage-card-spine">
-            <div class="spine-node">
-              <span class="node-dot">02</span>
-            </div>
-            <div class="spine-line"></div>
-          </div>
-
-          <div class="voyage-card-body">
-            <div class="voyage-card-top">
-              <div class="voyage-meta-badges">
-                <span class="voyage-chapter-badge">CHAPTER 02 · CREW &amp; COMMUNITY</span>
-                <span class="voyage-year-badge">2025 – Present</span>
-                <span class="voyage-status-pill active">Active Role</span>
-              </div>
-            </div>
-
-            <h3 class="voyage-role-title">Event Organiser — Cluster Community | GU</h3>
-
-            <p class="voyage-narrative">
-              Organizing developer hackathons, technical workshops, community codefests, and student mentorship at
-              Galgotias University (GU). Fostering an energetic builder and developer ecosystem.
-            </p>
-
-            <div class="voyage-highlights-box">
-              <div class="highlights-title">Key Voyage Log &amp; Achievements:</div>
-              <ul class="highlights-list">
-                <li>Spearheaded university-wide hackathons and collaborative build sprints engaging hundreds of student
-                  developers.</li>
-                <li>Led hands-on technical workshops demystifying modern web toolchains, open-source Git practices, and
-                  developer tooling.</li>
-                <li>Cultivated an energetic developer collective, connecting talented student builders directly with
-                  tech mentors and opportunities.</li>
-              </ul>
-            </div>
-
-            <div class="voyage-stack-row">
-              <span class="voyage-chip">Community Leadership</span>
-              <span class="voyage-chip">Event Organization</span>
-              <span class="voyage-chip">Hackathons &amp; Sprints</span>
-              <span class="voyage-chip">Student Mentorship</span>
-              <span class="voyage-chip">Tech Workshops</span>
-              <span class="voyage-chip">Public Speaking</span>
-            </div>
-          </div>
+        <article class="manga-panel panel-2" id="milestone-2">
+          <span class="panel-num" aria-hidden="true">02</span>
+          <div class="panel-meta"><span class="panel-chip">Ch.02 · Crew</span><span class="panel-years">2025 – Now</span></div>
+          <h3 class="panel-role">Event Organiser</h3>
+          <p class="panel-org">Cluster Community | GU</p>
+          <p class="panel-caption">Hackathons, workshops and codefests for student builders at Galgotias University.</p>
+          <details class="panel-more">
+            <summary>Read chapter</summary>
+            <ul>
+              <li>Ran university-wide hackathons and build sprints with hundreds of student developers.</li>
+              <li>Led hands-on workshops on modern web tooling, Git and open source.</li>
+              <li>Connected student builders with tech mentors and opportunities.</li>
+            </ul>
+            <div class="panel-tags"><span>Community</span><span>Hackathons</span><span>Workshops</span><span>Public Speaking</span></div>
+          </details>
         </article>
-        </div>
 
-        <!-- STEP 3 -->
-        <div class="voyage-card-step" data-step="3" id="step-3">
-          <article class="voyage-milestone-card stack-card" data-milestone="3" id="milestone-3">
-          <div class="voyage-card-spine">
-            <div class="spine-node">
-              <span class="node-dot">03</span>
-            </div>
-            <div class="spine-line"></div>
-          </div>
-
-          <div class="voyage-card-body">
-            <div class="voyage-card-top">
-              <div class="voyage-meta-badges">
-                <span class="voyage-chapter-badge highlight">CHAPTER 03 · THE FLAGSHIP VENTURE</span>
-                <span class="voyage-year-badge red">2025 – 2026</span>
-                <span class="voyage-status-pill founder">Founder &amp; Principal</span>
-              </div>
-            </div>
-
-            <h3 class="voyage-role-title">Founder &amp; Principal — Synapse Calyx</h3>
-
-            <p class="voyage-narrative">
-              Founded Synapse Calyx, delivering bespoke digital services, scalable full-stack web platforms, client
-              architectures, and high-performance digital products for modern enterprises.
-            </p>
-
-            <div class="voyage-highlights-box">
-              <div class="highlights-title">Key Voyage Log &amp; Achievements:</div>
-              <ul class="highlights-list">
-                <li>Architecting and launching end-to-end full-stack platforms engineered for scale, lightning-fast
-                  TTFB, and rock-solid uptime.</li>
-                <li>Partnering with founders and enterprises to transform ambiguous concepts into high-converting,
-                  bespoke digital products.</li>
-                <li>Pioneering artisanal web craft: handcrafted CSS, tactile micro-interactions, responsive
-                  architectures, and zero-bloat code.</li>
-              </ul>
-            </div>
-
-            <div class="voyage-stack-row">
-              <span class="voyage-chip highlight">Digital Services</span>
-              <span class="voyage-chip highlight">Venture Building</span>
-              <span class="voyage-chip">System Architecture</span>
-              <span class="voyage-chip">Client Solutions</span>
-              <span class="voyage-chip">Next.js / TypeScript</span>
-              <span class="voyage-chip">Cloud Infrastructure</span>
-            </div>
-          </div>
+        <article class="manga-panel panel-3" id="milestone-3">
+          <span class="panel-num" aria-hidden="true">03</span>
+          <span class="panel-sfx" aria-hidden="true">ドン!</span>
+          <div class="panel-meta"><span class="panel-chip red">Ch.03 · Flagship</span><span class="panel-years">2025 – 2026</span></div>
+          <h3 class="panel-role">Founder &amp; Principal</h3>
+          <p class="panel-org">Synapse Calyx</p>
+          <p class="panel-caption">A studio shipping bespoke web platforms, client architectures and digital products.</p>
+          <details class="panel-more">
+            <summary>Read chapter</summary>
+            <ul>
+              <li>Builds and launches full-stack platforms engineered for speed and uptime.</li>
+              <li>Partners with founders to turn rough ideas into products that convert.</li>
+              <li>Hand-crafted CSS, tactile micro-interactions and zero-bloat code.</li>
+            </ul>
+            <div class="panel-tags"><span>Venture Building</span><span>System Architecture</span><span>Next.js / TypeScript</span><span>Cloud</span></div>
+          </details>
         </article>
-        </div>
 
-        <!-- STEP 4 -->
-        <div class="voyage-card-step" data-step="4" id="step-4">
-          <article class="voyage-milestone-card stack-card" data-milestone="4" id="milestone-4">
-          <div class="voyage-card-spine">
-            <div class="spine-node">
-              <span class="node-dot">04</span>
-            </div>
-          </div>
-
-          <div class="voyage-card-body future-card">
-            <div class="voyage-card-top">
-              <div class="voyage-meta-badges">
-                <span class="voyage-chapter-badge gold">CHAPTER 04 · THE NEW WORLD</span>
-                <span class="voyage-year-badge gold">2026 &amp; Beyond</span>
-                <span class="voyage-status-pill future">The Grand Horizon</span>
-              </div>
-            </div>
-
-            <h3 class="voyage-role-title">The Horizon — Autonomous AI &amp; Global Ventures</h3>
-
-            <p class="voyage-narrative">
-              Sailing into uncharted waters—expanding Synapse Calyx into an internationally recognized digital studio,
-              engineering autonomous agent systems, and building high-impact open-source platforms.
-            </p>
-
-            <div class="voyage-highlights-box">
-              <div class="highlights-title">Visionary Horizons &amp; Focus Areas:</div>
-              <ul class="highlights-list">
-                <li>Building intelligent autonomous agent workflows, reactive sensory interfaces, and edge-native AI
-                  applications.</li>
-                <li>Expanding global engineering partnerships and scaling high-impact venture incubation.</li>
-                <li>Advancing the frontier of hand-crafted developer tools with kinetic, tactile feedback.</li>
-              </ul>
-            </div>
-
-            <div class="voyage-stack-row">
-              <span class="voyage-chip">Autonomous Agents</span>
-              <span class="voyage-chip">AI Integration</span>
-              <span class="voyage-chip">Global Ventures</span>
-              <span class="voyage-chip">Open Source</span>
-              <span class="voyage-chip">Inherited Will</span>
-              <span class="voyage-chip">Bespoke Studios</span>
-            </div>
-          </div>
+        <article class="manga-panel panel-4" id="milestone-4">
+          <span class="panel-num" aria-hidden="true">04</span>
+          <div class="panel-meta"><span class="panel-chip">Ch.04 · Next</span><span class="panel-years">2026 →</span></div>
+          <h3 class="panel-role">The Horizon</h3>
+          <p class="panel-org">AI agents &amp; global ventures</p>
+          <p class="panel-caption">Growing Synapse Calyx into an international studio, building autonomous agent systems and open-source tools.</p>
+          <details class="panel-more">
+            <summary>Read chapter</summary>
+            <ul>
+              <li>Autonomous agent workflows and edge-native AI applications.</li>
+              <li>Global engineering partnerships and venture incubation.</li>
+              <li>Hand-crafted developer tools with tactile feedback.</li>
+            </ul>
+            <div class="panel-tags"><span>AI Agents</span><span>Open Source</span><span>Global Ventures</span></div>
+          </details>
+          <span class="panel-tbc" aria-hidden="true">To be continued ➜</span>
         </article>
-        </div>
-
-      </div>
-      </div>
-
-      <!-- CELEBRATORY BANNER (Revealed when all 4 chapters are accumulated, outside cards so milestone-4 height never shifts mid-scroll) -->
-      <div class="voyage-celebration-banner" id="voyageCelebrationBanner" style="display:none;">
-        <span class="banner-sparkle">✦</span>
-        <div class="banner-content">
-          <strong>VOYAGE ARCHIVE COMPLETE!</strong>
-          <span class="banner-subtext">“There is no limit to what can be built when passion meets hand-crafted code.”</span>
-        </div>
-        <span class="banner-sparkle">✦</span>
       </div>
     </section>
 
@@ -1550,32 +922,18 @@
     <!-- HALL OF FAME / ACHIEVEMENTS SECTION -->
     <section class="hall-of-fame-container" id="hall-of-fame">
       <div class="hof-header-wrap">
-        <div class="hof-meta-tag">05 / HALL OF FAME</div>
+        <div class="hof-meta-tag">05 / ACHIEVEMENTS</div>
         <div class="hof-title-row">
           <div class="hof-trophy-badge" aria-hidden="true">✦</div>
-          <h2 class="section-title write" style="margin:0;font-size:clamp(2.2rem,5vw,3.2rem);">hall of fame</h2>
+          <h2 class="section-title write" style="margin:0;font-size:clamp(2.2rem,5vw,3.2rem);">achievements</h2>
         </div>
         <svg class="doodle draw" style="width:min(360px,80%);height:14px;display:block;margin:10px auto"
           viewBox="0 0 360 14" preserveAspectRatio="none" aria-hidden="true">
           <path d="M4 10C70 2 150 14 220 8S310 4 356 9" />
         </svg>
-        <p class="section-subtitle ink" style="text-align:center;max-width:680px;margin:0 auto">Trophies, hackathons
-          won, milestones unlocked, and honors earned along the voyage.</p>
+        <p class="section-subtitle ink" style="text-align:center;max-width:680px;margin:0 auto">Competitions and
+          recognition outside of day-to-day work.</p>
 
-        <!-- Filter Bar & Add Button -->
-        <div class="hof-filter-bar">
-          <button class="hof-filter-btn active" data-hof-filter="all" type="button">All (<span
-              id="hofCountAll">0</span>)</button>
-          <button class="hof-filter-btn" data-hof-filter="hackathon" type="button">Hackathons (<span
-              id="hofCountHackathon">0</span>)</button>
-          <button class="hof-filter-btn" data-hof-filter="opensource" type="button">Open Source (<span
-              id="hofCountOpenSource">0</span>)</button>
-          <button class="hof-filter-btn" data-hof-filter="award" type="button">Awards &amp; UX (<span
-              id="hofCountAward">0</span>)</button>
-          <button class="hof-filter-btn" data-hof-filter="milestone" type="button">Milestones (<span
-              id="hofCountMilestone">0</span>)</button>
-          <button class="hof-add-btn" id="openAddHofBtn" type="button">+ Add Achievement</button>
-        </div>
       </div>
 
       <!-- Achievement Grid -->
@@ -1583,64 +941,6 @@
         <!-- Populated dynamically from PORTFOLIO_CONFIG.achievements and user localStorage -->
       </div>
     </section>
-
-    <!-- ADD ACHIEVEMENT MODAL -->
-    <div class="hof-modal-overlay" id="hofModalOverlay" style="display:none;">
-      <div class="hof-modal-card">
-        <div class="pin-modal-header">
-          <h3>Add Achievement to Hall of Fame</h3>
-          <button type="button" class="pin-modal-close" id="closeHofModalBtn">✕</button>
-        </div>
-        <form id="hofForm" class="pin-form">
-          <div>
-            <label for="hofTitle">Achievement / Prize Title</label>
-            <input type="text" id="hofTitle" placeholder="e.g. 1st Place — National Innovation Hackathon" required>
-          </div>
-          <div class="form-row">
-            <div>
-              <label for="hofCategory">Category</label>
-              <select id="hofCategory"
-                style="width:100%;padding:8px 12px;background:var(--paper);border:2px solid var(--ink);border-radius:4px;font-family:var(--sans);font-size:0.95rem;color:var(--ink);">
-                <option value="hackathon">Hackathon</option>
-                <option value="opensource">Open Source</option>
-                <option value="award">Award &amp; Honors</option>
-                <option value="milestone">Milestone</option>
-              </select>
-            </div>
-            <div>
-              <label for="hofBadge">Badge Tag</label>
-              <input type="text" id="hofBadge" placeholder="e.g. 1ST PLACE / GOLD" required>
-            </div>
-          </div>
-          <div class="form-row">
-            <div>
-              <label for="hofIssuer">Issuer / Organization</label>
-              <input type="text" id="hofIssuer" placeholder="e.g. Global Tech Forum">
-            </div>
-            <div>
-              <label for="hofDate">Date / Year</label>
-              <input type="text" id="hofDate" placeholder="e.g. Feb 2026" required>
-            </div>
-          </div>
-          <div>
-            <label for="hofDesc">Description &amp; Highlights</label>
-            <textarea id="hofDesc" placeholder="Describe the achievement, what you built or solved, and the impact..."
-              rows="3" required></textarea>
-          </div>
-          <div class="form-row">
-            <div>
-              <label for="hofTags">Tags (comma separated)</label>
-              <input type="text" id="hofTags" placeholder="e.g. React, Systems, CRDT">
-            </div>
-            <div>
-              <label for="hofLink">Link / Certificate URL (optional)</label>
-              <input type="url" id="hofLink" placeholder="https://...">
-            </div>
-          </div>
-          <button type="submit" class="pin-submit-btn">Induct into Hall of Fame</button>
-        </form>
-      </div>
-    </div>
 
     <!-- DIVIDER -->
     <svg class="doodle draw" style="width:100%;height:14px;display:block;margin:32px 0" viewBox="0 0 600 14"
@@ -1681,7 +981,7 @@
             <div class="contact-email-section ink">
               <span class="contact-field-label">EMAIL</span>
               <div class="email-copy-box">
-                <span class="email-text-val" id="contactEmailDisplay">tech.deepakk@outlook.com</span>
+                <span class="email-text-val" id="contactEmailDisplay">deepak@synapsecalyx.com</span>
                 <button class="copy-email-btn" id="copyEmailBtn" type="button" title="Copy email address to clipboard">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -1702,7 +1002,7 @@
                 <span class="sticky-note-title">LinkedIn ↗</span>
               </a>
 
-              <a class="contact-sticky-note yellow" id="contactGithubLink" href="https://github.com" target="_blank"
+              <a class="contact-sticky-note yellow" id="contactGithubLink" href="https://github.com/zerefnochills" target="_blank"
                 rel="noopener" title="Visit GitHub">
                 <svg class="sticky-note-icon" viewBox="0 0 24 24" fill="currentColor">
                   <path
@@ -1711,12 +1011,6 @@
                 <span class="sticky-note-title">GitHub ↗</span>
               </a>
 
-              <button class="contact-sticky-note mint" id="contactIrlNoteBtn" type="button"
-                title="Open IRL & Personal Insights Board">
-                <span class="sticky-note-title">IRL Board ↗</span>
-                <span style="font-family:var(--font-hand);font-size:1.05rem;opacity:0.9">Field photos &amp; personal
-                  thoughts</span>
-              </button>
             </div>
           </div>
 
@@ -1758,194 +1052,16 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="ink">
-      <!-- Chopper Spot 4: Cheerful Waving Chopper in Footer -->
-      <div class="chopper-footer-wrap" id="chopperFooter" title="Chopper waving goodbye! Click him for a dance!">
-        <svg viewBox="0 0 120 120" width="85" height="85" class="doodle" aria-hidden="true">
-          <!-- Antlers & Ears -->
-          <path d="M22 36 C14 24 12 14 20 8 C23 14 26 20 29 28" fill="#a16207" stroke="var(--ink)" stroke-width="2.5" />
-          <path d="M98 36 C106 24 108 14 100 8 C97 14 94 20 91 28" fill="#a16207" stroke="var(--ink)"
-            stroke-width="2.5" />
-          <ellipse cx="18" cy="50" rx="12" ry="8" transform="rotate(-25 18 50)" fill="#b45309" stroke="var(--ink)"
-            stroke-width="2" />
-          <ellipse cx="102" cy="50" rx="12" ry="8" transform="rotate(25 102 50)" fill="#b45309" stroke="var(--ink)"
-            stroke-width="2" />
-          <!-- Hat -->
-          <path d="M34 40 C32 14 88 14 86 40 Z" fill="#ec4899" stroke="var(--ink)" stroke-width="2.5" />
-          <path d="M56 18 H64 V32 H56 Z" fill="#ffffff" />
-          <path d="M50 22 H70 V28 H50 Z" fill="#ffffff" />
-          <ellipse cx="60" cy="42" rx="34" ry="9" fill="#06b6d4" stroke="var(--ink)" stroke-width="2.5" />
-          <!-- Face -->
-          <circle cx="60" cy="62" r="26" fill="#d97706" stroke="var(--ink)" stroke-width="2.5" />
-          <!-- Big Sparkly Eyes -->
-          <ellipse cx="48" cy="58" rx="5" ry="7" fill="#1e1b4b" />
-          <circle cx="46.5" cy="55.5" r="2" fill="#ffffff" />
-          <ellipse cx="72" cy="58" rx="5" ry="7" fill="#1e1b4b" />
-          <circle cx="70.5" cy="55.5" r="2" fill="#ffffff" />
-          <!-- Blue Nose -->
-          <ellipse cx="60" cy="65" rx="5" ry="3.5" fill="#0284c7" stroke="var(--ink)" stroke-width="1.8" />
-          <!-- Joyful Smile -->
-          <path d="M52 70 Q60 76 68 70" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
-          <!-- Cheeks -->
-          <ellipse cx="41" cy="65" rx="5" ry="3.5" fill="#f43f5e" opacity="0.8" />
-          <ellipse cx="79" cy="65" rx="5" ry="3.5" fill="#f43f5e" opacity="0.8" />
-          <!-- Waving Hoof Arm -->
-          <path d="M84 72 Q98 60 96 52" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" />
-          <circle cx="96" cy="50" r="5" fill="#78350f" stroke="var(--ink)" stroke-width="2" />
-          <!-- Other Hoof -->
-          <circle cx="34" cy="78" r="5" fill="#78350f" stroke="var(--ink)" stroke-width="2" />
-        </svg>
-        <div class="chopper-bubble">
-          “Arigatou for visiting! Sail safely on the Grand Line!”
-        </div>
-      </div>
-      <p>Written by hand, sketched in ink, powered by pure web standards &middot; 2026</p>
-      <p style="font-size:0.95rem;opacity:0.8">“Inherited Will, the Swell of the Age, and the Dreams of its People.” ✦
-      </p>
+    <footer class="site-footer">
+      <div class="footer-brand">Deepak <span>Pandey</span></div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/zerefnochills" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:deepak@synapsecalyx.com" id="footerEmailLink">Email</a>
+        <a href="doodle.html" id="footerDoodleLink">Doodle Studio</a>
+        <a href="stash-trial.html" class="footer-secret" title="Solve 4 riddles">Secret trial ✦</a>
+      </nav>
+      <p class="footer-copy">© 2026 Deepak Pandey · Founder, Synapse Calyx</p>
     </footer>
-
-    <!-- CENTERED IRL & INSIGHTS POPUP MODAL -->
-    <div class="board-popup-modal" id="boardPopupModal" role="dialog" aria-modal="true"
-      aria-label="IRL & Personal Insights Board">
-      <div class="board-popup-backdrop" id="boardPopupBackdrop"></div>
-
-      <div class="board-popup-card">
-        <!-- Header -->
-        <div class="board-popup-header">
-          <div>
-            <div class="board-meta-tag">FIELD ARCHIVE &middot; 2026</div>
-            <h2 class="board-title">IRL &amp; Insights</h2>
-            <p class="board-subtitle">Events, real-life moments, and unfiltered thoughts in my own words.</p>
-          </div>
-          <div class="board-header-actions">
-            <button class="board-action-btn primary" id="openNewPinBtn" type="button"
-              title="Add a new memory or insight">
-              <span>+ Add Post</span>
-            </button>
-            <button class="board-action-btn close" id="closeBoardPopupBtn" type="button" aria-label="Close board"
-              title="Close (Esc)">
-              <span>✕</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Filter Bar -->
-        <div class="board-filter-bar">
-          <button class="board-filter-btn active" data-filter="all" type="button">All (<span
-              id="countAll">0</span>)</button>
-          <button class="board-filter-btn" data-filter="event" type="button">Events (<span
-              id="countEvents">0</span>)</button>
-          <button class="board-filter-btn" data-filter="insight" type="button">Insights (<span
-              id="countInsights">0</span>)</button>
-        </div>
-
-        <!-- Popup Pinboard Grid -->
-        <div class="board-popup-body" id="pinboardGrid">
-          <!-- Populated by JavaScript -->
-        </div>
-      </div>
-    </div>
-
-    <!-- ADD PIN MODAL -->
-    <div class="pin-modal-overlay" id="pinModalOverlay" style="display:none;">
-      <div class="pin-modal-card">
-        <div class="pin-modal-header">
-          <h3 id="pinModalTitle">Add to IRL Board</h3>
-          <button type="button" class="pin-modal-close" id="closePinModalBtn">✕</button>
-        </div>
-        <div class="pin-type-switch">
-          <button type="button" class="pin-type-btn active" id="tabTypeEvent">Event Photo</button>
-          <button type="button" class="pin-type-btn" id="tabTypeInsight">Personal Insight</button>
-        </div>
-
-        <!-- Event Form -->
-        <form id="eventPinForm" class="pin-form">
-          <div>
-            <label for="pinEventTitle">Event Title</label>
-            <input type="text" id="pinEventTitle" placeholder="e.g. Tokyo Hackathon Finals 2026" required>
-          </div>
-
-          <div class="form-row">
-            <div>
-              <label for="pinEventDate">Date</label>
-              <input type="text" id="pinEventDate" placeholder="e.g. Nov 2026" required>
-            </div>
-            <div>
-              <label for="pinEventLocation">Location / Venue</label>
-              <input type="text" id="pinEventLocation" placeholder="e.g. Tokyo, JP">
-            </div>
-          </div>
-
-          <div>
-            <label>Photo (Upload or Image URL)</label>
-            <div class="photo-upload-zone">
-              <input type="file" id="pinPhotoFileInput" accept="image/*" style="display:none;">
-              <button type="button" class="upload-btn" id="pinPhotoBrowseBtn">Choose Image</button>
-              <span class="upload-or">or</span>
-              <input type="url" id="pinPhotoUrlInput" placeholder="Paste image link https://..."
-                style="flex:1;min-width:140px;">
-            </div>
-            <div id="pinPhotoPreviewZone" style="display:none;margin-top:8px;position:relative;">
-              <img id="pinPhotoPreviewImg" alt="Preview"
-                style="display:none;max-height:120px;border-radius:4px;border:2px solid var(--ink);">
-              <button type="button" id="pinPhotoClearBtn"
-                style="position:absolute;top:4px;left:4px;background:#ef4444;color:#fff;border:none;border-radius:3px;padding:2px 6px;cursor:pointer;font-size:0.75rem;">✕
-                Remove</button>
-            </div>
-          </div>
-
-          <div>
-            <label for="pinEventStory">Story / Caption</label>
-            <textarea id="pinEventStory" placeholder="What happened? What did you build, demo, or discover?"
-              rows="3"></textarea>
-          </div>
-
-          <button type="submit" class="pin-submit-btn">Pin Event to Board</button>
-        </form>
-
-        <!-- Insight Form -->
-        <form id="insightPinForm" class="pin-form" style="display:none;">
-          <div>
-            <label for="pinInsightText">Your Personal Words / Insight</label>
-            <textarea id="pinInsightText"
-              placeholder="Write your unfiltered thoughts, tech philosophy, or reflection in your own words..." rows="4"
-              required></textarea>
-          </div>
-
-          <div class="form-row">
-            <div>
-              <label for="pinInsightTag">Category Tag</label>
-              <input type="text" id="pinInsightTag" placeholder="e.g. #Systems #Philosophy">
-            </div>
-            <div>
-              <label>Sticky Note Color</label>
-              <div class="color-picker-row">
-                <label class="color-pick-radio"><input type="radio" name="stickyColor" value="yellow" checked><span
-                    class="color-chip yellow" title="Yellow"></span></label>
-                <label class="color-pick-radio"><input type="radio" name="stickyColor" value="blue"><span
-                    class="color-chip blue" title="Blue"></span></label>
-                <label class="color-pick-radio"><input type="radio" name="stickyColor" value="mint"><span
-                    class="color-chip mint" title="Mint"></span></label>
-                <label class="color-pick-radio"><input type="radio" name="stickyColor" value="coral"><span
-                    class="color-chip coral" title="Coral"></span></label>
-              </div>
-            </div>
-          </div>
-
-          <button type="submit" class="pin-submit-btn">Post Sticky Insight</button>
-        </form>
-      </div>
-    </div>
-
-    <!-- FLOATING TREASURE CHEST TOAST NOTIFICATION -->
-    <div class="treasure-popup-toast" id="treasurePopupToast" role="alert" aria-live="polite">
-      <span style="font-size:1.4rem;font-weight:bold;color:var(--ink);">✦</span>
-      <div>
-        <div style="font-size:1.15rem;font-weight:bold;">SECRET PIRATE STASH UNLOCKED!</div>
-        <div style="font-family:var(--font-hand);font-size:1.05rem;opacity:0.9;">“Inherited Will &bull; +500,000,000฿
-          Added to your Bounty!”</div>
-      </div>
-    </div>
 
   </main>
 

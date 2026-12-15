@@ -337,8 +337,9 @@ div[id] {
   font-weight: 600 !important;
 }
 
-/* Wide Desktop (>= 1100px): Clean floating bookmark tabs in left gutter */
-@media (min-width: 1100px) {
+/* Wide Desktop (>= 1440px): Clean floating bookmark tabs in left gutter
+   (below 1440px they overlapped the hero tagline and buttons) */
+@media (min-width: 1440px) {
   .irl-ribbon-btn {
     top: calc(50% - 50px) !important;
     bottom: auto !important;
@@ -366,8 +367,8 @@ div[id] {
   }
 }
 
-/* Tablet & Mobile (< 1100px): Bottom-left docking to prevent collision with hero buttons */
-@media (max-width: 1099.98px) {
+/* Laptop, Tablet & Mobile (< 1440px): Bottom-left docking to prevent collision with hero buttons */
+@media (max-width: 1439.98px) {
   .irl-ribbon-btn {
     top: auto !important;
     bottom: 96px !important;

@@ -316,258 +316,67 @@ async function runTier1(harness) {
 
                       const jTop = journeyMetrics ? journeyMetrics.top : 2500;
 
-                      // F5.2: Scrolling into Journey enters Chapter 1
-                      await harness.scrollTo(jTop + 100);
+                      // F5.2–F5.6: Journey is a static 4-panel manga page (replaced the scroll deck)
+                      await harness.scrollTo(jTop);
                       await new Promise(r => setTimeout(r, 200));
-                      let step1State = await harness.evaluate(`
+                      const panelInfo = await harness.evaluate(`
     (() => {
-      const c1 = document.getElementById('milestone-1');
-      const step1 = document.querySelector('.voyage-card-step[data-step="1"]');
-      const counter = document.getElementById('voyageRouteCounter');
+      const panels = Array.from(document.querySelectorAll('#journey .manga-panel'));
+      const rects = panels.map(p => p.getBoundingClientRect());
       return {
-        c1Revealed: c1 ? (c1.classList.contains('is-revealed') || c1.classList.contains('is-active') || c1.classList.contains('is-stacked')) : false,
-        counter: counter ? counter.textContent.trim() : ''
+        count: panels.length,
+        roles: panels.map(p => (p.querySelector('.panel-role') || {}).textContent || ''),
+        firstRowSideBySide: rects.length > 1 && Math.abs(rects[0].top - rects[1].top) < 2 && rects[1].left > rects[0].right,
+        height: Math.round(document.getElementById('journey').getBoundingClientRect().height)
       };
     })()
   `);
-                      const f5_2_pass = step1State.c1Revealed || step1State.counter.includes('1');
-                      reporter.record(1, 'F5-JourneyScrollProgression', 'Scrolling into Journey section activates Chapter 1', f5_2_pass, {
-                        expected: 'Chapter 1 active/revealed',
-                        actual: step1State
+                      reporter.record(1, 'F5-JourneyMangaPanels', 'Journey renders 4 manga panels, each with a role heading', panelInfo.count === 4 && panelInfo.roles.every(r => r.trim().length > 0), {
+                        expected: '4 panels with headings',
+                        actual: panelInfo
+                      });
+                      reporter.record(1, 'F5-JourneyMangaPanels', 'Desktop (1440px) lays panels out as a grid (panels 1 and 2 side by side)', panelInfo.firstRowSideBySide, {
+                        expected: 'panel 2 to the right of panel 1 on the same row',
+                        actual: panelInfo
+                      });
+                      reporter.record(1, 'F5-JourneyMangaPanels', 'Journey section is compact on desktop (<= 2200px tall)', panelInfo.height <= 2200, {
+                        expected: '<= 2200px',
+                        actual: panelInfo.height
                       });
 
-                      // F5.3: Scrolling further advances progression to Chapter 2 without button click
-                      await harness.scrollTo(jTop + 650);
-                      await new Promise(r => setTimeout(r, 200));
-                      let step2State = await harness.evaluate(`
+                      const detailsInfo = await harness.evaluate(`
     (() => {
-      const c2 = document.getElementById('milestone-2');
-      const step2 = document.querySelector('.voyage-card-step[data-step="2"]');
-      const counter = document.getElementById('voyageRouteCounter');
-      return {
-        c2Revealed: c2 ? (c2.classList.contains('is-revealed') || c2.classList.contains('is-active') || c2.classList.contains('is-stacked')) : false,
-        counter: counter ? counter.textContent.trim() : ''
-      };
+      const d = document.querySelector('#milestone-1 .panel-more');
+      if (!d) return { ok: false };
+      const list = d.querySelector('ul');
+      const vis = el => (el.checkVisibility ? el.checkVisibility() : el.getBoundingClientRect().height > 0);
+      const closedHidden = !vis(list);
+      d.open = true;
+      const openShown = vis(list);
+      d.open = false;
+      return { ok: closedHidden && openShown, closedHidden, openShown };
     })()
   `);
-                      const f5_3_pass = step2State.c2Revealed || step2State.counter.includes('2');
-                      reporter.record(1, 'F5-JourneyScrollProgression', 'Scrolling through voyage track advances to Chapter 2 via scroll alone', f5_3_pass, {
-                        expected: 'Chapter 2 active/revealed via scroll',
-                        actual: step2State
+                      reporter.record(1, 'F5-JourneyMangaPanels', '"Read chapter" expands and collapses the chapter details', detailsInfo.ok, {
+                        expected: 'hidden when closed, visible when open',
+                        actual: detailsInfo
                       });
 
-                      // F5.4: Scrolling further activates Chapter 3 and updates route counter
-                      await harness.scrollTo(jTop + 1300);
-                      await new Promise(r => setTimeout(r, 200));
-                      let step3State = await harness.evaluate(`
+                      await harness.setViewport(375, 812);
+                      await new Promise(r => setTimeout(r, 300));
+                      const mobilePanels = await harness.evaluate(`
     (() => {
-      const c3 = document.getElementById('milestone-3');
-      const counter = document.getElementById('voyageRouteCounter');
-      return {
-        c3Revealed: c3 ? (c3.classList.contains('is-revealed') || c3.classList.contains('is-active') || c3.classList.contains('is-stacked')) : false,
-        counter: counter ? counter.textContent.trim() : ''
-      };
+      const panels = Array.from(document.querySelectorAll('#journey .manga-panel')).map(p => p.getBoundingClientRect());
+      const sameLeft = panels.every(r => Math.abs(r.left - panels[0].left) < 2);
+      const fits = panels.every(r => r.right <= window.innerWidth + 1);
+      return { sameLeft, fits, overflow: document.documentElement.scrollWidth - window.innerWidth };
     })()
   `);
-                      const f5_4_pass = step3State.c3Revealed || step3State.counter.includes('3');
-                      reporter.record(1, 'F5-JourneyScrollProgression', 'Scrolling advances to Chapter 3 and updates route counter log', f5_4_pass, {
-                        expected: 'Chapter 3 active/revealed',
-                        actual: step3State
+                      reporter.record(1, 'F5-JourneyMangaPanels', 'Mobile (375px) stacks panels in one column with no horizontal overflow', mobilePanels.sameLeft && mobilePanels.fits && mobilePanels.overflow <= 0, {
+                        expected: 'single column, fits viewport',
+                        actual: mobilePanels
                       });
-
-                      // F5.5: Scrolling through final step activates Chapter 4 and reveals celebration banner
-                      await harness.scrollTo(jTop + 2200);
-                      await new Promise(r => setTimeout(r, 200));
-                      let step4State = await harness.evaluate(`
-    (() => {
-      const c4 = document.getElementById('milestone-4');
-      const banner = document.getElementById('voyageCelebrationBanner');
-      const counter = document.getElementById('voyageRouteCounter');
-      const bannerVisible = banner && (window.getComputedStyle(banner).display !== 'none' || banner.classList.contains('is-visible'));
-      return {
-        c4Revealed: c4 ? (c4.classList.contains('is-revealed') || c4.classList.contains('is-active') || c4.classList.contains('is-stacked')) : false,
-        bannerVisible,
-        counter: counter ? counter.textContent.trim() : ''
-      };
-    })()
-  `);
-                      const f5_5_pass = (step4State.c4Revealed || step4State.counter.includes('4')) && step4State.bannerVisible;
-                      reporter.record(1, 'F5-JourneyScrollProgression', 'Final voyage scroll activates Chapter 4 and reveals celebration fanfare banner', f5_5_pass, {
-                        expected: 'Chapter 4 active and celebration banner visible',
-                        actual: step4State
-                      });
-
-                      // ---------------------------------------------------------
-                      // Feature 6: Journey Compact Stacking Deck (5 assertions)
-                      // ---------------------------------------------------------
-                      console.log('\n-- Feature 6: Journey Compact Stacking Deck --');
-
-                      // F6.1: Milestone cards utilize sticky positioning or stacked deck
-                      const cardPositions = await harness.evaluate(`
-    (() => {
-      const cards = Array.from(document.querySelectorAll('.voyage-milestone-card'));
-      return cards.map(c => window.getComputedStyle(c).position);
-    })()
-  `);
-                      const f6_1_pass = cardPositions.length > 0 && cardPositions.some(p => p === 'sticky');
-                      reporter.record(1, 'F6-JourneyCompactDeck', 'Milestone cards configure GPU sticky positioning (position: sticky)', f6_1_pass, {
-                        expected: 'Includes "sticky"',
-                        actual: cardPositions
-                      });
-
-                      // F6.2: Sticky stacking offsets are incrementally staggered
-                      const cardTopOffsets = await harness.evaluate(`
-    (() => {
-      const cards = Array.from(document.querySelectorAll('.voyage-milestone-card'));
-      return cards.map(c => ({
-        top: window.getComputedStyle(c).top,
-        topVal: parseFloat(window.getComputedStyle(c).top) || 0
-      }));
-    })()
-  `);
-                      const f6_2_pass = cardTopOffsets.length >= 2 &&
-    cardTopOffsets[1].topVal >= cardTopOffsets[0].topVal + 4;
-                        const dockNonOverlap = await harness.evaluate(`
-    (() => {
-      const dock = document.getElementById('voyageRouteDock');
-      const card = document.querySelector('.voyage-milestone-card.is-active') || document.getElementById('milestone-1');
-      if (!dock || !card) return { pass: false };
-      const dr = dock.getBoundingClientRect();
-      const cr = card.getBoundingClientRect();
-      return { pass: cr.top >= dr.bottom - 1, dockBottom: Math.round(dr.bottom), cardTop: Math.round(cr.top) };
-    })()
-  `);
-                        reporter.record(1, 'F6-JourneyCompactDeck', 'Milestone cards increment sticky offsets cleanly strictly below Route Dock without overlap', f6_2_pass && dockNonOverlap.pass, {
-                          expected: 'Incrementing sticky top values strictly >= Route Dock bottom',
-                          actual: { cardTopOffsets, dockNonOverlap }
-                        });
-
-                        // F6.3: Cards accumulate at single compact stacking anchor point (overlapping bounding boxes)
-                        const stackOverlap = await harness.evaluate(`
-    (() => {
-      const cards = Array.from(document.querySelectorAll('.voyage-milestone-card'));
-      if (cards.length < 2) return false;
-      const rects = cards.map(c => c.getBoundingClientRect());
-      // Check if visible cards overlap vertically at docking area
-      const visible = rects.filter(r => r.height > 0);
-      if (visible.length < 2) return false;
-      const first = visible[0];
-      const last = visible[visible.length - 1];
-      // Stacked cards have top positions clustered within 150px
-      return Math.abs(last.top - first.top) <= 150;
-    })()
-  `);
-                        reporter.record(1, 'F6-JourneyCompactDeck', 'Cards accumulate at compact anchor point (stacked cards clustered within 150px)', stackOverlap, {
-                          expected: 'Stacked cards clustered vertically <= 150px',
-                          actual: stackOverlap
-                        });
-
-                        // F6.4: Journey section vertical height is compact (bounded < 3600px)
-                        const journeyHeight = journeyMetrics ? journeyMetrics.height : 0;
-                        const f6_4_pass = journeyHeight > 0 && journeyHeight <= 3600;
-                        reporter.record(1, 'F6-JourneyCompactDeck', 'Journey total vertical height is compact (<= 3600px, avoiding unbounded linear sprawl)', f6_4_pass, {
-                          expected: '<= 3600px',
-                          actual: `${journeyHeight}px`
-                        });
-
-                        // F6.5: Track fill expands smoothly as chapters accumulate
-                        const trackFillState = await harness.evaluate(`
-    (() => {
-      const fill = document.getElementById('voyageTrackFill');
-      return fill ? {
-        widthStyle: fill.style.width,
-        widthVal: parseFloat(fill.style.width) || 0
-      } : null;
-    })()
-  `);
-                        const f6_5_pass = trackFillState && trackFillState.widthVal >= 75;
-                        reporter.record(1, 'F6-JourneyCompactDeck', 'Track fill (#voyageTrackFill) expands toward 100% as cards accumulate', f6_5_pass, {
-                          expected: '>= 75%',
-                          actual: trackFillState ? trackFillState.widthStyle : null
-                        });
-
-                        // ---------------------------------------------------------
-                        // Feature 7: Journey Bidirectional Scrub (5 assertions)
-                        // ---------------------------------------------------------
-                        console.log('\n-- Feature 7: Journey Bidirectional Scrub --');
-
-                        // F7.1: Reverse scrolling upward from Chapter 4 un-accumulates cards
-                        await harness.scrollTo(jTop + 100);
-                        await new Promise(r => setTimeout(r, 250));
-                        const scrubUpState = await harness.evaluate(`
-    (() => {
-      const c4 = document.getElementById('milestone-4');
-      const counter = document.getElementById('voyageRouteCounter');
-      const isStacked = c4 ? c4.classList.contains('is-stacked') : false;
-      const isActive = c4 ? c4.classList.contains('is-active') : false;
-      return {
-        c4Active: isActive,
-        c4Stacked: isStacked,
-        counter: counter ? counter.textContent.trim() : ''
-      };
-    })()
-  `);
-                        const f7_1_pass = !scrubUpState.c4Active && (scrubUpState.counter.includes('1') || !scrubUpState.counter.includes('4'));
-                        reporter.record(1, 'F7-JourneyBidirectionalScrub', 'Reverse scrolling upward un-accumulates Chapter 4 and reverts active chapter', f7_1_pass, {
-                          expected: 'Chapter 4 unstacked/inactive, counter reverted',
-                          actual: scrubUpState
-                        });
-
-                        // F7.2: Ship avatar moves backward on reverse scroll
-                        const shipPosScrub = await harness.evaluate(`
-    (() => {
-      const ship = document.getElementById('voyageShipAvatar');
-      return ship ? {
-        left: ship.style.left,
-        leftVal: parseFloat(ship.style.left) || 0
-      } : null;
-    })()
-  `);
-                        const f7_2_pass = shipPosScrub && shipPosScrub.leftVal <= 35;
-                        reporter.record(1, 'F7-JourneyBidirectionalScrub', 'Going Merry ship avatar style.left retreats backward on reverse scroll (<= 35%)', f7_2_pass, {
-                          expected: '<= 35%',
-                          actual: shipPosScrub ? shipPosScrub.left : null
-                        });
-
-                        // F7.3: Waypoint navigation click to Chapter 2
-                        await harness.click('.voyage-waypoint[data-chapter="2"]');
-                        await new Promise(r => setTimeout(r, 300));
-                        const waypoint2State = await harness.evaluate(`
-    (() => {
-      const counter = document.getElementById('voyageRouteCounter');
-      const wp2 = document.querySelector('.voyage-waypoint[data-chapter="2"]');
-      const wp2Active = wp2 ? (wp2.classList.contains('active') || wp2.classList.contains('is-active')) : false;
-      return {
-        counter: counter ? counter.textContent.trim() : '',
-        wp2Active
-      };
-    })()
-  `);
-                        const f7_3_pass = waypoint2State.counter.includes('2') || waypoint2State.wp2Active;
-                        reporter.record(1, 'F7-JourneyBidirectionalScrub', 'Clicking waypoint node 2 jumps to and activates Chapter 2', f7_3_pass, {
-                          expected: 'Chapter 2 active/selected',
-                          actual: waypoint2State
-                        });
-
-                        // F7.4: Waypoint navigation click back to Chapter 1
-                        await harness.click('.voyage-waypoint[data-chapter="1"]');
-                        await new Promise(r => setTimeout(r, 300));
-                        const waypoint1State = await harness.evaluate(`
-    (() => {
-      const counter = document.getElementById('voyageRouteCounter');
-      const wp1 = document.querySelector('.voyage-waypoint[data-chapter="1"]');
-      const wp1Active = wp1 ? (wp1.classList.contains('active') || wp1.classList.contains('is-active')) : false;
-      return {
-        counter: counter ? counter.textContent.trim() : '',
-        wp1Active
-      };
-    })()
-  `);
-                        const f7_4_pass = waypoint1State.counter.includes('1') || waypoint1State.wp1Active;
-                        reporter.record(1, 'F7-JourneyBidirectionalScrub', 'Clicking waypoint node 1 resets active chapter to Chapter 1', f7_4_pass, {
-                          expected: 'Chapter 1 active/selected',
-                          actual: waypoint1State
-                        });
+                      await harness.setViewport(1440, 900);
 
                         // F7.5: Audio cue throttling safeguard (minimum 200ms cooldown)
                         const audioThrottleInfo = await harness.evaluate(`

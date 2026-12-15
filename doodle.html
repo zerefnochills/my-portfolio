@@ -959,6 +959,7 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
 }
 
 </style>
+<link rel="stylesheet" href="css/doodle-manga.css">
 </head>
 <body>
 
@@ -984,7 +985,7 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
     <a class="back-btn" id="studioBackBtn" href="index.html" title="Fold page and return to portfolio">
       <span>← Portfolio</span>
     </a>
-    <h1 class="studio-title">Digital Sketchbook Studio</h1>
+    <h1 class="studio-title">Sketchbook <span>Studio</span></h1>
   </div>
 
   <div class="header-actions">
@@ -995,13 +996,13 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
       <span>↻ Redo</span>
     </button>
     <button class="tool-btn" id="clearBtn" type="button" title="Wipe canvas clean">
-      <span>🧹 Clear</span>
+      <span>Clear</span>
     </button>
-    <button class="tool-btn" id="soundToggle" type="button" title="Toggle tactile pen sound">
+    <button class="tool-btn" id="soundToggle" type="button" title="Toggle tactile pen sound" hidden style="display:none">
       <span>🔊 Sound</span>
     </button>
     <button class="tool-btn primary" id="downloadBtn" type="button" title="Save your drawing as a PNG image">
-      <span>💾 Download</span>
+      <span>Save PNG</span>
     </button>
   </div>
 </header>
@@ -1134,7 +1135,7 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
     </div>
 
     <!-- Sound toggle -->
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;">
+    <div style="display:none;align-items:center;justify-content:space-between;padding:4px 0;" hidden>
       <span style="font-family:var(--hand);font-size:0.95rem;">🔊 Sound Effects</span>
       <button class="mob-tool-btn" id="mobSoundBtn" style="flex-direction:row;gap:6px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:999px;min-height:auto;">On</button>
     </div>
@@ -1280,7 +1281,7 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
 
   // --- AUDIO SYNTHESIS ENGINE (Web Audio API) ---
   let audioCtx = null;
-  let soundEnabled = true;
+  let soundEnabled = false; // sound effects removed
 
   function getAudioContext() {
     if (!audioCtx) {

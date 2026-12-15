@@ -137,72 +137,50 @@ async function runTier4(harness) {
     })()
   `);
 
-    // Scroll through Journey and check celebration fanfare banner
+    // Read the journey: open chapter 3 from the manga page
     const jTopW3 = await harness.evaluate(`Math.round(document.getElementById('journey').getBoundingClientRect().top + window.scrollY)`);
-    await harness.scrollTo(jTopW3 + 2200);
+    await harness.scrollTo(jTopW3);
     await new Promise(r => setTimeout(r, 300));
-    const w3_celebration = await harness.evaluate(`
+    const w3_chapter = await harness.evaluate(`
     (() => {
-      const banner = document.getElementById('voyageCelebrationBanner');
-      return banner ? (window.getComputedStyle(banner).display !== 'none' || banner.classList.contains('is-visible')) : false;
+      const s = document.querySelector('#milestone-3 .panel-more summary');
+      if (!s) return false;
+      s.click();
+      const open = s.parentElement.open && s.parentElement.querySelector('ul').getBoundingClientRect().height > 0;
+      s.click();
+      return open;
     })()
   `);
 
-    const w3_pass = w3_hero.centerDelta <= 4 && w3_hero.zeroCollision && w3_celebration;
-    reporter.record(4, 'RW-DesktopPowerBrowse', 'Workflow 4.3: Desktop power user verifies centered main, ribbon clearance, and celebration banner reveal', w3_pass, {
+    const w3_pass = w3_hero.centerDelta <= 4 && w3_hero.zeroCollision && w3_chapter;
+    reporter.record(4, 'RW-DesktopPowerBrowse', 'Workflow 4.3: Desktop power user verifies centered main, ribbon clearance, and opens a journey chapter', w3_pass, {
       heroMetrics: w3_hero,
-      celebrationRevealed: w3_celebration
+      chapterOpened: w3_chapter
     });
 
     // ---------------------------------------------------------
-    // Workflow 4.4: Bidirectional Journey Scrubbing & Interactive Exploration
+    // Workflow 4.4: Phone visitor reads the journey
     // ---------------------------------------------------------
-    console.log('\n-- Workflow 4.4: Bidirectional Journey Scrubbing --');
-    // Scroll down to Chapter 4
-    const jTopW4 = await harness.evaluate(`Math.round(document.getElementById('journey').getBoundingClientRect().top + window.scrollY)`);
-    await harness.scrollTo(jTopW4 + 2200);
-    await new Promise(r => setTimeout(r, 200));
-    const w4_fwd = await harness.evaluate(`
-    (() => {
-      const counter = document.getElementById('voyageRouteCounter');
-      const ship = document.getElementById('voyageShipAvatar');
-      return {
-        counterText: counter ? counter.textContent.trim() : '',
-        shipLeft: ship ? parseFloat(ship.style.left) || 0 : 0
-      };
-    })()
-  `);
-
-    // Reverse scroll to Chapter 1
-    await harness.scrollTo(500);
+    console.log('\n-- Workflow 4.4: Phone visitor reads the journey --');
+    await harness.setViewport(375, 812);
     await new Promise(r => setTimeout(r, 300));
-    const w4_rev = await harness.evaluate(`
+    const jTopW4 = await harness.evaluate(`Math.round(document.getElementById('journey').getBoundingClientRect().top + window.scrollY)`);
+    await harness.scrollTo(jTopW4);
+    await new Promise(r => setTimeout(r, 300));
+    const w4 = await harness.evaluate(`
     (() => {
-      const counter = document.getElementById('voyageRouteCounter');
-      const ship = document.getElementById('voyageShipAvatar');
-      return {
-        counterText: counter ? counter.textContent.trim() : '',
-        shipLeft: ship ? parseFloat(ship.style.left) || 0 : 0
-      };
+      const ds = Array.from(document.querySelectorAll('#journey .panel-more'));
+      const summaryTall = ds.every(d => d.querySelector('summary').getBoundingClientRect().height >= 32);
+      ds.forEach(d => d.open = true);
+      const overflow = document.documentElement.scrollWidth - window.innerWidth;
+      ds.forEach(d => d.open = false);
+      return { summaryTall, overflow, count: ds.length };
     })()
   `);
+    await harness.setViewport(1440, 900);
 
-    // Click waypoint 2
-    await harness.click('.voyage-waypoint[data-chapter="2"]');
-    await new Promise(r => setTimeout(r, 250));
-    const w4_wp2 = await harness.evaluate(`
-    (() => {
-      const counter = document.getElementById('voyageRouteCounter');
-      return counter ? counter.textContent.trim() : '';
-    })()
-  `);
-
-    const w4_pass = w4_fwd.shipLeft > w4_rev.shipLeft && (w4_rev.shipLeft <= 30);
-    reporter.record(4, 'RW-BidirectionalScrubbing', 'Workflow 4.4: Smooth bidirectional scrubbing forward to Ch4 and backward to Ch1 with ship retreat', w4_pass, {
-      forward: w4_fwd,
-      reverse: w4_rev,
-      waypoint2: w4_wp2
-    });
+    const w4_pass = w4.count === 4 && w4.summaryTall && w4.overflow <= 0;
+    reporter.record(4, 'RW-PhoneJourney', 'Workflow 4.4: On a 375px phone every chapter button is tappable (>= 32px) and opening all chapters causes no sideways scroll', w4_pass, w4);
 
     // ---------------------------------------------------------
     // Workflow 4.5: Fresh Session & Asset Integrity Audit

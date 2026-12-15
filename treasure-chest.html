@@ -6,6 +6,9 @@
   <title>Captain's Secret Treasure Vault &bull; Deepak Pandey</title>
   <meta name="description" content="The secret One Piece treasure chest of Captain Deepak Pandey. View exclusive blueprints, personal manifesto, and the legendary Golden Nakama Certificate.">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Only open the vault after the trial is solved (stash-trial.html sets this flag) -->
+  <script>try { if (localStorage.getItem("captain_stash_unlocked") !== "true") location.replace("stash-trial.html"); } catch (e) { }</script>
+  <meta name="robots" content="noindex">
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -801,7 +804,7 @@
       "use strict";
 
       // 1. Audio Engine
-      let soundEnabled = localStorage.getItem("portfolio_sound") !== "false";
+      let soundEnabled = false; // sound effects removed
       let audioCtx = null;
 
       function getAudioCtx() {

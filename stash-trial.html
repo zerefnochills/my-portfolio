@@ -572,7 +572,7 @@
       <span style="font-size:0.85rem;margin-left:2px;">BOUNTY</span>
     </div>
 
-    <button class="sound-toggle-btn" id="soundToggle" type="button" title="Toggle Sound FX">
+    <button class="sound-toggle-btn" id="soundToggle" type="button" title="Toggle Sound FX" hidden style="display:none">
       <span id="soundIcon">🔊</span>
       <span id="soundLabel">Sound</span>
     </button>
@@ -637,7 +637,7 @@
       "use strict";
 
       // 1. Audio Engine via Web Audio API (Zero lag, no files required)
-      let soundEnabled = localStorage.getItem("portfolio_sound") !== "false";
+      let soundEnabled = false; // sound effects removed
       let audioCtx = null;
 
       function getAudioCtx() {

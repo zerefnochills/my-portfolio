@@ -148,13 +148,18 @@ class TestHarness {
 
   locateChrome() {
     const candidates = [
+      process.env.CHROME_PATH,
+      '/usr/bin/google-chrome',
+      '/usr/bin/chromium',
+      '/usr/bin/chromium-browser',
+      '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
       'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
       'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
       'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
       process.env.LOCALAPPDATA + '\\Google\\Chrome\\Application\\chrome.exe'
     ];
     for (const c of candidates) {
-      if (fs.existsSync(c)) return c;
+      if (c && fs.existsSync(c)) return c;
     }
     throw new Error('No supported Chrome or Edge browser executable found on system');
   }
@@ -178,6 +183,8 @@ class TestHarness {
       '--window-size=1440,900',
       'about:blank'
     ];
+    // Chrome refuses to start as root on Linux without this flag
+    if (process.getuid && process.getuid() === 0) args.unshift('--no-sandbox');
 
     this.chromeProcess = spawn(chromePath, args, { stdio: 'ignore' });
 

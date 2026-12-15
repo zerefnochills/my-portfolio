@@ -18,7 +18,9 @@ portfolio/
 │
 ├── css/
 │   ├── style.css           # Core stylesheet (typography, layout, components, themes)
-│   └── polish.css          # Viewport ratios, One Piece Wanted poster & hero refinements
+│   ├── polish.css          # Viewport ratios, One Piece Wanted poster & hero refinements
+│   ├── manga.css           # Paper background, loader, ink tape, journey panels
+│   └── doodle-manga.css    # Doodle Studio restyle (laptop, tablet, Android)
 │
 ├── js/
 │   ├── main.js             # Core portfolio logic, audio synthesis, canvas, journey engine
@@ -29,7 +31,7 @@ portfolio/
 ├── fonts/                  # Local font files (Chewy, Spicy Rice)
 │
 └── tests/
-    └── e2e/                # Automated 4-tier E2E testing harness (82 assertions)
+    └── e2e/                # Automated 4-tier E2E testing harness (70 assertions)
         ├── runner.js       # Main test runner
         ├── harness.js      # Headless Chrome CDP test harness
         ├── tier1_feature_coverage.js
@@ -47,10 +49,10 @@ portfolio/
    - Live clickable berry bounty (`฿ 3,000,000,000 -`) that increments with sound and celebration banner.
    - Authentic gold/cream typography over dark gradient with WCAG AAA accessibility.
 
-2. **Scroll-Driven Voyage Journey (Sticky Stacking Deck)**:
-   - Zero-button smooth scroll progression: Milestone cards accumulate into a compact sticky deck.
-   - Synchronized Going Merry ship avatar and track fill percentage scrubbing dynamically.
-   - Interactive milestone waypoints for instant chapter teleportation.
+2. **Journey as a Manga Page**:
+   - Four chapters laid out as comic panels in one grid (stacks to one column on phones).
+   - Each panel has a narration caption and a "Read chapter" button that expands the details (plain `<details>`, no JS).
+   - Styles live in `css/manga.css`.
 
 3. **Dedicated Doodle Studio & 3D Paper Flip (`doodle.html`)**:
    - Pinned bookmark ribbon on the left edge with real-time flutter.
@@ -61,14 +63,8 @@ portfolio/
    - Multi-step interactive quiz game guarding the captain's private stash.
    - Unlocks interactive 3D treasure chest reward vault with sound effects.
 
-5. **Tactile Zero-Dependency Web Audio API**:
-   - Synthesized pen scratches on drawing and hover.
-   - Paper rustle audio on modals, page turns, and drawer navigation.
-   - Toggled on/off via the handwritten `sound on / sound off` navbar button.
-
-6. **Zoro Katana Custom Cursor & Theme Switcher**:
-   - Roronoa Zoro's Enma katana custom pointer with crimson Conqueror's Haki click slashes.
-   - 4 live ink & parchment themes: Crimson White, Obsidian Red, Manga Noir, and Bloodline Dark.
+5. **Clean, single theme**:
+   - One warm-paper "manga ink" look (no theme picker, no sound effects, normal system cursor).
 
 ---
 
@@ -99,7 +95,7 @@ const PORTFOLIO_CONFIG = {
 All automated tests run headless Chrome over Chrome DevTools Protocol (CDP) across mobile (375px), tablet (768px), desktop (1024px), large desktop (1440px), and ultra-wide (1920px):
 
 ```bash
-# Run all 4 test tiers (82 assertions)
+# Run all 4 test tiers (70 assertions)
 npm test
 
 # Run a specific tier

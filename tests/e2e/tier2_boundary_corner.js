@@ -264,133 +264,44 @@ async function runTier2(harness) {
               actual: portrait375AndDock
             });
 
-            // ---------------------------------------------------------
-            // Group B4: Journey Scroll Clamping & High Velocity (7 assertions)
-            // ---------------------------------------------------------
-            console.log('\n-- Group B4: Journey Scroll Clamping & High Velocity --');
+    // ---------------------------------------------------------
+    // Group B4: Journey Manga Panels – boundaries
+    // ---------------------------------------------------------
+    console.log('\n-- Group B4: Journey Manga Panels --');
 
-            await harness.setViewport(1440, 900);
-
-            // B4.1: Top clamp: at scrollY = 0, ship avatar clamped at start (<= 10%)
-            await harness.scrollTo(0);
-            await new Promise(r => setTimeout(r, 150));
-            const shipTopClamp = await harness.evaluate(`
+    for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [375, 812]]) {
+      await harness.setViewport(w, h);
+      await new Promise(r => setTimeout(r, 250));
+      const fit = await harness.evaluate(`
     (() => {
-      const ship = document.getElementById('voyageShipAvatar');
-      return ship ? (parseFloat(ship.style.left) || 0) : 0;
+      const page = document.querySelector('#journey .manga-page');
+      if (!page) return { ok: false };
+      const r = page.getBoundingClientRect();
+      const panels = Array.from(page.querySelectorAll('.manga-panel'));
+      const inside = panels.every(p => { const pr = p.getBoundingClientRect(); return pr.left >= r.left - 1 && pr.right <= r.right + 1; });
+      return { ok: r.left >= 0 && r.right <= window.innerWidth + 1 && inside, left: Math.round(r.left), right: Math.round(r.right) };
     })()
   `);
-            const b4_1_pass = shipTopClamp <= 10;
-            reporter.record(2, 'B4-JourneyScrollClamping', 'Ship avatar position clamped at origin when scrollY = 0 (left <= 10%)', b4_1_pass, {
-              expected: '<= 10%',
-              actual: `${shipTopClamp}%`
-            });
-
-            // B4.2: Bottom clamp: ship avatar does not exceed 100% past journey
-            await harness.scrollTo(6000);
-            await new Promise(r => setTimeout(r, 200));
-            const shipBottomClamp = await harness.evaluate(`
-    (() => {
-      const ship = document.getElementById('voyageShipAvatar');
-      return ship ? (parseFloat(ship.style.left) || 0) : 100;
-    })()
-  `);
-            const b4_2_pass = shipBottomClamp <= 100 && shipBottomClamp >= 70;
-            reporter.record(2, 'B4-JourneyScrollClamping', 'Ship avatar position clamped <= 100% when scrolled past journey', b4_2_pass, {
-              expected: '70% <= left <= 100%',
-              actual: `${shipBottomClamp}%`
-            });
-
-            // B4.3: Rapid scroll stress test (teleport 0 -> end of journey in single step)
-            await harness.scrollTo(0);
-            await new Promise(r => setTimeout(r, 100));
-            const jTopB4 = await harness.evaluate(`Math.round(document.getElementById('journey').getBoundingClientRect().top + window.scrollY)`);
-            await harness.scrollTo(jTopB4 + 2200);
-            await new Promise(r => setTimeout(r, 250));
-            const rapidForward = await harness.evaluate(`
-    (() => {
-      const c4 = document.getElementById('milestone-4');
-      const counter = document.getElementById('voyageRouteCounter');
-      const banner = document.getElementById('voyageCelebrationBanner');
-      return {
-        c4Revealed: c4 ? (c4.classList.contains('is-revealed') || c4.classList.contains('is-stacked') || c4.classList.contains('is-active')) : false,
-        counter: counter ? counter.textContent.trim() : '',
-        bannerVisible: banner && (window.getComputedStyle(banner).display !== 'none' || banner.classList.contains('is-visible'))
-      };
-    })()
-  `);
-            const b4_3_pass = (rapidForward.c4Revealed || rapidForward.counter.includes('4')) && rapidForward.bannerVisible;
-            reporter.record(2, 'B4-JourneyScrollClamping', 'Rapid forward scroll stress: successfully settles at Chapter 4 with banner revealed', b4_3_pass, {
-              expected: 'Chapter 4 active & banner visible',
-              actual: rapidForward
-            });
-
-            // B4.4: Rapid reverse scroll stress test (teleport 4200px -> 0 in single step)
-            await harness.scrollTo(0);
-            await new Promise(r => setTimeout(r, 250));
-            const rapidReverse = await harness.evaluate(`
-    (() => {
-      const c4 = document.getElementById('milestone-4');
-      const counter = document.getElementById('voyageRouteCounter');
-      return {
-        c4Active: c4 ? c4.classList.contains('is-active') : false,
-        counter: counter ? counter.textContent.trim() : ''
-      };
-    })()
-  `);
-            const b4_4_pass = !rapidReverse.c4Active && (rapidReverse.counter.includes('1') || !rapidReverse.counter.includes('4'));
-            reporter.record(2, 'B4-JourneyScrollClamping', 'Rapid reverse scroll stress: successfully reverts to Chapter 1 without corruption', b4_4_pass, {
-              expected: 'Reverted to Chapter 1',
-              actual: rapidReverse
-            });
-
-            // B4.5: Card stacking z-index ordering
-            const zIndices = await harness.evaluate(`
-    (() => {
-      const cards = Array.from(document.querySelectorAll('.voyage-milestone-card'));
-      return cards.map(c => parseInt(window.getComputedStyle(c).zIndex, 10) || 0);
-    })()
-  `);
-            const b4_5_pass = zIndices.length >= 2 &&
-              zIndices.every((z, idx) => idx === 0 || z >= zIndices[idx - 1]);
-            reporter.record(2, 'B4-JourneyScrollClamping', 'Milestone cards enforce progressive stacking z-index (Card N >= Card N-1)', b4_5_pass, {
-              expected: 'Monotonically increasing or non-decreasing z-index',
-              actual: zIndices
-            });
-
-            // B4.6: Sticky offset spacing delta within [8px, 24px]
-            const cardTops = await harness.evaluate(`
-    (() => {
-      const cards = Array.from(document.querySelectorAll('.voyage-milestone-card'));
-      return cards.map(c => parseFloat(window.getComputedStyle(c).top) || 0);
-    })()
-  `);
-            let validDeltas = true;
-            for(let i = 1; i<cardTops.length; i++) {
-              const diff = cardTops[i] - cardTops[i - 1];
-              if(diff < 8 || diff > 28) {
-        validDeltas = false;
-        break;
-      }
-  }
-  reporter.record(2, 'B4-JourneyScrollClamping', 'Sticky card docking spacing deltas are bounded in [8px, 28px] range', validDeltas && cardTops.length >= 2, {
-        expected: '8px <= delta <= 28px',
-        actual: cardTops
+      reporter.record(2, 'B4-JourneyMangaPanels', `Panel page and all panels fit the viewport at ${w}px`, fit.ok, {
+        expected: 'within viewport and page frame',
+        actual: fit
       });
+    }
 
-    // B4.7: Step containers min-height >= 45vh
-    const stepHeights = await harness.evaluate(`
+    await harness.setViewport(1440, 900);
+    const allOpen = await harness.evaluate(`
     (() => {
-      const steps = Array.from(document.querySelectorAll('.voyage-card-step'));
-      if (steps.length === 0) return { count: 0, valid: false };
-      const vh = window.innerHeight;
-      const valid = steps.every(s => s.clientHeight >= (vh * 0.45));
-      return { count: steps.length, valid, heights: steps.map(s => s.clientHeight) };
+      const ds = Array.from(document.querySelectorAll('#journey .panel-more'));
+      ds.forEach(d => { d.open = true; });
+      const overflow = document.documentElement.scrollWidth - window.innerWidth;
+      const clipped = ds.some(d => d.getBoundingClientRect().bottom > d.closest('.manga-panel').getBoundingClientRect().bottom + 1);
+      ds.forEach(d => { d.open = false; });
+      return { ok: overflow <= 0 && !clipped, overflow, clipped };
     })()
   `);
-    reporter.record(2, 'B4-JourneyScrollClamping', 'Voyage card step containers enforce min-height >= 45vh for smooth scroll progression', stepHeights.valid, {
-      expected: '>= 45vh per step',
-      actual: stepHeights
+    reporter.record(2, 'B4-JourneyMangaPanels', 'Opening every chapter at once grows the panels without clipping or overflow', allOpen.ok, {
+      expected: 'no clipping, no horizontal overflow',
+      actual: allOpen
     });
 
     // ---------------------------------------------------------
@@ -443,27 +354,6 @@ async function runTier2(harness) {
     reporter.record(2, 'B5-ResponsiveScalings', 'Navbar island on 681px tablet boundary wraps without overflowing right edge', navWrap681.inBounds, {
       expected: '<= 682px',
       actual: navWrap681.right
-    });
-
-    // B5.4: Sticky headroom: cards sticky top offset >= 70px (clears sticky header)
-    const headroomPass = cardTops.length > 0 && cardTops.every(t => t >= 70);
-    reporter.record(2, 'B5-ResponsiveScalings', 'Milestone cards configure sticky headroom clearance (top >= 70px) below navbar', headroomPass, {
-      expected: '>= 70px',
-      actual: cardTops
-    });
-
-    // B5.5: Track fill bounded between 0% and 100%
-    const trackFillBounded = await harness.evaluate(`
-    (() => {
-      const fill = document.getElementById('voyageTrackFill');
-      if (!fill) return false;
-      const w = parseFloat(fill.style.width) || 0;
-      return w >= 0 && w <= 100;
-    })()
-  `);
-    reporter.record(2, 'B5-ResponsiveScalings', 'Track fill percentage strictly bounded between 0% and 100%', trackFillBounded, {
-      expected: '0% <= fill <= 100%',
-      actual: trackFillBounded
     });
 
     // B5.6: Horizontal scroll lockout: window.scrollTo(500, 0) leaves scrollX === 0

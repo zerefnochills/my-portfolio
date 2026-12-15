@@ -4,6 +4,19 @@
      * =========================================================================
      * Easily customize your details below! All changes will reflect across the site.
      */
+    // Edit mode: add/delete controls are hidden from visitors.
+    // Open the site once with ?admin to turn them on in your browser, ?admin=off to turn them off.
+    (function () {
+      try {
+        const q = new URLSearchParams(location.search);
+        if (q.has("admin")) {
+          if (q.get("admin") === "off") localStorage.removeItem("portfolio_admin");
+          else localStorage.setItem("portfolio_admin", "1");
+        }
+        if (localStorage.getItem("portfolio_admin") === "1") document.documentElement.classList.add("admin-mode");
+      } catch (e) { }
+    })();
+
     const PORTFOLIO_CONFIG = window.PORTFOLIO_CONFIG = {
       name: "Deepak Pandey",
       bounty: "3,000,000,000",
@@ -19,48 +32,6 @@
       },
       achievements: [
         {
-          id: "ach-deepak-1",
-          category: "milestone",
-          icon: "★",
-          badge: "FOUNDER",
-          badgeColor: "gold",
-          title: "Founded Synapse Calyx — Digital Services & Engineering Studio",
-          issuer: "Synapse Calyx",
-          date: "2025 – Present",
-          description: "Launched Synapse Calyx to deliver premium digital services, high-throughput cloud architectures, and bespoke web platforms for modern enterprises.",
-          tags: ["Founder", "Digital Services", "Architecture"],
-          link: "#",
-          linkLabel: "Synapse Calyx ↗"
-        },
-        {
-          id: "ach-deepak-2",
-          category: "award",
-          icon: "★",
-          badge: "EVENT ORGANISER",
-          badgeColor: "purple",
-          title: "Lead Event Organiser — Cluster Community | GU",
-          issuer: "Cluster Community · Galgotias University",
-          date: "2025 – Present",
-          description: "Spearheaded flagship tech hackathons, developer workshops, and tech meetups, empowering hundreds of student developers and creative coders.",
-          tags: ["Community", "Hackathons", "Cluster GU"],
-          link: "#",
-          linkLabel: "Community Hub ↗"
-        },
-        {
-          id: "ach-deepak-3",
-          category: "opensource",
-          icon: "★",
-          badge: "TECH LEAD",
-          badgeColor: "blue",
-          title: "Tech Lead — Ralph Co.",
-          issuer: "Ralph Co.",
-          date: "2024 – 2025",
-          description: "Served as Tech Lead directing engineering sprints, mentoring developer teams, establishing code quality benchmarks, and shipping high-impact client systems.",
-          tags: ["Tech Lead", "Leadership", "Ralph Co."],
-          link: "#",
-          linkLabel: "Engineering Log ↗"
-        },
-        {
           id: "ach-deepak-4",
           category: "hackathon",
           icon: "★",
@@ -73,20 +44,6 @@
           tags: ["CRDT", "WebSockets", "First Prize"],
           link: "#",
           linkLabel: "View Project ↗"
-        },
-        {
-          id: "ach-deepak-5",
-          category: "milestone",
-          icon: "★",
-          badge: "BOUNTY RECORD",
-          badgeColor: "red",
-          title: "3,000,000,000฿ Bounty Club Unlocked",
-          issuer: "Grand Line Engineering Fleet",
-          date: "2026",
-          description: "Achieved legendary status across shipped production services, client architectures, and relentless pursuit of technical excellence.",
-          tags: ["Deepak Pandey", "Full Stack", "Legendary"],
-          link: "#heroPortrait",
-          linkLabel: "Inspect Portrait ↗"
         }
       ],
       quotes: [
@@ -154,6 +111,8 @@
     };
 
     (function () {
+// A link counts only if it points at a real page (not "#", "" or a bare homepage like https://linkedin.com)
+function setLinkOrHide(el,url){if(!el)return;const ok=/^https?:\/\/[^/]+\/[^/?#]+/.test(url||"")||/^mailto:/.test(url||"");if(ok){el.href=url;el.style.display=""}else{el.removeAttribute("href");el.style.display="none"}}
 function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},remove:(k)=>{try{localStorage.removeItem(k);return true}catch(e){return false}}}}const storage=safeLocalStorage();
 
       "use strict";
@@ -167,15 +126,8 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
       const savedCursorState = storage.get("portfolio_zoro_cursor",null);
 
       if (document.body && document.body.classList) {
-        if (savedCursorState === "disabled") {
-          document.body.classList.remove("zoro-cursor-active");
-          if (cursorToggleBtn) cursorToggleBtn.classList.remove("active");
-          if (cursorLabel) cursorLabel.textContent = "default";
-        } else {
-          document.body.classList.add("zoro-cursor-active");
-          if (cursorToggleBtn) cursorToggleBtn.classList.add("active");
-          if (cursorLabel) cursorLabel.textContent = "zoro";
-        }
+        // Custom sword cursor removed: always use the normal system cursor
+        document.body.classList.remove("zoro-cursor-active");
       }
 
       if (cursorToggleBtn) {
@@ -252,17 +204,17 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
           directEmail.querySelector("span").textContent = PORTFOLIO_CONFIG.email;
         }
         if (postRecipient) postRecipient.textContent = PORTFOLIO_CONFIG.name;
-        if (ghLink) ghLink.href = PORTFOLIO_CONFIG.socials.github;
-        if (liLink) liLink.href = PORTFOLIO_CONFIG.socials.linkedin;
-        if (resLink) resLink.href = PORTFOLIO_CONFIG.socials.resume;
+        setLinkOrHide(ghLink, PORTFOLIO_CONFIG.socials.github);
+        setLinkOrHide(liLink, PORTFOLIO_CONFIG.socials.linkedin);
+        setLinkOrHide(resLink, PORTFOLIO_CONFIG.socials.resume);
 
         // Kurian contact section bindings
         const contactEmailVal = document.getElementById("contactEmailDisplay");
         if (contactEmailVal) contactEmailVal.textContent = PORTFOLIO_CONFIG.email;
         const contactGh = document.getElementById("contactGithubLink");
-        if (contactGh) contactGh.href = PORTFOLIO_CONFIG.socials.github;
+        setLinkOrHide(contactGh, PORTFOLIO_CONFIG.socials.github);
         const contactLi = document.getElementById("contactLinkedInLink");
-        if (contactLi) contactLi.href = PORTFOLIO_CONFIG.socials.linkedin;
+        setLinkOrHide(contactLi, PORTFOLIO_CONFIG.socials.linkedin);
       }
       applyConfig();
 
@@ -365,7 +317,7 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
       window.AUDIO_COOLDOWN = 220;
       window.lastPenAudioTime = 0;
       let audioCtx = null;
-      let soundEnabled = storage.get("portfolio_sound","false") === "true";
+      let soundEnabled = false; // sound effects removed from the site
 
       function getAudioContext() {
         if (!audioCtx) {
@@ -555,7 +507,7 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
         const ease = 1 - Math.pow(1 - t, 2);
         if (bar) {
           bar.style.setProperty("--p", ease);
-          const barPath = bar.querySelector("path");
+          const barPath = bar.querySelector(".mg-bar-ink") || bar.querySelector("path");
           if (barPath) barPath.style.strokeDashoffset = 1 - ease;
         }
         if (pct) pct.textContent = Math.round(ease * 100) + "%";
@@ -682,8 +634,8 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
           });
         }
 
-        if (modalLive) modalLive.href = proj.liveUrl;
-        if (modalGithub) modalGithub.href = proj.githubUrl;
+        setLinkOrHide(modalLive, proj.liveUrl);
+        setLinkOrHide(modalGithub, proj.githubUrl);
 
         if (modal) {
           modal.classList.add("open");
@@ -1265,14 +1217,13 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
         hofGrid.innerHTML = "";
 
         filtered.forEach(function (item) {
-          const isCustom = !item.id.startsWith("ach-default-");
           const card = document.createElement("article");
           card.className = "hof-card";
 
           const tagsHtml = (item.tags || []).map(t => `<span class="hof-tag">${escapeHtml(t)}</span>`).join("");
           const linkHtml = item.link && item.link !== "#"
             ? `<a class="hof-link-btn" href="${escapeHtml(item.link)}" target="_blank" rel="noopener">${escapeHtml(item.linkLabel || "Inspect ↗")}</a>`
-            : `<span style="font-family:var(--mono);font-size:0.75rem;color:var(--ink-soft);opacity:0.8;">✦ VERIFIED HONOR</span>`;
+            : "";
 
           card.innerHTML = `
         <div class="hof-card-top">
@@ -1290,10 +1241,7 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
         ` : ""}
         <p class="hof-card-desc">${escapeHtml(item.description)}</p>
         ${tagsHtml ? `<div class="hof-tags-row">${tagsHtml}</div>` : ""}
-        <div class="hof-card-footer">
-          ${linkHtml}
-          ${isCustom ? `<button type="button" class="hof-delete-btn" data-hof-id="${item.id}">✕ delete</button>` : ""}
-        </div>
+        ${linkHtml ? `<div class="hof-card-footer">${linkHtml}</div>` : ""}
       `;
           hofGrid.appendChild(card);
         });
@@ -1493,7 +1441,7 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
           });
         }, { rootMargin: "100px 0px" });
 
-        document.querySelectorAll(".skills-ticker-tape, .treasure-chest-widget, .runner-sprite, .voyage-ship-avatar").forEach(function (el) {
+        document.querySelectorAll(".skills-ticker-tape, .ink-tape-back, .treasure-chest-widget, .runner-sprite, .voyage-ship-avatar").forEach(function (el) {
           animObserver.observe(el);
         });
       }
@@ -1516,6 +1464,7 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
         if (!journeySection) return;
 
         const steps = Array.from(journeySection.querySelectorAll(".voyage-card-step"));
+        if (!steps.length) return; // journey is now a static manga panel grid
         const cards = Array.from(journeySection.querySelectorAll(".voyage-milestone-card"));
         const waypoints = Array.from(journeySection.querySelectorAll(".voyage-waypoint"));
         const trackFill = document.getElementById("voyageTrackFill");

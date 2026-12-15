@@ -150,47 +150,28 @@ async function runTier3(harness) {
         });
 
         // ---------------------------------------------------------
-        // Test 3.6: Waypoint Navigation + Reverse Scroll Continuity + Track/Ship Sync (F5 + F6 + F7)
+        // Test 3.6: Journey manga panels stay readable in every ink theme
         // ---------------------------------------------------------
-        console.log('\n-- Test 3.6: Waypoint Navigation & Ship Sync Cycle --');
-        await harness.setViewport(1440, 900);
-        await harness.scrollTo(0);
-        await new Promise(r => setTimeout(r, 150));
-
-        // Click waypoint 3
-        await harness.click('.voyage-waypoint[data-chapter="3"]');
-        await new Promise(r => setTimeout(r, 350));
-        const wp3State = await harness.evaluate(`
+        console.log('\n-- Test 3.6: Journey panels x theme switcher --');
+        const themeContrast = await harness.evaluate(`
     (() => {
-      const fill = document.getElementById('voyageTrackFill');
-      const ship = document.getElementById('voyageShipAvatar');
-      const counter = document.getElementById('voyageRouteCounter');
-      return {
-        fillW: fill ? (parseFloat(fill.style.width) || 0) : 0,
-        shipL: ship ? (parseFloat(ship.style.left) || 0) : 0,
-        counter: counter ? counter.textContent.trim() : ''
-      };
+      const root = document.documentElement;
+      const prev = root.getAttribute('data-theme');
+      const role = document.querySelector('#milestone-1 .panel-role');
+      const panel = document.getElementById('milestone-1');
+      if (!role || !panel) return { ok: false };
+      const out = {};
+      for (const t of ['parchment', 'sepia', 'botanical', 'blueprint']) {
+        root.setAttribute('data-theme', t);
+        out[t] = getComputedStyle(role).color !== getComputedStyle(panel).backgroundColor;
+      }
+      if (prev) root.setAttribute('data-theme', prev); else root.removeAttribute('data-theme');
+      return { ok: Object.values(out).every(Boolean), out };
     })()
   `);
-
-        // Scrub backward to top
-        await harness.scrollTo(0);
-        await new Promise(r => setTimeout(r, 350));
-        const topRevertState = await harness.evaluate(`
-    (() => {
-      const ship = document.getElementById('voyageShipAvatar');
-      const counter = document.getElementById('voyageRouteCounter');
-      return {
-        shipL: ship ? (parseFloat(ship.style.left) || 0) : 0,
-        counter: counter ? counter.textContent.trim() : ''
-      };
-    })()
-  `);
-
-        const t3_6_pass = wp3State.shipL > topRevertState.shipL && topRevertState.shipL <= 20;
-        reporter.record(3, 'XF-WaypointShipSyncCycle', 'Waypoint click moves ship forward and reverse scroll to top retreats ship backward', t3_6_pass, {
-          expected: 'Forward ship position > reverse ship position, top <= 20%',
-          actual: { wp3: wp3State, topRevert: topRevertState }
+        reporter.record(3, 'XF-JourneyPanelsThemes', 'Journey panel text stays distinct from its background in all 4 themes', themeContrast.ok, {
+          expected: 'text colour differs from panel background in every theme',
+          actual: themeContrast
         });
 
         // ---------------------------------------------------------
