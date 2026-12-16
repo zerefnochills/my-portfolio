@@ -961,7 +961,7 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
 </style>
 <link rel="stylesheet" href="css/doodle-manga.css">
 </head>
-<body>
+<body class="ds">
 
 <!-- CINEMATIC SHUTTER CURTAIN TRANSITION -->
 <div class="page-curtain-transition" id="pageCurtainTransition" aria-hidden="true">
@@ -979,111 +979,57 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
   </div>
 </div>
 
-<!-- HEADER (56px) -->
-<header class="studio-header">
-  <div class="brand-group">
-    <a class="back-btn" id="studioBackBtn" href="index.html" title="Fold page and return to portfolio">
-      <span>← Portfolio</span>
-    </a>
-    <h1 class="studio-title">Sketchbook <span>Studio</span></h1>
-  </div>
-
+<!-- HEADER -->
+<header class="studio-header ds-top">
+  <a class="back-btn ds-back" id="studioBackBtn" href="index.html" title="Back to the portfolio">
+    <svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Portfolio</span>
+  </a>
+  <h1 class="studio-title">Doodle <span>Studio</span></h1>
   <div class="header-actions">
-    <button class="tool-btn" id="undoBtn" type="button" title="Undo stroke (Ctrl+Z)" disabled>
-      <span>↺ Undo</span>
-    </button>
-    <button class="tool-btn" id="redoBtn" type="button" title="Redo stroke (Ctrl+Y)" disabled>
-      <span>↻ Redo</span>
-    </button>
-    <button class="tool-btn" id="clearBtn" type="button" title="Wipe canvas clean">
-      <span>Clear</span>
-    </button>
-    <button class="tool-btn" id="soundToggle" type="button" title="Toggle tactile pen sound" hidden style="display:none">
-      <span>🔊 Sound</span>
-    </button>
-    <button class="tool-btn primary" id="downloadBtn" type="button" title="Save your drawing as a PNG image">
-      <span>Save PNG</span>
-    </button>
+    <button class="tool-btn ds-icon-btn" id="undoBtn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button class="tool-btn ds-icon-btn" id="redoBtn" type="button" title="Redo (Ctrl+Y)" aria-label="Redo" disabled><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+    <button class="tool-btn ds-icon-btn" id="clearBtn" type="button" title="Clear the page" aria-label="Clear the page"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+    <button class="tool-btn" id="soundToggle" type="button" hidden style="display:none"><span>Sound</span></button>
+    <button class="tool-btn primary ds-save" id="downloadBtn" type="button" title="Save your drawing as a PNG"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Save PNG</span></button>
   </div>
 </header>
 
-<!-- ═══ MOBILE BOTTOM TOOLBAR (shown only on ≤768px) ═══ -->
+<!-- MOBILE BOTTOM TOOLBAR (phones) -->
 <div class="mobile-toolbar" id="mobileToolbar" aria-label="Drawing tools">
-
-  <!-- Back -->
-  <button class="mob-tool-btn" id="mobBackBtn" title="Back to portfolio">
-    <span class="mob-icon">←</span>
-    <span>Back</span>
-  </button>
-
-  <!-- Active brush indicator -->
-  <button class="mob-tool-btn" id="mobBrushBtn" title="Open settings">
-    <span class="mob-icon" id="mobBrushIcon">✒️</span>
-    <span id="mobBrushLabel">Pen</span>
-  </button>
-
-  <!-- Color swatch (tap to open color panel) -->
-  <button class="mob-tool-btn" id="mobColorBtn" title="Pick color" style="flex-direction:row;gap:6px;">
-    <span class="mob-color-swatch" id="mobColorSwatch"></span>
-  </button>
-
-  <!-- Size indicator -->
-  <button class="mob-tool-btn" id="mobSizeBtn" title="Adjust size">
-    <span class="mob-icon">⬤</span>
-    <span>Size</span>
-  </button>
-
-  <!-- Eraser -->
-  <button class="mob-tool-btn" id="mobEraserBtn" title="Eraser">
-    <span class="mob-icon">🧽</span>
-    <span>Erase</span>
-  </button>
-
-  <!-- Undo -->
-  <button class="mob-tool-btn" id="mobUndoBtn" title="Undo" disabled>
-    <span class="mob-icon">↺</span>
-    <span>Undo</span>
-  </button>
-
-  <!-- More (settings sheet) -->
-  <button class="mob-tool-btn accent-btn" id="mobSettingsBtn" title="All tools">
-    <span class="mob-icon">⚙️</span>
-    <span>Tools</span>
-  </button>
-
+  <button class="mob-tool-btn" id="mobBackBtn" title="Back to portfolio"><svg class="mob-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Back</span></button>
+  <button class="mob-tool-btn" id="mobBrushBtn" title="Brushes"><span class="mob-icon" id="mobBrushIcon"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l5 7-5 11-5-11z"/><path d="M12 10v5"/><circle cx="12" cy="9.5" r="1.2"/></svg></span><span id="mobBrushLabel">Pen</span></button>
+  <button class="mob-tool-btn" id="mobColorBtn" title="Pick colour" style="flex-direction:row;gap:6px;"><span class="mob-color-swatch" id="mobColorSwatch"></span></button>
+  <button class="mob-tool-btn" id="mobSizeBtn" title="Size"><svg class="mob-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="currentColor"/></svg><span>Size</span></button>
+  <button class="mob-tool-btn" id="mobEraserBtn" title="Eraser"><svg class="mob-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16l9-9 7 7-5 5H7z"/><path d="M8 11l7 7"/><path d="M14 21h7"/></svg><span>Erase</span></button>
+  <button class="mob-tool-btn" id="mobUndoBtn" title="Undo" disabled><svg class="mob-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span>Undo</span></button>
+  <button class="mob-tool-btn accent-btn" id="mobSettingsBtn" title="All tools"><svg class="mob-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Tools</span></button>
 </div>
 
-<!-- ═══ MOBILE SETTINGS PANEL (slide-up sheet) ═══ -->
+<!-- MOBILE TOOLS SHEET -->
 <div class="mobile-settings-panel" id="mobileSettingsPanel" role="dialog" aria-label="Tool settings">
-
   <div class="mob-panel-header">
-    <span class="mob-panel-title">🎨 Doodle Tools</span>
+    <span class="mob-panel-title">Tools</span>
     <div style="display:flex;gap:8px;align-items:center;">
-      <button class="mob-tool-btn accent-btn" id="mobClearFromPanel" style="min-width:auto;padding:4px 10px;min-height:auto;flex-direction:row;gap:4px;font-size:0.75rem;border-radius:8px;">🧹 Clear</button>
-      <button class="mob-tool-btn accent-btn" id="mobDownloadFromPanel" style="min-width:auto;padding:4px 10px;min-height:auto;flex-direction:row;gap:4px;font-size:0.75rem;border-radius:8px;">💾 Save</button>
-      <button class="mob-panel-close" id="mobPanelClose">✕</button>
+      <button class="mob-sheet-btn" id="mobClearFromPanel">Clear</button>
+      <button class="mob-sheet-btn primary" id="mobDownloadFromPanel">Save PNG</button>
+      <button class="mob-panel-close" id="mobPanelClose" aria-label="Close">✕</button>
     </div>
   </div>
-
   <div class="mob-panel-body">
-
-    <!-- Brush Types -->
     <div>
-      <div class="mob-panel-title" style="font-size:0.95rem;margin-bottom:8px;">Brush Type</div>
+      <div class="ds-label">Brush</div>
       <div class="mob-brush-grid">
-        <button class="mob-brush-card active" data-brush="fountain"><span class="mob-b-icon">✒️</span>Fountain</button>
-        <button class="mob-brush-card" data-brush="calligraphy"><span class="mob-b-icon">🖌️</span>Calligraphy</button>
-        <button class="mob-brush-card" data-brush="pencil"><span class="mob-b-icon">✏️</span>Pencil</button>
-        <button class="mob-brush-card" data-brush="marker"><span class="mob-b-icon">🖍️</span>Marker</button>
-        <button class="mob-brush-card" data-brush="splatter"><span class="mob-b-icon">🎨</span>Splatter</button>
-        <button class="mob-brush-card" data-brush="eraser"><span class="mob-b-icon">🧽</span>Eraser</button>
+        <button class="mob-brush-card active" data-brush="fountain"><span class="mob-b-icon"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l5 7-5 11-5-11z"/><path d="M12 10v5"/><circle cx="12" cy="9.5" r="1.2"/></svg></span>Pen</button>
+        <button class="mob-brush-card" data-brush="calligraphy"><span class="mob-b-icon"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6-7 7"/><path d="M13 17c-1.5 3-5.5 3.5-9 3 1-2 .8-5.2 3-7 1.8-1.2 4.2-.6 6 1"/></svg></span>Brush</button>
+        <button class="mob-brush-card" data-brush="pencil"><span class="mob-b-icon"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></span>Pencil</button>
+        <button class="mob-brush-card" data-brush="marker"><span class="mob-b-icon"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3l6 6-9 9H6v-6z"/><path d="M6 18l-2.5 3"/><path d="M12 6l6 6"/></svg></span>Marker</button>
+        <button class="mob-brush-card" data-brush="splatter"><span class="mob-b-icon"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="5" cy="7" r="1.3"/><circle cx="18.5" cy="6" r="1.6"/><circle cx="19" cy="17.5" r="1.1"/><circle cx="6" cy="18" r="1.7"/></svg></span>Splatter</button>
+        <button class="mob-brush-card" data-brush="eraser"><span class="mob-b-icon"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16l9-9 7 7-5 5H7z"/><path d="M8 11l7 7"/><path d="M14 21h7"/></svg></span>Eraser</button>
       </div>
     </div>
-
-    <!-- Size & Opacity -->
     <div class="mob-slider-row">
       <div>
-        <div class="mob-slider-label"><span>Nib Size</span><span id="mobSizeDisplay">4 px</span></div>
+        <div class="mob-slider-label"><span>Size</span><span id="mobSizeDisplay">4 px</span></div>
         <input type="range" class="mob-range" id="mobSizeSlider" min="1" max="40" value="4">
       </div>
       <div>
@@ -1091,189 +1037,126 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
         <input type="range" class="mob-range" id="mobOpacitySlider" min="10" max="100" value="100">
       </div>
     </div>
-
-    <!-- Ink Palette -->
     <div>
-      <div class="mob-panel-title" style="font-size:0.95rem;margin-bottom:6px;">Ink Colors</div>
+      <div class="ds-label">Colour</div>
       <div class="mob-palettes" id="mobPaletteRow">
-        <button class="mob-palette-pill active" data-palette="strawhat">Straw Hat</button>
-        <button class="mob-palette-pill" data-palette="classic">Classic</button>
-        <button class="mob-palette-pill" data-palette="marine">Marine</button>
-        <button class="mob-palette-pill" data-palette="botanical">Wano</button>
+        <button class="mob-palette-pill active" data-palette="strawhat">Ink</button>
+        <button class="mob-palette-pill" data-palette="classic">Earth</button>
+        <button class="mob-palette-pill" data-palette="marine">Ocean</button>
+        <button class="mob-palette-pill" data-palette="botanical">Forest</button>
       </div>
       <div class="mob-swatches" id="mobSwatchesGrid" style="margin-top:10px;"></div>
-      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
-        <input type="color" id="mobColorInput" value="#2d2a9c" style="width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;padding:0;cursor:pointer;">
-        <span style="font-family:monospace;font-size:0.85rem;" id="mobHexLabel">#2D2A9C</span>
-      </div>
+      <label style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+        <input type="color" id="mobColorInput" value="#2d2a9c" class="color-picker-input">
+        <span class="hex-display" id="mobHexLabel">#2D2A9C</span>
+      </label>
     </div>
-
-    <!-- Stamps -->
     <div>
-      <div class="mob-panel-title" style="font-size:0.95rem;margin-bottom:6px;">Stamps &amp; Seals</div>
+      <div class="ds-label">Stamps</div>
       <div class="mob-stamps">
-        <button class="mob-stamp" data-stamp="hat">👒</button>
-        <button class="mob-stamp" data-stamp="skull">☠️</button>
-        <button class="mob-stamp" data-stamp="anchor">⚓</button>
-        <button class="mob-stamp" data-stamp="tea">☕</button>
-        <button class="mob-stamp" data-stamp="star">✨</button>
-        <button class="mob-stamp" data-stamp="heart">💛</button>
-        <button class="mob-stamp" data-stamp="flame">🔥</button>
-        <button class="mob-stamp" data-stamp="meat">🍖</button>
+        <button class="mob-stamp" data-stamp="hat" aria-label="Hat stamp"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="9" ry="3"/><path d="M7 15a5 5 0 0 1 10 0"/><path d="M7.4 13h9.2"/></svg></button>
+        <button class="mob-stamp" data-stamp="skull" aria-label="Skull stamp"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6.5"/><circle cx="9.6" cy="10" r="1.3" fill="currentColor"/><circle cx="14.4" cy="10" r="1.3" fill="currentColor"/><path d="M9 16v3.5h6V16M12 16.5v3"/></svg></button>
+        <button class="mob-stamp" data-stamp="anchor" aria-label="Anchor stamp"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M7.5 10h9M5 14a7 7 0 0 0 14 0"/></svg></button>
+        <button class="mob-stamp" data-stamp="tea" aria-label="Cup stamp"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2"/><path d="M9 3c-1 2 1 3 0 4.5M12.5 3c-1 2 1 3 0 4.5"/></svg></button>
+        <button class="mob-stamp" data-stamp="star" aria-label="Star stamp"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/></svg></button>
+        <button class="mob-stamp" data-stamp="heart" aria-label="Heart stamp"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        <button class="mob-stamp" data-stamp="flame" aria-label="Flame stamp"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-.8-1.8-2-2-3-2 2-3 4.2-3 7a6 6 0 0 0 6 6z"/></svg></button>
+        <button class="mob-stamp" data-stamp="meat" aria-label="Meat stamp"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4a6 6 0 0 1 6 6c0 4-4 6-8 6l-4 4-2-2 4-4c0-4 1-10 4-10z"/><circle cx="4.8" cy="19.2" r="1.5"/></svg></button>
       </div>
     </div>
-
-    <!-- Paper Pattern -->
     <div>
-      <div class="mob-panel-title" style="font-size:0.95rem;margin-bottom:6px;">Paper Sheet</div>
+      <div class="ds-label">Paper</div>
       <div class="mob-patterns">
-        <button class="mob-pattern-btn active" data-pattern="grid">📓 Grid</button>
-        <button class="mob-pattern-btn" data-pattern="lined">📄 Lined</button>
-        <button class="mob-pattern-btn" data-pattern="dots">🫧 Dots</button>
-        <button class="mob-pattern-btn" data-pattern="plain">⬜ Plain</button>
+        <button class="mob-pattern-btn active" data-pattern="grid">Grid</button>
+        <button class="mob-pattern-btn" data-pattern="lined">Lined</button>
+        <button class="mob-pattern-btn" data-pattern="dots">Dots</button>
+        <button class="mob-pattern-btn" data-pattern="plain">Plain</button>
       </div>
     </div>
-
-    <!-- Sound toggle -->
-    <div style="display:none;align-items:center;justify-content:space-between;padding:4px 0;" hidden>
-      <span style="font-family:var(--hand);font-size:0.95rem;">🔊 Sound Effects</span>
-      <button class="mob-tool-btn" id="mobSoundBtn" style="flex-direction:row;gap:6px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:999px;min-height:auto;">On</button>
-    </div>
-
-    <!-- Safe bottom padding -->
+    <div hidden style="display:none"><button id="mobSoundBtn">On</button></div>
     <div style="height:16px;flex-shrink:0;"></div>
-
   </div>
 </div>
 
-<!-- MAIN STUDIO CONTAINER -->
-<main class="studio-container">
-  
-  <!-- LEFT TOOLBOX (INTERNAL SCROLL, EXACT 100% HEIGHT) -->
-  <aside class="toolbox">
-    
-    <!-- 1. BRUSH TYPES -->
-    <div>
-      <div class="tool-section-title">
-        <span>Brush Types</span>
-        <span style="font-size:1.05rem;color:var(--ink-soft)" id="activeBrushLabel">Fountain Pen</span>
-      </div>
-      <div class="brush-grid">
-        <button class="brush-card active" data-brush="fountain" type="button">
-          <span>✒️</span><span>Fountain</span>
-        </button>
-        <button class="brush-card" data-brush="calligraphy" type="button">
-          <span>🖌️</span><span>Calligraphy</span>
-        </button>
-        <button class="brush-card" data-brush="pencil" type="button">
-          <span>✏️</span><span>Pencil</span>
-        </button>
-        <button class="brush-card" data-brush="marker" type="button">
-          <span>🖍️</span><span>Marker</span>
-        </button>
-        <button class="brush-card" data-brush="splatter" type="button">
-          <span>🎨</span><span>Splatter</span>
-        </button>
-        <button class="brush-card" data-brush="eraser" type="button">
-          <span>🧽</span><span>Eraser</span>
-        </button>
-      </div>
-    </div>
+<!-- MAIN STUDIO -->
+<main class="studio-container ds-stage">
 
-    <!-- 2. NIB SIZE & OPACITY -->
-    <div>
-      <div class="tool-section-title">
-        <span>Nib Size &amp; Opacity</span>
-      </div>
-      <div class="slider-group">
-        <div class="slider-header">
-          <span>Size:</span>
-          <span id="brushSizeDisplay">4 px</span>
-        </div>
-        <input type="range" class="custom-range" id="brushSizeSlider" min="1" max="40" value="4">
-      </div>
-      <div class="slider-group">
-        <div class="slider-header">
-          <span>Opacity:</span>
-          <span id="brushOpacityDisplay">100%</span>
-        </div>
-        <input type="range" class="custom-range" id="brushOpacitySlider" min="10" max="100" value="100">
-      </div>
-      <div class="nib-preview-wrap">
-        <div class="nib-circle" id="nibPreviewCircle" style="width:4px;height:4px"></div>
-      </div>
-    </div>
+  <nav class="ds-rail" aria-label="Brushes">
+    <button class="brush-card ds-tool active" data-brush="fountain" type="button" aria-label="Pen"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l5 7-5 11-5-11z"/><path d="M12 10v5"/><circle cx="12" cy="9.5" r="1.2"/></svg><span class="ds-tip">Pen</span></button>
+    <button class="brush-card ds-tool" data-brush="calligraphy" type="button" aria-label="Brush"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6-7 7"/><path d="M13 17c-1.5 3-5.5 3.5-9 3 1-2 .8-5.2 3-7 1.8-1.2 4.2-.6 6 1"/></svg><span class="ds-tip">Brush</span></button>
+    <button class="brush-card ds-tool" data-brush="pencil" type="button" aria-label="Pencil"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg><span class="ds-tip">Pencil</span></button>
+    <button class="brush-card ds-tool" data-brush="marker" type="button" aria-label="Marker"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3l6 6-9 9H6v-6z"/><path d="M6 18l-2.5 3"/><path d="M12 6l6 6"/></svg><span class="ds-tip">Marker</span></button>
+    <button class="brush-card ds-tool" data-brush="splatter" type="button" aria-label="Splatter"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="5" cy="7" r="1.3"/><circle cx="18.5" cy="6" r="1.6"/><circle cx="19" cy="17.5" r="1.1"/><circle cx="6" cy="18" r="1.7"/></svg><span class="ds-tip">Splatter</span></button>
+    <button class="brush-card ds-tool" data-brush="eraser" type="button" aria-label="Eraser"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16l9-9 7 7-5 5H7z"/><path d="M8 11l7 7"/><path d="M14 21h7"/></svg><span class="ds-tip">Eraser</span></button>
+  </nav>
 
-    <!-- 3. INK PALETTES & PICKER -->
-    <div>
-      <div class="tool-section-title">
-        <span>Ink Combinations</span>
-      </div>
-      <div class="palette-preset-row">
-        <button class="palette-pill active" data-palette="strawhat" type="button">Straw Hat</button>
-        <button class="palette-pill" data-palette="classic" type="button">Classic</button>
-        <button class="palette-pill" data-palette="marine" type="button">Marine</button>
-        <button class="palette-pill" data-palette="botanical" type="button">Wano</button>
-      </div>
-
-      <div class="swatches-grid" id="swatchesContainer"></div>
-
-      <div class="custom-picker-row">
-        <input type="color" class="color-picker-input" id="customColorInput" value="#2d2a9c" title="Choose custom color">
-        <div>
-          <div style="font-size:0.85rem;color:var(--ink-soft)">Custom Hex:</div>
-          <span class="hex-display" id="customHexDisplay">#2D2A9C</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. STAMPS -->
-    <div>
-      <div class="tool-section-title">
-        <span>Stamps &amp; Seals</span>
-        <span style="font-size:0.95rem;color:var(--ink-soft)">Tap to place</span>
-      </div>
-      <div class="stamps-grid">
-        <button class="stamp-btn" data-stamp="hat" title="Straw Hat stamp" type="button">👒</button>
-        <button class="stamp-btn" data-stamp="skull" title="Jolly Roger skull stamp" type="button">☠️</button>
-        <button class="stamp-btn" data-stamp="anchor" title="Marine Anchor stamp" type="button">⚓</button>
-        <button class="stamp-btn" data-stamp="tea" title="Tea Cup stamp" type="button">☕</button>
-        <button class="stamp-btn" data-stamp="star" title="Sparkle Star stamp" type="button">✨</button>
-        <button class="stamp-btn" data-stamp="heart" title="Ink Heart stamp" type="button">💛</button>
-        <button class="stamp-btn" data-stamp="flame" title="Flame stamp" type="button">🔥</button>
-        <button class="stamp-btn" data-stamp="meat" title="Meat stamp" type="button">🍖</button>
-      </div>
-    </div>
-
-    <!-- 5. PAPER TEXTURE -->
-    <div>
-      <div class="tool-section-title">
-        <span>Paper Sheet</span>
-      </div>
-      <div class="paper-pattern-row">
-        <button class="pattern-btn active" data-pattern="grid" type="button">Grid Notebook</button>
-        <button class="pattern-btn" data-pattern="lined" type="button">Lined Paper</button>
-        <button class="pattern-btn" data-pattern="dots" type="button">Dot Grid</button>
-        <button class="pattern-btn" data-pattern="plain" type="button">Plain Sheet</button>
-      </div>
-    </div>
-
-  </aside>
-
-  <!-- RIGHT CANVAS AREA (FLEX 1 TO FIT EXACTLY WINDOW SIZE) -->
   <section class="canvas-wrapper">
     <div class="canvas-card pattern-grid" id="canvasCard">
       <canvas id="mainCanvas"></canvas>
       <div class="canvas-status-bar">
-        <span id="canvasStats">Ready to sketch · Click or drag to draw in ink</span>
-        <span>Shortcuts: [Ctrl+Z] Undo &middot; [Ctrl+Y] Redo</span>
+        <span id="canvasStats">Ready. Click and drag to draw.</span>
+        <span>Ctrl+Z undo · Ctrl+Y redo</span>
       </div>
     </div>
   </section>
 
+  <aside class="ds-panel" aria-label="Brush settings">
+    <div class="ds-block">
+      <div class="ds-label">Brush <b id="activeBrushLabel">Fountain Pen</b></div>
+      <div class="slider-group">
+        <div class="slider-header"><span>Size</span><span id="brushSizeDisplay">4 px</span></div>
+        <input type="range" class="custom-range" id="brushSizeSlider" min="1" max="40" value="4" aria-label="Brush size">
+      </div>
+      <div class="slider-group">
+        <div class="slider-header"><span>Opacity</span><span id="brushOpacityDisplay">100%</span></div>
+        <input type="range" class="custom-range" id="brushOpacitySlider" min="10" max="100" value="100" aria-label="Brush opacity">
+      </div>
+      <div class="nib-preview-wrap"><div class="nib-circle" id="nibPreviewCircle" style="width:4px;height:4px"></div></div>
+    </div>
+
+    <div class="ds-block">
+      <div class="ds-label">Colour</div>
+      <div class="palette-preset-row">
+        <button class="palette-pill active" data-palette="strawhat" type="button">Ink</button>
+        <button class="palette-pill" data-palette="classic" type="button">Earth</button>
+        <button class="palette-pill" data-palette="marine" type="button">Ocean</button>
+        <button class="palette-pill" data-palette="botanical" type="button">Forest</button>
+      </div>
+      <div class="swatches-grid" id="swatchesContainer"></div>
+      <label class="custom-picker-row">
+        <input type="color" class="color-picker-input" id="customColorInput" value="#2d2a9c" title="Pick any colour">
+        <span>Custom <span class="hex-display" id="customHexDisplay">#2D2A9C</span></span>
+      </label>
+    </div>
+
+    <div class="ds-block">
+      <div class="ds-label">Stamps <small>tap the page to place</small></div>
+      <div class="stamps-grid">
+        <button class="stamp-btn" data-stamp="hat" title="Hat stamp" aria-label="Hat stamp" type="button"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="9" ry="3"/><path d="M7 15a5 5 0 0 1 10 0"/><path d="M7.4 13h9.2"/></svg></button>
+        <button class="stamp-btn" data-stamp="skull" title="Skull stamp" aria-label="Skull stamp" type="button"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6.5"/><circle cx="9.6" cy="10" r="1.3" fill="currentColor"/><circle cx="14.4" cy="10" r="1.3" fill="currentColor"/><path d="M9 16v3.5h6V16M12 16.5v3"/></svg></button>
+        <button class="stamp-btn" data-stamp="anchor" title="Anchor stamp" aria-label="Anchor stamp" type="button"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M7.5 10h9M5 14a7 7 0 0 0 14 0"/></svg></button>
+        <button class="stamp-btn" data-stamp="tea" title="Cup stamp" aria-label="Cup stamp" type="button"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2"/><path d="M9 3c-1 2 1 3 0 4.5M12.5 3c-1 2 1 3 0 4.5"/></svg></button>
+        <button class="stamp-btn" data-stamp="star" title="Star stamp" aria-label="Star stamp" type="button"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/></svg></button>
+        <button class="stamp-btn" data-stamp="heart" title="Heart stamp" aria-label="Heart stamp" type="button"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        <button class="stamp-btn" data-stamp="flame" title="Flame stamp" aria-label="Flame stamp" type="button"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-.8-1.8-2-2-3-2 2-3 4.2-3 7a6 6 0 0 0 6 6z"/></svg></button>
+        <button class="stamp-btn" data-stamp="meat" title="Meat stamp" aria-label="Meat stamp" type="button"><svg class="ds-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4a6 6 0 0 1 6 6c0 4-4 6-8 6l-4 4-2-2 4-4c0-4 1-10 4-10z"/><circle cx="4.8" cy="19.2" r="1.5"/></svg></button>
+      </div>
+    </div>
+
+    <div class="ds-block">
+      <div class="ds-label">Paper</div>
+      <div class="paper-pattern-row">
+        <button class="pattern-btn active" data-pattern="grid" type="button">Grid</button>
+        <button class="pattern-btn" data-pattern="lined" type="button">Lined</button>
+        <button class="pattern-btn" data-pattern="dots" type="button">Dots</button>
+        <button class="pattern-btn" data-pattern="plain" type="button">Plain</button>
+      </div>
+    </div>
+  </aside>
+
 </main>
 
-<div class="studio-toast" id="studioToast">Artwork saved to your device! 💾</div>
+<div class="studio-toast" id="studioToast">Saved as PNG</div>
 
 <script>
 (function() {
@@ -1360,7 +1243,7 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
   };
 
   const PALETTES = {
-    strawhat: ["#2d2a9c", "#dc2626", "#dc2626", "#b91c1c", "#18181b", "#ffffff"],
+    strawhat: ["#18181b", "#dc2626", "#2d2a9c", "#ea580c", "#0f766e", "#ffffff"],
     classic: ["#2d2a9c", "#442817", "#166534", "#991b1b", "#334155", "#000000"],
     marine: ["#0284c7", "#0f172a", "#38bdf8", "#475569", "#dc2626", "#f8fafc"],
     botanical: ["#166534", "#4ade80", "#65a30d", "#78350f", "#b45309", "#dc2626"]
@@ -1806,7 +1689,7 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
       eraser: "Rubber Eraser"
     };
     activeBrushLabel.textContent = labels[bName] || bName;
-    canvasStats.textContent = "Active Brush: " + (labels[bName] || bName);
+    canvasStats.textContent = "Brush: " + (labels[bName] || bName);
     playScratchSound();
     if (typeof window._studioOnBrushChange === 'function') {
       window._studioOnBrushChange(bName);
@@ -1895,12 +1778,12 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
       if (state.activeStamp === btn.dataset.stamp) {
         state.activeStamp = null;
         btn.classList.remove("active");
-        canvasStats.textContent = "Brush mode active · " + activeBrushLabel.textContent;
+        canvasStats.textContent = "Brush: " + activeBrushLabel.textContent;
       } else {
         stampBtns.forEach(function(b) { b.classList.remove("active"); });
         btn.classList.add("active");
         state.activeStamp = btn.dataset.stamp;
-        canvasStats.textContent = "Stamp mode active · Tap anywhere on canvas to stamp " + btn.dataset.stamp + "!";
+        canvasStats.textContent = "Stamp: " + btn.dataset.stamp + " · tap the page to place it";
       }
       playScratchSound();
     });
@@ -2009,13 +1892,13 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
     if (state.activeStamp === stampName) {
       state.activeStamp = null;
       stampBtns.forEach(function(b) { b.classList.remove("active"); });
-      canvasStats.textContent = "Brush mode active · " + activeBrushLabel.textContent;
+      canvasStats.textContent = "Brush: " + activeBrushLabel.textContent;
     } else {
       stampBtns.forEach(function(b) { b.classList.remove("active"); });
       const targetBtn = Array.from(stampBtns).find(b => b.dataset.stamp === stampName);
       if (targetBtn) targetBtn.classList.add("active");
       state.activeStamp = stampName;
-      canvasStats.textContent = "Stamp mode active · Tap canvas to place " + stampName + "!";
+      canvasStats.textContent = "Stamp: " + stampName + " · tap the page to place it";
     }
     playScratchSound();
   };
@@ -2059,16 +1942,13 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
 (function() {
   'use strict';
 
-  const BRUSH_ICONS = {
-    fountain: '✒️', calligraphy: '🖌️', pencil: '✏️',
-    marker: '🖍️', splatter: '🎨', eraser: '🧽'
-  };
+  const BRUSH_ICONS = {"fountain": "<svg class=\"ds-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l5 7-5 11-5-11z\"/><path d=\"M12 10v5\"/><circle cx=\"12\" cy=\"9.5\" r=\"1.2\"/></svg>", "calligraphy": "<svg class=\"ds-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4l6 6-7 7\"/><path d=\"M13 17c-1.5 3-5.5 3.5-9 3 1-2 .8-5.2 3-7 1.8-1.2 4.2-.6 6 1\"/></svg>", "pencil": "<svg class=\"ds-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20l1-5L16 4l4 4L9 19z\"/><path d=\"M14 6l4 4\"/></svg>", "marker": "<svg class=\"ds-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3l6 6-9 9H6v-6z\"/><path d=\"M6 18l-2.5 3\"/><path d=\"M12 6l6 6\"/></svg>", "splatter": "<svg class=\"ds-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3.2\"/><circle cx=\"5\" cy=\"7\" r=\"1.3\"/><circle cx=\"18.5\" cy=\"6\" r=\"1.6\"/><circle cx=\"19\" cy=\"17.5\" r=\"1.1\"/><circle cx=\"6\" cy=\"18\" r=\"1.7\"/></svg>", "eraser": "<svg class=\"ds-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 16l9-9 7 7-5 5H7z\"/><path d=\"M8 11l7 7\"/><path d=\"M14 21h7\"/></svg>"};
   const BRUSH_LABELS = {
     fountain: 'Pen', calligraphy: 'Ink', pencil: 'Pencil',
     marker: 'Marker', splatter: 'Splat', eraser: 'Erase'
   };
   const PALETTES = {
-    strawhat: ['#2d2a9c','#dc2626','#dc2626','#b91c1c','#18181b','#ffffff'],
+    strawhat: ['#18181b','#dc2626','#2d2a9c','#ea580c','#0f766e','#ffffff'],
     classic:  ['#2d2a9c','#442817','#166534','#991b1b','#334155','#000000'],
     marine:   ['#0284c7','#0f172a','#38bdf8','#475569','#dc2626','#f8fafc'],
     botanical:['#166534','#4ade80','#65a30d','#78350f','#b45309','#dc2626']
@@ -2101,7 +1981,7 @@ a, button, [role="button"], select, summary, .color-swatch, .tool-btn {
   }
 
   function syncMobBrush(brushName) {
-    if (mobBrushIcon) mobBrushIcon.textContent = BRUSH_ICONS[brushName] || '✒️';
+    if (mobBrushIcon) mobBrushIcon.innerHTML = BRUSH_ICONS[brushName] || BRUSH_ICONS.fountain;
     if (mobBrushLabel) mobBrushLabel.textContent = BRUSH_LABELS[brushName] || brushName;
     document.querySelectorAll('.mob-brush-card').forEach(c => {
       c.classList.toggle('active', c.dataset.brush === brushName);

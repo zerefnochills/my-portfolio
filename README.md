@@ -19,8 +19,9 @@ portfolio/
 ├── css/
 │   ├── style.css           # Core stylesheet (typography, layout, components, themes)
 │   ├── polish.css          # Viewport ratios, One Piece Wanted poster & hero refinements
-│   ├── manga.css           # Paper background, loader, ink tape, journey panels
-│   └── doodle-manga.css    # Doodle Studio restyle (laptop, tablet, Android)
+│   ├── manga.css           # Paper background, loader, ink tape, journey panels, Dispatches, reveals
+│   ├── secret.css          # Secret trial + vault pages
+│   └── doodle-manga.css    # Doodle Studio layout (laptop, tablet, Android)
 │
 ├── js/
 │   ├── main.js             # Core portfolio logic, audio synthesis, canvas, journey engine
@@ -78,7 +79,7 @@ const PORTFOLIO_CONFIG = {
   bounty: "3,000,000,000",
   photoUrl: "images/media_1794201865931_238ddac4.jpg",
   tagline: "Founder & Software Craftsman · Crafting scalable web platforms, digital systems, and creative code.",
-  email: "deepak@synapsecalyx.com",
+  email: "tech.deepakk@outlook.com",
   status: "FOUNDER @ SYNAPSE CALYX · OPEN FOR COLLABORATIONS · 2026",
   socials: {
     github: "https://github.com/zerefnochills",
@@ -120,3 +121,12 @@ python -m http.server 8000
 
 ### GitHub Pages Deployment
 Push the repository to GitHub and enable **GitHub Pages** under `Settings > Pages` with source set to the `main` branch.
+
+
+## Posting a Dispatch
+
+Open `js/dispatches.js` and add an entry at the top of `DISPATCHES`:
+
+```js
+{ date: "2026-12-20", title: "Shipped X", text: "One or two sentences.", link: "https://...", linkLabel: "See it" }
+```

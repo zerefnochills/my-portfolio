@@ -55,3 +55,43 @@ Note: anything added this way is saved only in that browser (localStorage). To p
 - Contact links are plain ink cards instead of pastel sticky notes.
 - New footer: name, GitHub / Email / Doodle Studio / Secret trial links, copyright.
 - Nav "fame" is now "awards"; the section is "Achievements".
+
+# Round 4 – Dec 2026
+
+**Contact & socials**
+- Added LinkedIn (linkedin.com/in/deepak-pandey-459080369), X (x.com/zerefgotchills) and Behance (behance.net/zerefwhatever) to Contact and the footer. Links live in `PORTFOLIO_CONFIG.socials` (js/main.js) and in index.html.
+
+**Achievements → Dispatches**
+- Removed the Achievements section, its nav link, its code and its data.
+- New **Dispatches** feed: a floating button (bottom-left) opens a side panel (bottom sheet on phones) with recent posts. A red dot pulses when there's a post the visitor hasn't seen.
+- To post: add an entry at the top of the list in `js/dispatches.js` (date, title, text, optional link and image).
+
+**Plain-language copy (for recruiters and PMs)**
+- Project cards and project details rewritten without jargon. Tech stacks stay in the details popup for tech leads.
+- About is one card in plain words; "Rules of the Crew" and the pirate headings are gone.
+- Section labels: 01 About, 02 Work, 03 Experience, 04 Skills, 05 Contact. Contact form says "Send a message" / "Send".
+
+**Doodle Studio redesign**
+- Drawing-app layout: slim top bar (back, title, undo/redo/clear, Save PNG), a vertical brush rail with line icons and tooltips, a full-size paper canvas, and a settings panel (size, opacity, colour, stamps, paper).
+- All emoji replaced with drawn line icons (brushes, stamps, phone toolbar). Palettes renamed Ink / Earth / Ocean / Forest; the duplicate red in the first palette is fixed.
+- Phones: full-screen canvas, black bottom bar with icons, tools sheet with grab handle.
+
+**New page transition** (Doodle Studio, trial, vault, back home)
+- Three slanted ink slabs slash across the screen, a title stamps in, and they slide away on the next page. No emoji icons and no whoosh sound.
+
+**Secret trial + vault rebuilt** (stash-trial.html, treasure-chest.html, css/secret.css)
+- Night-ink page with slow speed lines. One riddle at a time on a paper panel: wrong answers get an ink strike-through, a shake and a hint; right answers slam a red 解 stamp and the panel slides away.
+- Vault: a short note, the passcode (copy button + link to contact) and a printable "certificate of curiosity" with the visitor's name.
+- Removed bounty counters, devil fruit, "nakama" copy and emoji.
+
+**Motion**
+- Cards and panels reveal with a comic ink-wipe as you scroll (js/motion.js). Turned off for people who prefer reduced motion.
+
+**Fixes**
+- Pressing Escape threw an error from the removed Achievements code.
+- The headline font is now bundled for the secret pages and the transition, so it doesn't depend on Google Fonts.
+
+# Round 5 – Dec 2026
+- Contact email is now tech.deepakk@outlook.com everywhere (contact box, copy button, form, footer).
+- Nav brand: brush-stroke ensō "D" mark, name in katakana ディーパック with "DEEPAK" underneath. Change the katakana in `PORTFOLIO_CONFIG.nameJa` (js/main.js) and in index.html.
+- Favicon: red name seal (ディ / パク). New files: favicon.ico, images/favicon.png, images/apple-touch-icon.png, images/icon-512.png.

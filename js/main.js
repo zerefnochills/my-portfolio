@@ -19,90 +19,77 @@
 
     const PORTFOLIO_CONFIG = window.PORTFOLIO_CONFIG = {
       name: "Deepak Pandey",
+      nameJa: "ディーパック", // shown in the nav
       bounty: "3,000,000,000",
       photoUrl: "images/deepak-wanted.jpg",
       heroPortraitPhoto: "images/deepak-wanted.jpg",
       tagline: "Founder & Software Craftsman · Crafting scalable web platforms, digital systems, and creative code.",
-      email: "deepak@synapsecalyx.com",
+      email: "tech.deepakk@outlook.com",
       status: "FOUNDER @ SYNAPSE CALYX · OPEN FOR COLLABORATIONS · 2026",
       socials: {
         github: "https://github.com/zerefnochills",
-        linkedin: "https://linkedin.com",
+        linkedin: "https://www.linkedin.com/in/deepak-pandey-459080369",
+        x: "https://x.com/zerefgotchills",
+        behance: "https://www.behance.net/zerefwhatever",
         resume: "#"
       },
-      achievements: [
-        {
-          id: "ach-deepak-4",
-          category: "hackathon",
-          icon: "★",
-          badge: "1ST PLACE",
-          badgeColor: "gold",
-          title: "Grand Champion — National Innovation Hackathon 2026",
-          issuer: "Ministry of Tech & Global Developer Forum",
-          date: "Feb 2026",
-          description: "Built an offline-first collaborative canvas with CRDT synchronization and real-time audio synthesis across 48 intense hours, competing against 150+ teams.",
-          tags: ["CRDT", "WebSockets", "First Prize"],
-          link: "#",
-          linkLabel: "View Project ↗"
-        }
-      ],
       quotes: [
         { quote: "“As long as I live, there are infinite chances.”", by: "— Monkey D. Luffy" }
       ],
       projects: {
         inkflow: {
           title: "InkFlow Journal",
-          category: "Full Stack App",
+          category: "Notes & sketching app",
           badge: "Featured ★",
           tags: ["React", "TypeScript", "Node.js", "SQLite", "Canvas API", "PWA"],
-          description: "A distraction-free markdown sketchbook with live vector ink sketching, offline-first sync, and custom hand-drawn calligraphy typography.",
+          description: "A notes app where you can type and sketch by hand on the same page. It works offline and keeps everything private on your device.",
           highlights: [
-            "Vector ink smoothing engine using quadratic Bézier curves with dynamic pen pressure response.",
-            "Local-first architecture using IndexedDB with background optimistic synchronization to a SQLite backend.",
-            "Export notes to clean PDF with vector sketches and Markdown formatting intact.",
-            "Zero tracking, completely private, installable as an offline Progressive Web App."
+            "Handwriting and sketches look smooth and natural, like real ink.",
+            "Works without internet and syncs automatically when you're back online.",
+            "Export any note as a clean PDF.",
+            "No tracking. It can be installed on a phone or laptop like a regular app."
           ],
           liveUrl: "#",
           githubUrl: "https://github.com"
         },
         voyagemap: {
           title: "VoyageMap Explorer",
-          category: "Creative Canvas",
-          badge: "Interactive UI",
+          category: "Interactive map",
+          badge: "Interactive",
           tags: ["TypeScript", "SVG Animations", "Canvas API", "CSS Grid", "GeoJSON"],
-          description: "An interactive cartography and voyage explorer tool that visualizes story journeys and nautical coordinates with hand-drawn trails and waypoint logs.",
+          description: "An interactive map that draws journeys as hand-drawn trails, so you can follow a story or a trip stop by stop.",
           highlights: [
-            "Procedural island generator with hand-drawn SVG coastal topography.",
-            "Timeline scrubbing system that animates vessel progress across routes with custom audio waves.",
-            "High-performance HTML5 Canvas renderer capable of 60 FPS across thousands of animated nautical nodes."
+            "Generates hand-drawn style islands and coastlines.",
+            "A timeline slider plays the journey forward and backward.",
+            "Stays smooth even with thousands of points on screen."
           ],
           liveUrl: "#",
           githubUrl: "https://github.com"
         },
         paperpulse: {
           title: "PaperPulse Sync",
-          category: "Distributed Systems",
-          badge: "Real-Time",
+          category: "Live collaboration",
+          badge: "Real-time",
           tags: ["WebSockets", "Go", "Redis", "Yjs / CRDT", "Canvas Physics"],
-          description: "Real-time collaborative whiteboard with peer-to-peer ink stroke synchronization, CRDT conflict resolution, and tactile drawing physics.",
+          description: "A shared whiteboard where several people can draw together live, and nothing gets lost if someone's internet drops.",
           highlights: [
-            "Built resilient WebSocket pub/sub engine in Go handling 10,000+ simultaneous connections with low latency.",
-            "CRDT conflict-free replicated data types ensuring zero stroke loss during network drops or concurrent edits.",
-            "Infinite canvas zoom & pan with virtualized viewport rendering for instant rendering speeds."
+            "Everyone sees each other's drawing instantly.",
+            "When two people edit at the same moment, both changes are kept.",
+            "Zoom and move around an endless canvas without slowdowns."
           ],
           liveUrl: "#",
           githubUrl: "https://github.com"
         },
         shikisynth: {
           title: "ShikiSynth Audio",
-          category: "Audio Experiment",
-          badge: "Web Audio",
+          category: "Sound experiment",
+          badge: "Experiment",
           tags: ["Web Audio API", "Vanilla JavaScript", "Custom Oscillators", "Canvas"],
-          description: "A browser-based synthesizer that sonifies drawing gestures, translating pen pressure, speed, and strokes into ambient procedural harmonies.",
+          description: "A drawing toy that turns your pen strokes into music: faster, bigger or curvier strokes change the sound.",
           highlights: [
-            "Dual FM synthesis engine driven by real-time pointer coordinates and acceleration vectors.",
-            "Custom biquad resonant filter modulating harmonics based on stroke curvature.",
-            "Completely self-contained in zero external dependencies, weighing under 15KB compressed."
+            "Turns the speed and direction of your drawing into notes.",
+            "Curved strokes make the sound softer or brighter.",
+            "Runs in any browser with nothing to install and loads almost instantly."
           ],
           liveUrl: "#",
           githubUrl: "https://github.com"
@@ -183,7 +170,7 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
         const liLink = document.getElementById("linkedinLink");
         const resLink = document.getElementById("resumeLink");
 
-        if (logoName) logoName.textContent = PORTFOLIO_CONFIG.name;
+        if (logoName) logoName.textContent = PORTFOLIO_CONFIG.nameJa || PORTFOLIO_CONFIG.name;
         if (heroName) {
           const parts = (PORTFOLIO_CONFIG.name || "").split(" ");
           if (parts.length > 1) {
@@ -750,17 +737,17 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
           }
 
           playPaperRustle();
-          if (transFeedback) transFeedback.textContent = "Transmitting dispatch to outbox...";
+          if (transFeedback) transFeedback.textContent = "Opening your email app...";
           if (transSubmitBtn) transSubmitBtn.disabled = true;
 
           setTimeout(function () {
-            const subject = encodeURIComponent("Transmission from " + name + " (via Portfolio)");
+            const subject = encodeURIComponent("Message from " + name + " (via portfolio)");
             const body = encodeURIComponent(problem + "\n\n--\nFrom: " + name + (email ? " <" + email + ">" : ""));
             window.location.href = "mailto:" + PORTFOLIO_CONFIG.email + "?subject=" + subject + "&body=" + body;
 
             setTimeout(function () {
               if (transSubmitBtn) transSubmitBtn.disabled = false;
-              if (transFeedback) transFeedback.textContent = "Transmission dispatched! Looking forward to replying.";
+              if (transFeedback) transFeedback.textContent = "Your email app should be open with the message ready. Hit send there.";
             }, 1500);
           }, 700);
         });
@@ -894,8 +881,6 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
         if (e.key === "Escape") {
           if (pinModalOverlay && pinModalOverlay.style.display !== "none") {
             closePinModal();
-          } else if (hofModalOverlay && hofModalOverlay.style.display !== "none") {
-            closeHofModal();
           } else if (boardPopupModal && boardPopupModal.classList.contains("open")) {
             closeBoard();
           }
@@ -1171,192 +1156,6 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
         });
       }
 
-      // 10e. Hall of Fame / Achievements Engine
-      const hofGrid = document.getElementById("hofGrid");
-      const hofCountAll = document.getElementById("hofCountAll");
-      const hofCountHackathon = document.getElementById("hofCountHackathon");
-      const hofCountOpenSource = document.getElementById("hofCountOpenSource");
-      const hofCountAward = document.getElementById("hofCountAward");
-      const hofCountMilestone = document.getElementById("hofCountMilestone");
-
-      const openAddHofBtn = document.getElementById("openAddHofBtn");
-      const hofModalOverlay = document.getElementById("hofModalOverlay");
-      const closeHofModalBtn = document.getElementById("closeHofModalBtn");
-      const hofForm = document.getElementById("hofForm");
-
-      let currentHofFilter = "all";
-
-      function getStoredAchievements() {
-        try {
-          const raw = localStorage.getItem("portfolio_user_achievements");
-          const userAchs = raw ? JSON.parse(raw) : [];
-          return [...userAchs, ...(PORTFOLIO_CONFIG.achievements || [])];
-        } catch (e) {
-          return PORTFOLIO_CONFIG.achievements || [];
-        }
-      }
-
-      function saveUserAchievements(userOnlyAchs) {
-        try {
-          localStorage.setItem("portfolio_user_achievements", JSON.stringify(userOnlyAchs));
-        } catch (e) { }
-      }
-
-      function renderAchievements(filter) {
-        if (!hofGrid) return;
-        const all = getStoredAchievements();
-
-        // Counts
-        if (hofCountAll) hofCountAll.textContent = all.length;
-        if (hofCountHackathon) hofCountHackathon.textContent = all.filter(a => a.category === "hackathon").length;
-        if (hofCountOpenSource) hofCountOpenSource.textContent = all.filter(a => a.category === "opensource").length;
-        if (hofCountAward) hofCountAward.textContent = all.filter(a => a.category === "award").length;
-        if (hofCountMilestone) hofCountMilestone.textContent = all.filter(a => a.category === "milestone").length;
-
-        const filtered = filter === "all" ? all : all.filter(a => a.category === filter);
-        hofGrid.innerHTML = "";
-
-        filtered.forEach(function (item) {
-          const card = document.createElement("article");
-          card.className = "hof-card";
-
-          const tagsHtml = (item.tags || []).map(t => `<span class="hof-tag">${escapeHtml(t)}</span>`).join("");
-          const linkHtml = item.link && item.link !== "#"
-            ? `<a class="hof-link-btn" href="${escapeHtml(item.link)}" target="_blank" rel="noopener">${escapeHtml(item.linkLabel || "Inspect ↗")}</a>`
-            : "";
-
-          card.innerHTML = `
-        <div class="hof-card-top">
-          <div class="hof-icon-seal" aria-hidden="true">${item.icon || "★"}</div>
-          <div class="hof-card-badges">
-            <span class="hof-badge ${item.badgeColor || 'gold'}">${escapeHtml(item.badge || 'AWARD')}</span>
-            <span style="font-family:var(--mono);font-size:0.75rem;color:var(--ink-soft);font-weight:700;">${escapeHtml(item.date || '2026')}</span>
-          </div>
-        </div>
-        <h3 class="hof-card-title">${escapeHtml(item.title)}</h3>
-        ${item.issuer ? `
-          <div class="hof-issuer-row">
-            <span>Issued by: ${escapeHtml(item.issuer)}</span>
-          </div>
-        ` : ""}
-        <p class="hof-card-desc">${escapeHtml(item.description)}</p>
-        ${tagsHtml ? `<div class="hof-tags-row">${tagsHtml}</div>` : ""}
-        ${linkHtml ? `<div class="hof-card-footer">${linkHtml}</div>` : ""}
-      `;
-          hofGrid.appendChild(card);
-        });
-
-        // Delete handlers
-        hofGrid.querySelectorAll(".hof-delete-btn").forEach(function (btn) {
-          btn.addEventListener("click", function (e) {
-            e.stopPropagation();
-            const idToDelete = btn.dataset.hofId;
-            deleteUserAchievement(idToDelete);
-          });
-        });
-      }
-
-      function deleteUserAchievement(achId) {
-        try {
-          const raw = localStorage.getItem("portfolio_user_achievements");
-          if (!raw) return;
-          let userAchs = JSON.parse(raw);
-          userAchs = userAchs.filter(a => a.id !== achId);
-          saveUserAchievements(userAchs);
-          renderAchievements(currentHofFilter);
-          playPenScratch();
-        } catch (e) { }
-      }
-
-      // Hall of Fame Filters
-      document.querySelectorAll(".hof-filter-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".hof-filter-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          currentHofFilter = btn.dataset.hofFilter || "all";
-          renderAchievements(currentHofFilter);
-          playPenScratch();
-        });
-      });
-
-      // Modal: Add Achievement
-      function openHofModal() {
-        if (hofModalOverlay) {
-          hofModalOverlay.style.display = "flex";
-          playPaperRustle();
-        }
-      }
-
-      function closeHofModal() {
-        if (hofModalOverlay) {
-          hofModalOverlay.style.display = "none";
-          playPaperRustle();
-        }
-      }
-
-      if (openAddHofBtn) openAddHofBtn.addEventListener("click", openHofModal);
-      if (closeHofModalBtn) closeHofModalBtn.addEventListener("click", closeHofModal);
-
-      if (hofForm) {
-        hofForm.addEventListener("submit", function (e) {
-          e.preventDefault();
-          const title = (document.getElementById("hofTitle")?.value || "").trim();
-          const category = document.getElementById("hofCategory")?.value || "hackathon";
-          const badge = (document.getElementById("hofBadge")?.value || "").trim();
-          const issuer = (document.getElementById("hofIssuer")?.value || "").trim();
-          const date = (document.getElementById("hofDate")?.value || "").trim();
-          const desc = (document.getElementById("hofDesc")?.value || "").trim();
-          const tagsRaw = (document.getElementById("hofTags")?.value || "").trim();
-          const link = (document.getElementById("hofLink")?.value || "").trim();
-
-          if (!title || !desc) return;
-
-          const badgeColorMap = {
-            hackathon: "gold",
-            opensource: "blue",
-            award: "purple",
-            milestone: "red"
-          };
-          const iconMap = {
-            hackathon: "★",
-            opensource: "★",
-            award: "★",
-            milestone: "★"
-          };
-
-          const newAch = {
-            id: "user-ach-" + Date.now(),
-            category: category,
-            icon: iconMap[category] || "★",
-            badge: badge || "HONOR",
-            badgeColor: badgeColorMap[category] || "gold",
-            title: title,
-            issuer: issuer,
-            date: date || "2026",
-            description: desc,
-            tags: tagsRaw ? tagsRaw.split(",").map(t => t.trim()).filter(Boolean) : [],
-            link: link || "#",
-            linkLabel: link ? "Inspect Proof ↗" : ""
-          };
-
-          try {
-            const raw = localStorage.getItem("portfolio_user_achievements");
-            const userAchs = raw ? JSON.parse(raw) : [];
-            userAchs.unshift(newAch);
-            saveUserAchievements(userAchs);
-          } catch (err) { }
-
-          hofForm.reset();
-          closeHofModal();
-          renderAchievements(currentHofFilter);
-          playCoinAudio();
-        });
-      }
-
-      // Initial call to render Hall of Fame and update preview thumbs
-      renderAchievements("all");
-      updatePreviewThumbs(getStoredPins());
-
       // 11. Back to Top Button & Scroll Spy with rAF Debouncing
       const backToTop = document.getElementById("backToTop");
       if (backToTop) {
@@ -1372,7 +1171,6 @@ function safeLocalStorage(){return{get:(k,d)=>{try{return localStorage.getItem(k
         { id: "work", el: document.getElementById("work") },
         { id: "journey", el: document.getElementById("journey") },
         { id: "skills", el: document.getElementById("skills") },
-        { id: "hall-of-fame", el: document.getElementById("hall-of-fame") },
         { id: "contact", el: document.getElementById("contact") }
       ];
       const dockNavLinks = document.querySelectorAll(".nav-links-dock .nav-link");

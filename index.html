@@ -19,9 +19,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://zerefnochills.vercel.app/images/og-preview.jpg">
   <link rel="canonical" href="https://zerefnochills.vercel.app/">
-  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="apple-touch-icon" href="images/avatar-seal.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <title>Deepak Pandey – Founder @ Synapse Calyx | Portfolio & Digital Sketchbook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +35,7 @@
   <link rel="stylesheet" href="css/polish.css">
   <link rel="stylesheet" href="css/page-transition.css">
   <link rel="stylesheet" href="css/manga.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E3%83%87%E3%82%A3%E3%83%BC%E3%83%91%E3%83%83%E3%82%AF&display=swap">
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -109,14 +111,19 @@
     <header class="site-header">
       <nav class="nav-island">
         <div class="nav-brand-row">
-          <a class="brand" href="#top" title="Back to top &bull; Grand Line Voyage">
-            <div class="brand-avatar-seal" aria-hidden="true" title="Deepak Pandey Seal">
-              <img src="images/avatar-seal.png" alt="Deepak Pandey Avatar Seal" width="28" height="28"
-                style="border-radius:50%;display:block;object-fit:cover;">
-            </div>
+          <a class="brand" href="#top" title="Back to top">
+            <span class="brand-enso" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="36" height="36">
+                <path d="M47 14 C36 6 16 9 11 27 C6 45 22 58 38 55 C52 52 58 38 54 26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+                <path d="M54 26 C53 22 51 19 49 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                <text x="32" y="43" text-anchor="middle" font-family="Spicy Rice, sans-serif" font-size="27" fill="#dc2626">D</text>
+                <circle cx="52" cy="12" r="2.2" fill="currentColor" />
+                <circle cx="57" cy="17" r="1.3" fill="currentColor" />
+              </svg>
+            </span>
             <div class="brand-text-col">
-              <span class="logo" id="siteLogoName">Deepak Pandey</span>
-              <span class="logo-sub-tag">FOUNDER @ SYNAPSE CALYX &bull; 2026</span>
+              <span class="logo logo-ja" id="siteLogoName" lang="ja" aria-label="Deepak">ディーパック</span>
+              <span class="logo-romaji" aria-hidden="true">DEEPAK</span>
             </div>
             <span class="logo-stamp">portfolio</span>
           </a>
@@ -124,11 +131,10 @@
 
         <!-- Tactile Dock Navigation Pills -->
         <ul class="nav-links-dock" id="navLinksDock">
-          <li><a class="nav-link active" href="#top" data-section="top"><span>about</span></a></li>
+          <li><a class="nav-link active" href="#top" data-section="top"><span>home</span></a></li>
           <li><a class="nav-link" href="#work" data-section="work"><span>work</span></a></li>
           <li><a class="nav-link" href="#journey" data-section="journey"><span>journey</span></a></li>
           <li><a class="nav-link" href="#skills" data-section="skills"><span>skills</span></a></li>
-          <li><a class="nav-link" href="#hall-of-fame" data-section="hall-of-fame"><span>awards</span></a></li>
           <li><a class="nav-link" href="#contact" data-section="contact"><span>contact</span></a></li>
         </ul>
 
@@ -250,89 +256,41 @@
       </div>
 
       <div style="text-align:center;margin-bottom:20px;">
-        <div class="hof-meta-tag">01 / CAPTAIN'S LOGBOOK</div>
-        <h2 class="section-title write">the manifesto</h2>
+        <div class="hof-meta-tag">01 / ABOUT</div>
+        <h2 class="section-title write">about me</h2>
         <svg class="doodle draw" style="width:min(320px,75%);height:14px;display:block;margin:8px auto"
           viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
           <path d="M4 10C70 2 140 14 200 8S280 4 316 9" />
         </svg>
-        <p class="section-subtitle ink">An unfiltered glimpse into the mindset, the drive, and the rules of the voyage.
-        </p>
       </div>
 
-      <div class="logbook-spread">
-        <!-- Page 1: The Drive & Manifesto -->
-        <div class="logbook-page" style="position:relative;">
-          <div class="logbook-page-header">
-            <h3 class="logbook-page-title">Voyage Entry &middot; Soul &amp; Iron</h3>
-            <span class="logbook-page-num">PAGE 01</span>
-          </div>
-          <p class="manifesto-quote-lead">“Software should feel like sorcery, not sterile paperwork.”</p>
-          <p class="manifesto-text">
-            I'm <strong>Deepak Pandey</strong>—Founder at <strong>Synapse Calyx</strong> (digital services studio),
-            Event Organiser at <strong>Cluster Community | GU</strong>, and former Tech Lead at <strong>Ralph
-              Co.</strong> Whether leading technical sprints, organizing high-energy community hackathons, or
-            architecting digital platforms from scratch, I believe in hand-crafted excellence.
+      <div class="about-card">
+        <p class="about-lead">I build websites and digital products, and I care about making them feel good to use.</p>
+        <div class="about-body">
+          <p>
+            I'm <strong>Deepak Pandey</strong>, founder of <strong>Synapse Calyx</strong>, a small studio that builds
+            websites and apps for clients. I also run hackathons and workshops with <strong>Cluster Community</strong>
+            at Galgotias University, and before that I was Tech Lead at <strong>Ralph Co.</strong>
           </p>
-          <p class="manifesto-text">
-            I fell in love with software engineering because it is the closest thing to modern alchemy. You begin with a
-            blank page, a notebook of handwritten architecture diagrams, and hours later you have summoned a living,
-            reactive system that didn't exist before.
+          <p>
+            Most of my work starts as a sketch in a notebook. I like clear design, fast pages and the small details
+            that make a product feel finished.
           </p>
-          <div class="manifesto-tags-row">
-            <span class="manifesto-tag">Synapse Calyx</span>
-            <span class="manifesto-tag">Cluster Community | GU</span>
-            <span class="manifesto-tag">Ralph Co. Tech Lead</span>
-            <span class="manifesto-tag">Notebook First</span>
-            <span class="manifesto-tag">Inherited Will</span>
-          </div>
         </div>
-
-        <!-- Page 2: Rules of the Crew -->
-        <div class="logbook-page rules">
-          <div class="logbook-page-header">
-            <h3 class="logbook-page-title">Rules of the Crew</h3>
-            <span class="logbook-page-num">PAGE 02</span>
-          </div>
-          <div class="crew-rules-list">
-            <div class="crew-rule-item">
-              <span class="crew-rule-num">01</span>
-              <div class="crew-rule-text">
-                <h4>Ink Before Pixels</h4>
-                <p>Solve the architecture on paper. If you can't sketch it in 3 boxes and an arrow, it's not simple
-                  enough yet.</p>
-              </div>
-            </div>
-            <div class="crew-rule-item">
-              <span class="crew-rule-num">02</span>
-              <div class="crew-rule-text">
-                <h4>Speed with Soul</h4>
-                <p>Zero unnecessary dependencies. High-frequency responsiveness, tactile audio, and kinetic feedback.
-                </p>
-              </div>
-            </div>
-            <div class="crew-rule-item">
-              <span class="crew-rule-num">03</span>
-              <div class="crew-rule-text">
-                <h4>Never Abandon the Vision</h4>
-                <p>“When do people die? When they are forgotten!” Build things that outlast the fleeting hype cycles.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="logbook-page-footer">
-            <span class="reading-label">Currently Reading:</span>
-            <span class="reading-title">One Piece &bull; Egghead Arc ✦</span>
-          </div>
-        </div>
+        <ul class="about-facts">
+          <li><span>Now</span>Founder, Synapse Calyx</li>
+          <li><span>Community</span>Cluster Community, GU</li>
+          <li><span>Before</span>Tech Lead, Ralph Co.</li>
+          <li><span>Open to</span>Internships &amp; collaborations</li>
+        </ul>
       </div>
     </section>
 
     <!-- WORK SECTION -->
     <section id="work">
+      <div style="text-align:center;margin-bottom:8px;"><div class="hof-meta-tag">02 / WORK</div></div>
       <h2 class="section-title write">things I’ve made</h2>
-      <p class="section-subtitle ink">Selected projects. Open a card for the full case study.</p>
+      <p class="section-subtitle ink">A few projects. Tap any card for details.</p>
 
       <!-- Project Cards Grid -->
       <div class="project-grid" id="projectGrid">
@@ -341,14 +299,13 @@
           aria-haspopup="dialog">
           <div class="card-top">
             <span class="card-badge featured">Featured ★</span>
-            <span class="tags">React · Node · SQLite</span>
+            <span class="tags">Web app</span>
           </div>
           <h3>InkFlow Journal</h3>
-          <p>A distraction-free markdown sketchbook with real-time vector ink sketching, offline-first sync, and custom
-            hand-drawn calligraphy typography.</p>
+          <p>A notes app where you can type and sketch by hand on the same page. It works offline and keeps everything private on your device.</p>
           <div class="card-footer">
-            <span class="tags">Full Stack App</span>
-            <span class="card-inspect-hint">inspect sketch →</span>
+            <span class="tags">Notes & sketching app</span>
+            <span class="card-inspect-hint">see details →</span>
           </div>
         </article>
 
@@ -356,15 +313,14 @@
         <article class="card ink" data-category="frontend" data-project-id="voyagemap" tabindex="0" role="button"
           aria-haspopup="dialog">
           <div class="card-top">
-            <span class="card-badge">Interactive UI</span>
-            <span class="tags">TypeScript · SVG · Canvas</span>
+            <span class="card-badge">Interactive</span>
+            <span class="tags">Web app</span>
           </div>
           <h3>VoyageMap Explorer</h3>
-          <p>An interactive dynamic cartography tool for tracking story arcs, nautical voyages, and anime journey trails
-            with animated ink coordinates.</p>
+          <p>An interactive map that draws journeys as hand-drawn trails, so you can follow a story or a trip stop by stop.</p>
           <div class="card-footer">
-            <span class="tags">Creative Canvas</span>
-            <span class="card-inspect-hint">inspect sketch →</span>
+            <span class="tags">Interactive map</span>
+            <span class="card-inspect-hint">see details →</span>
           </div>
         </article>
 
@@ -372,15 +328,14 @@
         <article class="card ink" data-category="fullstack" data-project-id="paperpulse" tabindex="0" role="button"
           aria-haspopup="dialog">
           <div class="card-top">
-            <span class="card-badge">Real-Time</span>
-            <span class="tags">WebSockets · Go · Redis</span>
+            <span class="card-badge">Real-time</span>
+            <span class="tags">Web app</span>
           </div>
           <h3>PaperPulse Sync</h3>
-          <p>Real-time collaborative whiteboard with peer-to-peer ink stroke synchronization, CRDT conflict resolution,
-            and tactile drawing physics.</p>
+          <p>A shared whiteboard where several people can draw together live, and nothing gets lost if someone's internet drops.</p>
           <div class="card-footer">
-            <span class="tags">Distributed Systems</span>
-            <span class="card-inspect-hint">inspect sketch →</span>
+            <span class="tags">Live collaboration</span>
+            <span class="card-inspect-hint">see details →</span>
           </div>
         </article>
 
@@ -388,15 +343,14 @@
         <article class="card ink" data-category="tools" data-project-id="shikisynth" tabindex="0" role="button"
           aria-haspopup="dialog">
           <div class="card-top">
-            <span class="card-badge">Web Audio</span>
-            <span class="tags">Web Audio API · Vanilla JS</span>
+            <span class="card-badge">Experiment</span>
+            <span class="tags">Browser toy</span>
           </div>
           <h3>ShikiSynth Audio</h3>
-          <p>A browser-based synthesizer that sonifies drawing gestures, translating pen pressure, speed, and strokes
-            into ambient procedural harmonies.</p>
+          <p>A drawing toy that turns your pen strokes into music: faster, bigger or curvier strokes change the sound.</p>
           <div class="card-footer">
-            <span class="tags">Audio Experiment</span>
-            <span class="card-inspect-hint">inspect sketch →</span>
+            <span class="tags">Sound experiment</span>
+            <span class="card-inspect-hint">see details →</span>
           </div>
         </article>
       </div>
@@ -421,7 +375,7 @@
         <p class="modal-desc" id="modalDescription">Detailed description...</p>
 
         <div class="modal-highlight-box">
-          <h4>Key Craftsmanship Highlights</h4>
+          <h4>What it does</h4>
           <ul id="modalHighlights"></ul>
         </div>
 
@@ -452,7 +406,7 @@
     <!-- JOURNEY SECTION: MANGA PAGE (4 PANELS) -->
     <section id="journey" class="journey-manga-section">
       <div class="journey-header-block">
-        <div class="hof-meta-tag">03 / THE STORY SO FAR</div>
+        <div class="hof-meta-tag">03 / EXPERIENCE</div>
         <h2 class="section-title write">my journey</h2>
         <svg class="doodle draw" style="width:min(320px,75%);height:14px;display:block;margin:8px auto"
           viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
@@ -540,15 +494,14 @@
     <!-- SKILLS SECTION (Categorized Icon Showcase) -->
     <section id="skills" class="skills-showcase-section">
       <div class="skills-header-wrap">
-        <div class="hof-meta-tag">04 / ARSENAL &amp; TECH STACK</div>
+        <div class="hof-meta-tag">04 / SKILLS</div>
         <h2 class="section-title write">what I use</h2>
         <svg class="doodle draw" style="width:min(340px,80%);height:14px;display:block;margin:10px auto"
           viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
           <path d="M4 10C70 2 150 14 220 8S300 4 336 9" />
         </svg>
         <p class="section-subtitle ink" style="text-align:center;max-width:720px;margin:0 auto 36px">
-          Tools, languages, runtimes, and frameworks I reach for when engineering high-performance systems, scaling
-          digital services, and building products.
+          The tools I use most, grouped by what they're for.
         </p>
       </div>
 
@@ -919,69 +872,32 @@
       <path d="M2 8C50 0 100 14 150 7S250 1 300 8 400 14 450 7 550 1 598 8" />
     </svg>
 
-    <!-- HALL OF FAME / ACHIEVEMENTS SECTION -->
-    <section class="hall-of-fame-container" id="hall-of-fame">
-      <div class="hof-header-wrap">
-        <div class="hof-meta-tag">05 / ACHIEVEMENTS</div>
-        <div class="hof-title-row">
-          <div class="hof-trophy-badge" aria-hidden="true">✦</div>
-          <h2 class="section-title write" style="margin:0;font-size:clamp(2.2rem,5vw,3.2rem);">achievements</h2>
-        </div>
-        <svg class="doodle draw" style="width:min(360px,80%);height:14px;display:block;margin:10px auto"
-          viewBox="0 0 360 14" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M4 10C70 2 150 14 220 8S310 4 356 9" />
-        </svg>
-        <p class="section-subtitle ink" style="text-align:center;max-width:680px;margin:0 auto">Competitions and
-          recognition outside of day-to-day work.</p>
-
-      </div>
-
-      <!-- Achievement Grid -->
-      <div class="hof-grid" id="hofGrid">
-        <!-- Populated dynamically from PORTFOLIO_CONFIG.achievements and user localStorage -->
-      </div>
-    </section>
-
-    <!-- DIVIDER -->
-    <svg class="doodle draw" style="width:100%;height:14px;display:block;margin:32px 0" viewBox="0 0 600 14"
-      preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2 8C50 0 100 14 150 7S250 1 300 8 400 14 450 7 550 1 598 8" />
-    </svg>
 
     <!-- CONTACT / LET'S BUILD SECTION -->
     <section class="contact-container" id="contact">
       <div class="contact-kurian-wrap">
         <div class="contact-meta-header">
-          <div class="contact-meta-num">06 / CONTACT</div>
-          <h2 class="contact-headline write">LET'S BUILD</h2>
-          <p class="contact-sub-motto ink">INTERNSHIPS, COLLABORATIONS, AND MESSY WORKFLOWS WELCOME</p>
+          <div class="contact-meta-num">05 / CONTACT</div>
+          <h2 class="contact-headline write">LET'S TALK</h2>
+          <p class="contact-sub-motto ink">OPEN TO INTERNSHIPS, FREELANCE WORK AND COLLABORATIONS</p>
         </div>
 
         <div class="contact-kurian-grid">
           <!-- Left Column: Speech bubble, Email copy box, Sticky notes -->
           <div class="contact-left-col">
             <div class="speech-bubble-row">
-              <div class="speech-avatar" title="Ahoy!">
-                <!-- Straw Hat Jolly Roger Mini Silhouette -->
-                <svg viewBox="0 0 40 40" width="34" height="34" class="doodle" aria-hidden="true">
-                  <path d="M6 22C6 16 14 14 20 14S34 16 34 22 26 26 20 26 6 24 6 22Z" fill="#dc2626" />
-                  <path d="M12 18C11 8 29 8 28 18" fill="#dc2626" />
-                  <path d="M12 17C17 20 23 20 28 17" stroke="#18181b" stroke-width="1.8" />
-                  <circle cx="16" cy="22" r="1.5" fill="#1c1917" />
-                  <circle cx="24" cy="22" r="1.5" fill="#1c1917" />
-                  <path d="M17 24Q20 27 23 24" stroke="#1c1917" stroke-width="1.5" fill="none" />
-                </svg>
+              <div class="speech-avatar">
+                <img src="images/deepak-wanted.jpg" alt="" width="44" height="44" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
               </div>
               <div class="speech-bubble ink">
-                Whether you need bespoke digital services at Synapse Calyx, want to collaborate with Cluster Community |
-                GU, or have an ambitious build in mind, I want to hear about it.
+                Have a project, a role or an idea in mind? Send me a message. I usually reply within a couple of days.
               </div>
             </div>
 
             <div class="contact-email-section ink">
               <span class="contact-field-label">EMAIL</span>
               <div class="email-copy-box">
-                <span class="email-text-val" id="contactEmailDisplay">deepak@synapsecalyx.com</span>
+                <span class="email-text-val" id="contactEmailDisplay">tech.deepakk@outlook.com</span>
                 <button class="copy-email-btn" id="copyEmailBtn" type="button" title="Copy email address to clipboard">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -993,7 +909,7 @@
             </div>
 
             <div class="sticky-notes-cluster">
-              <a class="contact-sticky-note blue" id="contactLinkedInLink" href="https://linkedin.com" target="_blank"
+              <a class="contact-sticky-note blue" id="contactLinkedInLink" href="https://www.linkedin.com/in/deepak-pandey-459080369" target="_blank"
                 rel="noopener" title="Visit LinkedIn">
                 <svg class="sticky-note-icon" viewBox="0 0 24 24" fill="currentColor">
                   <path
@@ -1011,12 +927,28 @@
                 <span class="sticky-note-title">GitHub ↗</span>
               </a>
 
+              <a class="contact-sticky-note" id="contactXLink" href="https://x.com/zerefgotchills" target="_blank"
+                rel="noopener" title="Visit X">
+                <svg class="sticky-note-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.17-8.2L2 3h6.34l4.37 5.78L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.57l11.1 14.43Z" />
+                </svg>
+                <span class="sticky-note-title">X ↗</span>
+              </a>
+
+              <a class="contact-sticky-note" id="contactBehanceLink" href="https://www.behance.net/zerefwhatever" target="_blank"
+                rel="noopener" title="Visit Behance">
+                <svg class="sticky-note-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8.2 11.3c.9-.4 1.6-1.2 1.6-2.4C9.8 6.7 8.2 6 6.3 6H1v12h5.5c2.1 0 4-1 4-3.4 0-1.5-.9-2.8-2.3-3.3ZM3.4 8h2.5c.9 0 1.6.3 1.6 1.2 0 .9-.7 1.3-1.5 1.3H3.4V8Zm2.8 8H3.4v-3.3h2.8c1.1 0 1.8.5 1.8 1.7 0 1.2-.8 1.6-1.8 1.6ZM18.6 9.1c-2.7 0-4.5 2-4.5 4.6 0 2.7 1.7 4.6 4.5 4.6 2.1 0 3.5-1 4.1-3h-2.2c-.2.7-1 1.1-1.8 1.1-1.3 0-2.1-.8-2.1-2.2h6.3c.2-2.8-1.3-5.1-4.3-5.1Zm-2 3.6c.1-1.1.8-1.8 1.9-1.8s1.7.7 1.8 1.8h-3.7ZM15.6 6.8h5.6v1.4h-5.6V6.8Z" />
+                </svg>
+                <span class="sticky-note-title">Behance ↗</span>
+              </a>
+
             </div>
           </div>
 
           <!-- Right Column: SEND A TRANSMISSION Card -->
           <div class="transmission-card ink">
-            <div class="transmission-card-title">SEND A TRANSMISSION</div>
+            <div class="transmission-card-title">SEND A MESSAGE</div>
             <form class="trans-form" id="transmissionForm">
               <div class="trans-grid-2">
                 <div class="trans-field">
@@ -1030,13 +962,13 @@
               </div>
 
               <div class="trans-field">
-                <label for="transProblem">The Problem</label>
-                <textarea id="transProblem" placeholder="Describe the workflow, idea, or challenge..."
+                <label for="transProblem">Message</label>
+                <textarea id="transProblem" placeholder="What would you like to work on?"
                   required></textarea>
               </div>
 
               <button type="submit" class="transmit-btn" id="transSubmitBtn">
-                <span>TRANSMIT</span>
+                <span>SEND</span>
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"
                   stroke-linecap="round" stroke-linejoin="round">
                   <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -1056,7 +988,10 @@
       <div class="footer-brand">Deepak <span>Pandey</span></div>
       <nav class="footer-links" aria-label="Footer">
         <a href="https://github.com/zerefnochills" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:deepak@synapsecalyx.com" id="footerEmailLink">Email</a>
+        <a href="https://www.linkedin.com/in/deepak-pandey-459080369" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/zerefgotchills" target="_blank" rel="noopener">X</a>
+        <a href="https://www.behance.net/zerefwhatever" target="_blank" rel="noopener">Behance</a>
+        <a href="mailto:tech.deepakk@outlook.com" id="footerEmailLink">Email</a>
         <a href="doodle.html" id="footerDoodleLink">Doodle Studio</a>
         <a href="stash-trial.html" class="footer-secret" title="Solve 4 riddles">Secret trial ✦</a>
       </nav>
@@ -1075,6 +1010,8 @@
   <script src="js/main.js"></script>
   <script src="js/polish.js"></script>
   <script src="js/page-transition.js"></script>
+  <script src="js/dispatches.js"></script>
+  <script src="js/motion.js"></script>
 </body>
 
 </html>

@@ -754,28 +754,6 @@ html.tab-is-inactive .ink-tape-track {
   box-shadow: 3px 3px 0 var(--accent) !important;
 }
 
-/* Achievements: centre the grid when there are only one or two cards */
-.hof-grid {
-  display: flex !important;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px !important;
-}
-
-.hof-grid .hof-card {
-  flex: 0 1 380px;
-}
-
-.hof-trophy-badge { display: none !important; }
-
-.hof-icon-seal {
-  border: 2.5px solid var(--accent) !important;
-  background: transparent !important;
-  color: var(--accent) !important;
-  border-radius: 6px !important;
-  transform: rotate(-6deg);
-}
-
 /* Contact: sticky notes become plain ink link cards */
 .contact-sticky-note {
   background: var(--paper-card) !important;
@@ -870,4 +848,389 @@ html.tab-is-inactive .ink-tape-track {
 
 @media (max-width: 640px) {
   .site-footer { padding-bottom: 88px; }
+}
+
+/* ==========================================================
+   6. DISPATCHES FEED (button + slide-in panel)
+   ========================================================== */
+.dispatch-fab {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px 10px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: #0b0b0d;
+  color: #f4f4f5;
+  font-family: var(--font-chewy, 'Chewy', sans-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  box-shadow: 4px 4px 0 var(--accent);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.25s ease;
+}
+
+.dispatch-fab:hover,
+.dispatch-fab:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+.dispatch-fab-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #52525b;
+}
+
+.dispatch-fab.has-new .dispatch-fab-dot {
+  background: #ef4444;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+  animation: dispatchPing 2s ease-out infinite;
+}
+
+@keyframes dispatchPing {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+  80%, 100% { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); }
+}
+
+.dispatch-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+}
+
+.dispatch-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 11, 13, 0.45);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.dispatch-panel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: min(420px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-card);
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 8px 8px 0 var(--ink);
+  outline: none;
+  transform: translateX(calc(100% + 40px));
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dispatch-layer.is-open .dispatch-backdrop { opacity: 1; }
+.dispatch-layer.is-open .dispatch-panel { transform: none; }
+
+.dispatch-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px 16px;
+  border-bottom: 3px solid var(--ink);
+  background: var(--paper-card);
+  position: relative;
+}
+
+/* Screentone only on the right side of the header, away from the text */
+.dispatch-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--ink) 1px, transparent 1.4px) 0 0 / 8px 8px;
+  opacity: 0.35;
+  -webkit-mask-image: linear-gradient(90deg, transparent 45%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 45%, #000 100%);
+  pointer-events: none;
+}
+
+.dispatch-head > * { position: relative; }
+
+.dispatch-kicker {
+  margin: 0 0 4px;
+  font-family: var(--mono, monospace);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.dispatch-head h2 {
+  margin: 0;
+  font-family: var(--font-spicy, 'Spicy Rice', sans-serif);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.dispatch-close {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper-card);
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.dispatch-close:hover { background: var(--ink); color: var(--paper-card); }
+
+.dispatch-list {
+  list-style: none;
+  margin: 0;
+  padding: 18px 22px 24px;
+  overflow-y: auto;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.dispatch-item {
+  position: relative;
+  padding: 14px 16px 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--ink);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.12s + var(--i) * 0.06s);
+}
+
+.dispatch-layer.is-open .dispatch-item { opacity: 1; transform: none; }
+
+.dispatch-item time {
+  font-family: var(--mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.dispatch-item h3 {
+  margin: 4px 0 6px;
+  font-family: var(--font-spicy, 'Spicy Rice', sans-serif);
+  font-weight: 400;
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+
+.dispatch-item img {
+  width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.dispatch-item p {
+  margin: 0;
+  font-family: var(--sans, sans-serif);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.dispatch-item a {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: var(--font-chewy, 'Chewy', sans-serif);
+  font-size: 1rem;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+}
+
+@media (max-width: 640px) {
+  .dispatch-fab { left: 14px; bottom: 14px; font-size: 0.95rem; padding: 8px 13px 8px 11px; }
+  .dispatch-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 82vh;
+    border-radius: 14px 14px 0 0;
+    border-bottom: none;
+    box-shadow: 0 -6px 0 var(--accent);
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dispatch-panel, .dispatch-item, .dispatch-backdrop { transition: none; }
+  .dispatch-fab.has-new .dispatch-fab-dot { animation: none; }
+}
+
+/* ==========================================================
+   7. ABOUT CARD (replaces the two logbook pages)
+   ========================================================== */
+.about-card {
+  max-width: 980px;
+  margin: 24px auto 0;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px 40px;
+  padding: clamp(22px, 4vw, 38px);
+  background: var(--paper-card);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.about-lead {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--font-spicy, 'Spicy Rice', sans-serif);
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.about-body p {
+  margin: 0 0 14px;
+  font-family: var(--sans, sans-serif);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.about-body strong { color: var(--accent); font-weight: 700; }
+
+.about-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.about-facts li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  font-family: var(--sans, sans-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.about-facts li:hover {
+  transform: translateX(4px);
+  box-shadow: -4px 0 0 var(--accent);
+}
+
+.about-facts li span {
+  font-family: var(--mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .about-card { grid-template-columns: 1fr; box-shadow: 5px 5px 0 var(--ink); }
+}
+
+#work > .section-title,
+#work > .section-subtitle { text-align: center; }
+
+/* ==========================================================
+   8. MOTION: ink-wipe reveals (see js/motion.js)
+   A 2px sliver stays visible at the start so the observer
+   still counts the element as on screen.
+   ========================================================== */
+html.mo-ready .mo {
+  opacity: 0;
+  clip-path: inset(-24px calc(100% - 2px) -24px -24px);
+  transition:
+    clip-path 0.75s cubic-bezier(0.77, 0, 0.18, 1) var(--mo-d, 0s),
+    opacity 0.35s ease var(--mo-d, 0s);
+}
+
+html.mo-ready .mo.mo-in {
+  opacity: 1;
+  clip-path: inset(-24px -24px -24px -24px);
+}
+
+/* Smoother default motion for interactive bits */
+.nav-link,
+.footer-links a,
+.playground-cta,
+.panel-more summary {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.mo-ready .mo { opacity: 1; clip-path: none; transition: none; }
+}
+
+/* ==========================================================
+   9. BRAND: ensō mark + katakana name
+   ========================================================== */
+.brand-enso {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  color: var(--ink);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand:hover .brand-enso { transform: rotate(-20deg) scale(1.06); }
+
+.brand-text-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+  gap: 3px;
+}
+
+.brand .logo.logo-ja {
+  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.logo-romaji {
+  font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.brand .brand-enso svg { width: 100% !important; height: 100% !important; }
+@media (min-width: 900px) {
+  .brand .logo.logo-ja { font-size: 1.3rem; }
+}
+@media (min-width: 900px) {
+  .brand .brand-enso { width: 46px; height: 46px; margin: -4px -2px; }
 }
