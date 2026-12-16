@@ -1,0 +1,8 @@
+.git/
+.gitignore
+.kiro/
+tests/
+README.md
+node_modules/
+test_results.json
+scratch/

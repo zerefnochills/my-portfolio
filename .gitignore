@@ -17,6 +17,7 @@ scratch/
 # Agent & tool scratch
 .agents/
 .gemini/
+.kiro/
 
 # Operating system files
 .DS_Store
