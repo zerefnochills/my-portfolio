@@ -8,13 +8,13 @@
 
 html:not([data-theme]),
 [data-theme="parchment"] {
-  --paper: #f3eee3;
-  --paper-card: #fffcf5;
+  --paper: #8059d8;
+  --paper-card: #efe9ff;
 }
 
 .ds {
-  --ds-ink: #141414;
-  --ds-red: #dc2626;
+  --ds-ink: #1b1036;
+  --ds-red: #d9134a;
   --ds-line: rgba(20, 20, 20, 0.14);
   --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
   background: var(--paper);
@@ -52,7 +52,7 @@ html:not([data-theme]),
   background: transparent;
   box-shadow: none;
   color: var(--ds-ink);
-  font-family: var(--sans, 'Inter', sans-serif);
+  font-family: var(--text);
   font-size: 0.92rem;
   font-weight: 600;
   text-decoration: none;
@@ -63,7 +63,7 @@ html:not([data-theme]),
 
 .ds .studio-title {
   margin: 0;
-  font-family: var(--font-spicy, 'Spicy Rice', sans-serif);
+  font-family: var(--display);
   font-weight: 400;
   font-size: 1.45rem;
   letter-spacing: 0.01em;
@@ -92,7 +92,7 @@ html:not([data-theme]),
   background: var(--paper-card);
   color: var(--ds-ink);
   box-shadow: 0 2px 0 var(--ds-ink);
-  font-family: var(--sans, 'Inter', sans-serif);
+  font-family: var(--text);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
@@ -177,7 +177,7 @@ html:not([data-theme]),
   border-radius: 6px;
   background: var(--ds-ink);
   color: #fff;
-  font-family: var(--sans, 'Inter', sans-serif);
+  font-family: var(--text);
   font-size: 0.78rem;
   font-weight: 600;
   white-space: nowrap;
@@ -209,7 +209,7 @@ html:not([data-theme]),
 .ds .canvas-status-bar {
   border-top: 1.5px solid var(--ds-line);
   background: var(--paper-card);
-  font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--text);
   font-size: 0.72rem;
   color: rgba(20, 20, 20, 0.6);
 }
@@ -244,7 +244,7 @@ html:not([data-theme]),
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--text);
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -254,7 +254,7 @@ html:not([data-theme]),
 
 .ds .ds-label b,
 .ds .ds-label small {
-  font-family: var(--sans, 'Inter', sans-serif);
+  font-family: var(--text);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0;
@@ -269,7 +269,7 @@ html:not([data-theme]),
 .ds .slider-header {
   display: flex;
   justify-content: space-between;
-  font-family: var(--sans, 'Inter', sans-serif);
+  font-family: var(--text);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ds-ink);
@@ -320,7 +320,7 @@ html:not([data-theme]),
   border-radius: 10px;
   background:
     radial-gradient(circle, var(--ds-line) 1px, transparent 1.4px) 0 0 / 10px 10px,
-    var(--paper);
+    var(--ds-tile);
   border: 1.5px solid var(--ds-line);
 }
 
@@ -341,7 +341,7 @@ html:not([data-theme]),
   border-radius: 999px;
   background: transparent;
   color: var(--ds-ink);
-  font-family: var(--sans, 'Inter', sans-serif);
+  font-family: var(--text);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -380,7 +380,7 @@ html:not([data-theme]),
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--sans, 'Inter', sans-serif);
+  font-family: var(--text);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ds-ink);
@@ -402,7 +402,7 @@ html:not([data-theme]),
 .ds .color-picker-input::-webkit-color-swatch { border: none; border-radius: 50%; }
 
 .ds .hex-display {
-  font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--text);
   font-size: 0.8rem;
   color: rgba(20, 20, 20, 0.6);
 }
@@ -422,7 +422,7 @@ html:not([data-theme]),
   aspect-ratio: 1;
   border: 1.5px solid var(--ds-line);
   border-radius: 10px;
-  background: var(--paper);
+  background: var(--ds-tile);
   color: var(--ds-ink);
   box-shadow: none;
   cursor: pointer;
@@ -451,10 +451,10 @@ html:not([data-theme]),
   padding: 8px 0;
   border: 1.5px solid var(--ds-line);
   border-radius: 8px;
-  background: var(--paper);
+  background: var(--ds-tile);
   color: var(--ds-ink);
   box-shadow: none;
-  font-family: var(--sans, 'Inter', sans-serif);
+  font-family: var(--text);
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
@@ -474,7 +474,7 @@ html:not([data-theme]),
   border: none;
   border-radius: 999px;
   box-shadow: 0 4px 0 var(--ds-red);
-  font-family: var(--sans, 'Inter', sans-serif);
+  font-family: var(--text);
   font-weight: 600;
 }
 
@@ -536,7 +536,7 @@ html:not([data-theme]),
     border-radius: 10px;
     background: transparent;
     color: #e4e4e7;
-    font-family: var(--sans, 'Inter', sans-serif);
+    font-family: var(--text);
     font-size: 0.66rem;
     font-weight: 600;
     transition: background 0.2s ease, color 0.2s ease;
@@ -580,7 +580,7 @@ html:not([data-theme]),
   }
 
   .ds .mob-panel-title {
-    font-family: var(--font-spicy, 'Spicy Rice', sans-serif);
+    font-family: var(--display);
     font-weight: 400;
     font-size: 1.3rem;
   }
@@ -591,7 +591,7 @@ html:not([data-theme]),
     border-radius: 999px;
     background: transparent;
     color: var(--ds-ink);
-    font-family: var(--sans, 'Inter', sans-serif);
+    font-family: var(--text);
     font-size: 0.8rem;
     font-weight: 600;
   }
@@ -622,10 +622,10 @@ html:not([data-theme]),
     padding: 10px 4px;
     border: 1.5px solid var(--ds-line);
     border-radius: 10px;
-    background: var(--paper);
+    background: var(--ds-tile);
     color: var(--ds-ink);
     box-shadow: none;
-    font-family: var(--sans, 'Inter', sans-serif);
+    font-family: var(--text);
     font-size: 0.78rem;
     font-weight: 600;
   }
@@ -637,7 +637,7 @@ html:not([data-theme]),
   .ds .mob-slider-label {
     display: flex;
     justify-content: space-between;
-    font-family: var(--sans, 'Inter', sans-serif);
+    font-family: var(--text);
     font-size: 0.85rem;
     font-weight: 600;
   }
@@ -653,3 +653,14 @@ html:not([data-theme]),
 @media (max-width: 768px) {
   .ds .mob-swatches { grid-template-columns: repeat(6, 38px); justify-content: start; }
 }
+
+/* Drawing room colours shared with the home page */
+.ds .studio-header.ds-top { background: var(--ds-ink); border-bottom-color: var(--ds-ink); }
+.ds .studio-title { font-size: 2rem; color: #fff; text-shadow: 1px 1px 0 #d9134a, 2px 2px 0 #d9134a, 3px 3px 0 #d9134a; }
+.ds .studio-title span { color: #fff; }
+.ds .ds-back { color: #fff; }
+.ds .ds-back:hover { background: rgba(255, 255, 255, 0.14); }
+.ds .tool-btn.primary { background: #d9134a; }
+.ds .tool-btn.primary:hover:not(:disabled) { background: #d9134a; }
+.ds .tool-btn.primary svg { color: #fff; stroke: #fff; }
+.ds { --ds-tile: #d9ccff; }

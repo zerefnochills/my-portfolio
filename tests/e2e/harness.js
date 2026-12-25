@@ -29,10 +29,9 @@ class AssertionReporter {
   constructor() {
     this.results = [];
     this.tiers = {
-      1: { name: 'Tier 1: Feature Coverage', assertions: 0, passed: 0, failed: 0 },
-      2: { name: 'Tier 2: Boundary & Corner Cases', assertions: 0, passed: 0, failed: 0 },
-      3: { name: 'Tier 3: Cross-Feature Combinations', assertions: 0, passed: 0, failed: 0 },
-      4: { name: 'Tier 4: Real-World Scenarios', assertions: 0, passed: 0, failed: 0 }
+      1: { name: 'Layout on every screen size', assertions: 0, passed: 0, failed: 0 },
+      2: { name: 'Scroll scenes and controls', assertions: 0, passed: 0, failed: 0 },
+      3: { name: 'Other pages, links and files', assertions: 0, passed: 0, failed: 0 }
     };
   }
 
@@ -275,25 +274,6 @@ class TestHarness {
     await this.send('Page.navigate', { url: fullUrl });
     // Wait for DOM ready
     await new Promise(r => setTimeout(r, 800));
-
-    // Fast-dismiss loader to ensure clean benchmark state
-    await this.evaluate(`
-      (() => {
-        sessionStorage.setItem('portfolio_visited', 'true');
-        const loader = document.getElementById('loader');
-        if (loader) {
-          loader.classList.add('done');
-          loader.style.display = 'none';
-        }
-        if (document.body) {
-          document.body.classList.remove('loading');
-        }
-        if (typeof window.enterSite === 'function') {
-          try { window.enterSite(); } catch (e) {}
-        }
-      })()
-    `);
-    await new Promise(r => setTimeout(r, 200));
   }
 
   async evaluate(code) {
@@ -327,170 +307,6 @@ class TestHarness {
     `);
     await new Promise(r => setTimeout(r, 150));
     return clicked;
-  }
-
-  async getMetrics(viewportWidth) {
-    return await this.evaluate(`
-      (() => {
-        const winW = window.innerWidth;
-        const winH = window.innerHeight;
-        const docW = document.documentElement ? document.documentElement.clientWidth : winW;
-        const scrollW = document.documentElement ? document.documentElement.scrollWidth : winW;
-        const bodyScrollW = (document.body && document.body.scrollWidth) || scrollW;
-        const scrollX = window.scrollX || window.pageXOffset || 0;
-        const scrollY = window.scrollY || window.pageYOffset || 0;
-
-        const main = document.querySelector('main');
-        const mainRect = main ? main.getBoundingClientRect() : null;
-        const mainStyle = main ? window.getComputedStyle(main) : null;
-
-        const hero = document.querySelector('.hero');
-        const heroRect = hero ? hero.getBoundingClientRect() : null;
-
-        const wanted = document.querySelector('.hero-portrait-frame') || document.querySelector('.wanted-poster-frame');
-        const wantedRect = wanted ? wanted.getBoundingClientRect() : null;
-        const wantedImg = document.querySelector('#heroPortraitImg') || document.querySelector('.hero-portrait-img') || document.querySelector('#wantedPhotoImg');
-        const wantedImgNatural = wantedImg ? {
-          complete: wantedImg.complete,
-          naturalWidth: wantedImg.naturalWidth,
-          naturalHeight: wantedImg.naturalHeight,
-          src: wantedImg.src,
-          currentSrc: wantedImg.currentSrc
-        } : null;
-
-        const skillsTicker = document.querySelector('.skills-ticker-tape');
-        const skillsTickerRect = skillsTicker ? skillsTicker.getBoundingClientRect() : null;
-        const routeDock = document.getElementById('voyageRouteDock');
-        const routeDockRect = routeDock ? routeDock.getBoundingClientRect() : null;
-
-        const journey = document.querySelector('#journey');
-        const journeyRect = journey ? journey.getBoundingClientRect() : null;
-
-        const celebrationBanner = document.querySelector('#voyageCelebrationBanner');
-        const revealBtn = document.querySelector('#journeyRevealBtn');
-        const showAllBtn = document.querySelector('#journeyShowAllBtn');
-
-        const shipAvatar = document.querySelector('#voyageShipAvatar');
-        const trackFill = document.querySelector('#voyageTrackFill');
-        const routeCounter = document.querySelector('#voyageRouteCounter');
-
-        const milestoneCards = Array.from(document.querySelectorAll('.voyage-milestone-card')).map((card, idx) => {
-          const cr = card.getBoundingClientRect();
-          const cs = window.getComputedStyle(card);
-          return {
-            index: idx + 1,
-            id: card.id,
-            revealed: card.classList.contains('is-revealed'),
-            active: card.classList.contains('is-active'),
-            hidden: card.classList.contains('is-hidden'),
-            stacked: card.classList.contains('is-stacked'),
-            position: cs.position,
-            top: cs.top,
-            rect: { top: cr.top, bottom: cr.bottom, left: cr.left, right: cr.right, width: cr.width, height: cr.height }
-          };
-        });
-
-        // Overflow detection across all visible elements
-        const overflows = [];
-        if (document.body) {
-          document.querySelectorAll('body *').forEach(el => {
-            const r = el.getBoundingClientRect();
-            if (r.right > docW + 1.5 || r.left < -1.5) {
-              const st = window.getComputedStyle(el);
-              if (st.display !== 'none' && st.visibility !== 'hidden' && parseFloat(st.opacity) > 0.05) {
-                overflows.push({
-                  tag: el.tagName,
-                  id: el.id,
-                  className: el.className && typeof el.className === 'string' ? el.className.slice(0, 40) : '',
-                  left: Math.round(r.left),
-                  right: Math.round(r.right),
-                  width: Math.round(r.width),
-                  overflowRight: Math.round(r.right - docW)
-                });
-              }
-            }
-          });
-        }
-
-        const htmlStyle = document.documentElement ? window.getComputedStyle(document.documentElement) : { overflowX: '' };
-        const bodyStyle = document.body ? window.getComputedStyle(document.body) : { overflowX: '' };
-
-        return {
-          winW,
-          winH,
-          docW,
-          scrollW,
-          bodyScrollW,
-          scrollX,
-          scrollY,
-          overflowXHtml: htmlStyle.overflowX,
-          overflowXBody: bodyStyle.overflowX,
-          main: mainRect ? {
-            left: Math.round(mainRect.left),
-            right: Math.round(mainRect.right),
-            width: Math.round(mainRect.width),
-            leftSpace: Math.round(mainRect.left),
-            rightSpace: Math.round(docW - mainRect.right),
-            centerDelta: Math.abs(Math.round(docW - mainRect.right) - Math.round(mainRect.left)),
-            marginLeft: mainStyle.marginLeft,
-            marginRight: mainStyle.marginRight
-          } : null,
-          hero: heroRect ? {
-            left: Math.round(heroRect.left),
-            right: Math.round(heroRect.right),
-            width: Math.round(heroRect.width)
-          } : null,
-          wanted: wantedRect ? {
-            left: Math.round(wantedRect.left),
-            right: Math.round(wantedRect.right),
-            width: Math.round(wantedRect.width),
-            height: Math.round(wantedRect.height),
-            aspectRatio: wantedRect.height > 0 ? wantedRect.width / wantedRect.height : 0
-          } : null,
-          wantedImg: wantedImgNatural,
-          skillsTicker: skillsTickerRect ? {
-            left: Math.round(skillsTickerRect.left),
-            right: Math.round(skillsTickerRect.right),
-            width: Math.round(skillsTickerRect.width)
-          } : null,
-          routeDock: routeDockRect ? {
-            top: Math.round(routeDockRect.top),
-            bottom: Math.round(routeDockRect.bottom),
-            height: Math.round(routeDockRect.height)
-          } : null,
-          journey: journeyRect ? {
-            top: Math.round(journeyRect.top),
-            bottom: Math.round(journeyRect.bottom),
-            height: Math.round(journeyRect.height)
-          } : null,
-          celebrationBanner: celebrationBanner ? {
-            visible: celebrationBanner.style.display !== 'none' && !celebrationBanner.classList.contains('is-hidden'),
-            display: window.getComputedStyle(celebrationBanner).display
-          } : null,
-          revealBtn: revealBtn ? {
-            present: true,
-            display: window.getComputedStyle(revealBtn).display,
-            visible: window.getComputedStyle(revealBtn).display !== 'none'
-          } : null,
-          showAllBtn: showAllBtn ? {
-            present: true,
-            display: window.getComputedStyle(showAllBtn).display
-          } : null,
-          shipAvatar: shipAvatar ? {
-            leftStyle: shipAvatar.style.left,
-            leftPercent: parseFloat(shipAvatar.style.left) || 0
-          } : null,
-          trackFill: trackFill ? {
-            widthStyle: trackFill.style.width,
-            widthPercent: parseFloat(trackFill.style.width) || 0
-          } : null,
-          routeCounter: routeCounter ? routeCounter.textContent.trim() : null,
-          milestones: milestoneCards,
-          overflowCount: overflows.length,
-          overflows: overflows.slice(0, 10)
-        };
-      })()
-    `);
   }
 
   async close() {

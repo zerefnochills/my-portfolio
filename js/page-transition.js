@@ -1,7 +1,7 @@
 /**
  * ==========================================================
  * PAGE CURTAIN TRANSITION ENGINE
- * Manga "panel slash" between pages: three ink slabs sweep
+ * Three slabs of colour sweep
  * across, a title stamps in, then the slabs slide away.
  * ==========================================================
  */
@@ -9,10 +9,10 @@
   'use strict';
 
   const ROUTE_CONFIG = {
-    'doodle.html': { title: 'DOODLE STUDIO', sub: 'grab a pen' },
-    'index.html': { title: 'DEEPAK PANDEY', sub: 'back to the portfolio' },
-    'stash-trial.html': { title: 'THE TRIAL', sub: 'four riddles · one secret' },
-    'treasure-chest.html': { title: 'UNLOCKED', sub: 'you earned this' }
+    'doodle.html': { title: 'Doodle Studio', sub: 'grab a pen' },
+    'index.html': { title: 'Deepak Pandey', sub: 'back to the portfolio' },
+    'stash-trial.html': { title: 'The Trial', sub: 'four riddles, one secret' },
+    'treasure-chest.html': { title: 'Unlocked', sub: 'you earned this' }
   };
 
   let curtainEl = null;
@@ -52,7 +52,7 @@
   function navigate(url, options) {
     ensureCurtainDOM();
     const key = getTargetKey(url);
-    const cfg = Object.assign({}, ROUTE_CONFIG[key] || { title: 'ONE MOMENT', sub: 'turning the page' }, options);
+    const cfg = Object.assign({}, ROUTE_CONFIG[key] || { title: 'One moment', sub: 'turning the page' }, options);
 
     // Save transition state for entrance on target page
     try {

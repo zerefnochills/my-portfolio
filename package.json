@@ -1,14 +1,13 @@
 {
   "name": "deepak-pandey-portfolio",
-  "version": "2.0.0",
-  "description": "Interactive One Piece & Hand-Drawn Doodle Portfolio for Deepak Pandey",
+  "version": "3.0.0",
+  "description": "Illustrated pirate-voyage portfolio for Deepak Pandey",
   "main": "index.html",
   "scripts": {
     "test": "node tests/e2e/runner.js",
     "test:tier1": "node tests/e2e/runner.js --tier=1",
     "test:tier2": "node tests/e2e/runner.js --tier=2",
-    "test:tier3": "node tests/e2e/runner.js --tier=3",
-    "test:tier4": "node tests/e2e/runner.js --tier=4"
+    "test:tier3": "node tests/e2e/runner.js --tier=3"
   },
   "dependencies": {
     "@vercel/analytics": "^1.4.1"

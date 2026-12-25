@@ -1,29 +1,16 @@
 #!/usr/bin/env node
 
 /**
- * E2E Test Suite Runner for Portfolio Modernization
- *
- * Runs 4 tiers of comprehensive opaque-box E2E tests:
- * - Tier 1: Feature Coverage (>= 35 assertions)
- * - Tier 2: Boundary & Corner Cases (>= 35 assertions)
- * - Tier 3: Cross-Feature Combinations (>= 7 tests)
- * - Tier 4: Real-World Scenarios (>= 5 workflows)
- *
- * Usage:
+ * Browser tests for the portfolio. Needs Chrome, nothing else.
  *   node tests/e2e/runner.js
- *   node tests/e2e/runner.js --tier=1
- *   node tests/e2e/runner.js --tier=1,2
- *   node tests/e2e/runner.js --tier=all
+ *   node tests/e2e/runner.js --tier=1      (1 layout, 2 scenes, 3 other pages)
  *   node tests/e2e/runner.js --json=test_results.json
  */
 
 const fs = require('fs');
 const path = require('path');
 const { TestHarness } = require('./harness');
-const { runTier1 } = require('./tier1_feature_coverage');
-const { runTier2 } = require('./tier2_boundary_corner');
-const { runTier3 } = require('./tier3_cross_feature');
-const { runTier4 } = require('./tier4_real_world');
+const { runTier1, runTier2, runTier3 } = require('./site.test');
 
 // Parse CLI flags
 const args = process.argv.slice(2);
@@ -31,7 +18,7 @@ const tierArg = args.find(a => a.startsWith('--tier='));
 const jsonArg = args.find(a => a.startsWith('--json='));
 const bail = args.includes('--bail');
 
-let selectedTiers = [1, 2, 3, 4];
+let selectedTiers = [1, 2, 3];
 if (tierArg) {
   const val = tierArg.split('=')[1].toLowerCase();
   if (val !== 'all') {
@@ -47,7 +34,7 @@ if (jsonArg) {
 async function main() {
   const startTime = Date.now();
   console.log('\n======================================================');
-  console.log('  PORTFOLIO MODERNIZATION: AUTOMATED E2E TEST RUNNER');
+  console.log('  PORTFOLIO BROWSER TESTS');
   console.log('======================================================');
   console.log(`Active Tiers: [ ${selectedTiers.join(', ')} ]`);
   console.log(`Time: ${new Date().toISOString()}`);
@@ -85,11 +72,6 @@ async function main() {
     if (selectedTiers.includes(3)) {
       await runTier3(harness);
       if (bail && harness.reporter.tiers[3].failed > 0) throw new Error('Bail on Tier 3 failure');
-    }
-
-    if (selectedTiers.includes(4)) {
-      await runTier4(harness);
-      if (bail && harness.reporter.tiers[4].failed > 0) throw new Error('Bail on Tier 4 failure');
     }
 
   } catch (err) {

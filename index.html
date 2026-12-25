@@ -1,16 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="static">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description"
-    content="A hand-crafted developer and designer portfolio sketched in ink and paper with interactive doodles, live projects, and playful animations.">
-  <meta name="theme-color" content="#fcf3c6">
-  <!-- OpenGraph / Social Metadata -->
-  <meta property="og:title" content="Deepak Pandey – Founder @ Synapse Calyx | Portfolio">
-  <meta property="og:description"
-    content="A hand-crafted developer and designer portfolio sketched in ink and paper with sound effects and digital sketchbook studio.">
+  <title>Deepak Pandey, Founder of Synapse Calyx</title>
+  <meta name="description" content="Deepak Pandey is the founder of Synapse Calyx. He builds websites, apps and creative code. An illustrated voyage through his projects, skills and journey.">
+  <meta name="theme-color" content="#3b3fb8">
+  <meta property="og:title" content="Deepak Pandey, Founder of Synapse Calyx">
+  <meta property="og:description" content="An illustrated voyage through my projects, skills and journey.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zerefnochills.vercel.app/">
   <meta property="og:image" content="https://zerefnochills.vercel.app/images/og-preview.jpg">
@@ -23,995 +21,840 @@
   <link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <title>Deepak Pandey – Founder @ Synapse Calyx | Portfolio & Digital Sketchbook</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Chewy&family=Spicy+Rice&family=Patrick+Hand&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <!-- Official Devicon Tech Stack Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-  <link rel="stylesheet" href="css/polish.css">
+  <link rel="preload" href="fonts/PirataOne.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/voyage.css">
   <link rel="stylesheet" href="css/page-transition.css">
-  <link rel="stylesheet" href="css/manga.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E3%83%87%E3%82%A3%E3%83%BC%E3%83%91%E3%83%83%E3%82%AF&display=swap">
-  <!-- Vercel Web Analytics -->
   <script>
+    /* The page works without scripts or motion ("static"). Full motion switches on here. */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.remove('static');
+    document.documentElement.classList.add('js');
+    try { if (sessionStorage.getItem('page_transition_state')) document.documentElement.classList.add('page-is-transitioning'); } catch (e) { }
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script>
-    (function () {
-      if (sessionStorage.getItem('page_transition_state')) {
-        document.documentElement.classList.add('page-is-transitioning');
-      }
-      var ua = navigator.userAgent || navigator.vendor || window.opera || '';
-      if (/Android/i.test(ua)) {
-        document.documentElement.classList.add('is-android');
-      }
-    })();
-  </script>
-<script>document.documentElement.setAttribute("data-theme","parchment");try{localStorage.removeItem("portfolio_theme")}catch(e){}</script></head>
+</head>
 
 <body>
+  <div class="page-curtain-transition" id="pageCurtainTransition" aria-hidden="true"></div>
+  <a class="skip" href="#work">Skip to projects</a>
 
-  <!-- CINEMATIC SHUTTER CURTAIN TRANSITION -->
-  <div class="page-curtain-transition" id="pageCurtainTransition" aria-hidden="true">
-    <div class="page-curtain-panel" id="pageCurtainPanel">
-      <div class="page-curtain-content">
-        <div class="page-curtain-badge" id="pageCurtainBadge">
-          <div class="page-curtain-icon" id="pageCurtainIcon"></div>
-          <div class="page-curtain-title" id="pageCurtainTitle"></div>
-          <div class="page-curtain-sub" id="pageCurtainSub"></div>
-          <div class="page-curtain-track">
-            <div class="page-curtain-bar"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- Shared artwork: the captain, the crest, card art -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="gSkin" x1="0" x2="1"><stop offset="0" stop-color="#d9986b"/><stop offset="1" stop-color="#c07a55"/></linearGradient>
+<linearGradient id="gStraw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f4a93a"/></linearGradient>
+<linearGradient id="gXray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ff4ff"/><stop offset="1" stop-color="#4c7dff"/></linearGradient>
+<linearGradient id="gFire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a2a"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#fff6c9"/></linearGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#ffc561" stop-opacity=".75"/><stop offset=".45" stop-color="#ff8a4a" stop-opacity=".25"/><stop offset="1" stop-color="#ff8a4a" stop-opacity="0"/></radialGradient>
+<linearGradient id="gWax" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc27a"/><stop offset=".35" stop-color="#e8574f"/><stop offset="1" stop-color="#7c1f45"/></linearGradient>
+</defs>
+<!-- Deepak's own jolly roger: straw hat skull over a crossed pen and sword -->
+<symbol id="roger" viewBox="0 0 120 120">
+<g stroke="var(--rg,#fff)" stroke-width="7" stroke-linecap="round" fill="none">
+<path d="M14 106 100 34"/><path d="M106 106 20 34"/>
+</g>
+<path d="M8 112 12 97 24 107Z" fill="var(--rg,#fff)"/>
+<path d="M92 88 106 100M98 104 110 90" stroke="var(--rg,#fff)" stroke-width="6" stroke-linecap="round"/>
+<path d="M60 32c-22 0-34 14-34 32 0 11 5 18 13 22v12c0 5 4 8 8 8h26c4 0 8-3 8-8V86c8-4 13-11 13-22 0-18-12-32-34-32Z" fill="var(--rg,#fff)" stroke="var(--ko,#1b1036)" stroke-width="4"/>
+<ellipse cx="47" cy="68" rx="9" ry="10" fill="var(--ko,#1b1036)"/><ellipse cx="73" cy="68" rx="9" ry="10" fill="var(--ko,#1b1036)"/>
+<path d="M60 78l-5 8h10Z" fill="var(--ko,#1b1036)"/>
+<path d="M45 94h30M53 89v11M60 89v11M67 89v11" stroke="var(--ko,#1b1036)" stroke-width="3" fill="none"/>
+<path d="M32 46C31 22 42 10 60 10s29 12 28 36Z" fill="var(--rh,#ffd23f)" stroke="var(--ko,#1b1036)" stroke-width="4"/>
+<path d="M31 38c16 6 42 6 58 0l1 12H30Z" fill="var(--rb,#f0164f)"/>
+<path d="M8 48c10-6 24-6 52-6s42 0 52 6c4 3 2 7-3 8-26 5-72 5-98 0-5-1-7-5-3-8Z" fill="var(--rh,#ffd23f)" stroke="var(--ko,#1b1036)" stroke-width="4"/>
+</symbol>
+<symbol id="streak" viewBox="0 0 420 180">
+<path d="M0 168c38-34 58-24 92-52 24-20 50-6 78-30 28-23 58-8 86-30C294 26 338 44 420 0c-30 40-54 42-76 68-26 30-60 16-88 40-30 26-62 8-96 30-42 28-96 10-160 30Z" fill="var(--c1,#ff8fc0)"/>
+<path d="M0 168c44-26 66-14 100-34 28-16 52-2 82-24 28-20 56-6 84-28 36-28 78-20 154-82-30 40-54 42-76 68-26 30-60 16-88 40-30 26-62 8-96 30-42 28-96 10-160 30Z" fill="var(--c2,#e85aa8)"/>
+<path d="M96 114c22-16 48-4 74-26M258 54c36-28 74-14 130-38M176 104c26-16 52-4 78-24" stroke="var(--c3,#ffd98a)" stroke-width="4" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="spark" viewBox="0 0 40 40"><path d="M20 0c1.500 13 5 18 20 20-15 2-18.500 7-20 20-1.500-13-5-18-20-20C15 18 18.500 13 20 0Z" fill="currentColor"/></symbol>
+<!-- THE CAPTAIN, front view. Colours are variables so the sketch version can reuse it -->
+<symbol id="captain" viewBox="0 0 600 1120">
+<g stroke="var(--ln,#1b1036)" stroke-width="var(--lw,5)" stroke-linejoin="round" stroke-linecap="round">
+<!-- sword behind -->
+<path d="M404 662 512 900l-13 7L386 672Z" fill="var(--steel,#3a2a86)"/>
+<!-- coat back -->
+<path d="M196 420C160 600 138 760 128 934l92 22 80-250 80 250 92-22C462 760 440 600 404 420Z" fill="var(--coat2,#1f1454)"/>
+<!-- legs -->
+<path d="M228 690 218 984h76l6-216 6 216h76l-10-294Z" fill="var(--pant,#3b2a8f)"/>
+<path d="M300 768 306 984h76l-10-294h-30l6 210-32 4Z" fill="var(--pant2,#2a1c6e)" stroke="none"/>
+<path d="M228 690 218 984h76l6-216 6 216h76l-10-294Z" fill="none"/>
+<!-- boots -->
+<path d="M208 950h92v96c0 18-10 26-28 26h-84c-20 0-24-22-8-34 18-12 28-22 28-40Z" fill="var(--boot,#b0304f)"/>
+<path d="M392 950h-92v96c0 18 10 26 28 26h84c20 0 24-22 8-34-18-12-28-22-28-40Z" fill="var(--boot,#b0304f)"/>
+<path d="M362 950h30v48c0 18 10 28 28 40 16 12 12 34-8 34h-40c10-34-8-70-10-122Z" fill="var(--boot2,#7c1f45)" stroke="none"/>
+<path d="M392 950h-92v96c0 18 10 26 28 26h84c20 0 24-22 8-34-18-12-28-22-28-40Z" fill="none"/>
+<path d="M200 938h104v28H200ZM296 938h104v28H296Z" fill="var(--gold,#ffd23f)"/>
+<!-- chest / open shirt -->
+<path d="M222 400h156l14 260H208Z" fill="var(--shirt,#fff5e6)"/>
+<path d="M262 392h76l-18 150-20 34-20-34Z" fill="var(--skin,#d08a60)"/>
+<path d="M300 420l38-28-18 150-20 34Z" fill="var(--skin2,#a9644a)" stroke="none"/>
+<path d="M262 392h76l-18 150-20 34-20-34Z" fill="none"/>
+<path d="M340 440l38-30 14 250h-46Z" fill="var(--shirt2,#d9c6e8)" stroke="none"/>
+<!-- neck -->
+<path d="M264 318h72v64c0 26-72 26-72 0Z" fill="var(--skin,#d08a60)"/>
+<path d="M300 330h36v52c0 12-14 18-30 19Z" fill="var(--skin2,#a9644a)" stroke="none"/>
+<path d="M264 340v42c0 26 72 26 72 0v-42" fill="none"/>
+<!-- pendant -->
+<path d="M262 396c10 50 22 66 38 74 16-8 28-24 38-74" fill="none" stroke="var(--gold,#ffd23f)"/>
+<circle cx="300" cy="484" r="17" fill="var(--gold,#ffd23f)"/><path d="M300 473l5 11-5 11-5-11Z" fill="var(--red,#f0164f)" stroke-width="2"/>
+<!-- sash -->
+<path d="M206 640c50 18 138 18 188 0l6 56c-56 18-144 18-200 0Z" fill="var(--red,#f0164f)"/>
+<path d="M340 655c22-2 40-8 54-15l6 56c-18 6-38 10-58 12Z" fill="var(--red2,#a80f45)" stroke="none"/>
+<path d="M208 662c56 16 128 16 186 0" fill="none" stroke-width="3"/>
+<path d="M226 700c-4 50-24 84-44 116l34 8c22-32 36-70 38-118Z" fill="var(--red,#f0164f)"/>
+<rect x="272" y="644" width="56" height="54" rx="10" fill="var(--gold,#ffd23f)"/><circle cx="300" cy="671" r="13" fill="var(--red,#f0164f)" stroke-width="3"/>
+<!-- sword hilt -->
+<path d="M380 640l28 34 14-10-26-36Z" fill="var(--gold,#ffd23f)"/><path d="M372 606l24 26-14 14-24-28c-6-8 6-20 14-12Z" fill="var(--steel,#3a2a86)"/>
+<!-- coat front panels -->
+<path d="M236 380c-34 8-56 20-62 58-8 60-2 140-4 210-2 90-22 190-42 286l74 18c22-110 42-230 38-330 0-90 6-160-4-242Z" fill="var(--coat,#4a35c4)"/>
+<path d="M364 380c34 8 56 20 62 58 8 60 2 140 4 210 2 90 22 190 42 286l-74 18c-22-110-42-230-38-330 0-90-6-160 4-242Z" fill="var(--coat,#4a35c4)"/>
+<path d="M400 400c18 10 24 20 26 38 8 60 2 140 4 210 2 90 22 190 42 286l-36 9c-22-120-40-240-36-330 4-80 6-140 0-213Z" fill="var(--coat2,#2b1d7d)" stroke="none"/>
+<path d="M214 480c-6 120 0 260-46 440" fill="none" stroke="var(--coat2,#2b1d7d)" stroke-width="4"/>
+<path d="M364 380c34 8 56 20 62 58 8 60 2 140 4 210 2 90 22 190 42 286l-74 18c-22-110-42-230-38-330 0-90-6-160 4-242Z" fill="none"/>
+<!-- gold hem -->
+<path d="M136 896l74 18-8 38-74-18ZM464 896l-74 18 8 38 74-18Z" fill="var(--gold,#ffd23f)"/>
+<!-- lapels -->
+<path d="M258 366c-22 6-34 14-38 26l-8 120 34 28 18-20-2-122Z" fill="var(--red,#f0164f)"/>
+<path d="M342 366c22 6 34 14 38 26l8 120-34 28-18-20 2-122Z" fill="var(--red2,#c01050)"/>
+<circle cx="228" cy="580" r="9" fill="var(--gold,#ffd23f)"/><circle cx="372" cy="580" r="9" fill="var(--gold,#ffd23f)"/>
+<circle cx="227" cy="620" r="9" fill="var(--gold,#ffd23f)"/><circle cx="373" cy="620" r="9" fill="var(--gold,#ffd23f)"/>
+<!-- arms -->
+<path d="M186 398c-40 8-58 40-62 82L92 690l70 14 38-170c8-50 10-90-14-136Z" fill="var(--coat,#4a35c4)"/>
+<path d="M414 398c40 8 58 40 62 82l32 210-70 14-38-170c-8-50-10-90 14-136Z" fill="var(--coat,#4a35c4)"/>
+<path d="M452 416c14 14 22 38 24 64l32 210-32 7-24-180c-4-40-2-70 0-101Z" fill="var(--coat2,#2b1d7d)" stroke="none"/>
+<path d="M414 398c40 8 58 40 62 82l32 210-70 14-38-170c-8-50-10-90 14-136Z" fill="none"/>
+<!-- epaulettes -->
+<path d="M206 384c-44-8-84 14-92 58 32-12 68-14 100-4Z" fill="var(--gold,#ffd23f)"/><path d="M394 384c44-8 84 14 92 58-32-12-68-14-100-4Z" fill="var(--gold2,#f2a32e)"/>
+<path d="M120 440l-6 22M138 435l-6 24M158 431l-4 24M180 430l-2 24M200 432v20M480 440l6 22M462 435l6 24M442 431l4 24M420 430l2 24M400 432v20" stroke="var(--gold,#ffd23f)" stroke-width="7"/>
+<!-- cuffs -->
+<path d="M94 652l78 16-10 48-80-16Z" fill="var(--red,#f0164f)"/><path d="M506 652l-78 16 10 48 80-16Z" fill="var(--red2,#c01050)"/>
+<path d="M84 692l80 16-2 12-80-16ZM516 692l-80 16 2 12 80-16Z" fill="var(--gold,#ffd23f)" stroke-width="3"/>
+<!-- hands -->
+<path d="M88 710l66 13c8 26 6 52-8 72-14 16-46 12-56-4-12-22-12-54-2-81Z" fill="var(--skin,#d08a60)"/><path d="M104 762l4 32M122 766l2 32M140 762v26" fill="none" stroke-width="3.500"/>
+<path d="M512 710l-66 13c-8 26-6 52 8 72 14 16 46 12 56-4 12-22 12-54 2-81Z" fill="var(--skin,#d08a60)"/><path d="M496 762l-4 32M478 766l-2 32M460 762v26" fill="none" stroke-width="3.500"/>
+<!-- log pose on wrist -->
+<path d="M84 700l76 15-4 18-76-15Z" fill="var(--boot2,#7c1f45)"/><circle cx="118" cy="716" r="22" fill="var(--cyan,#5ff0e0)"/><path d="M118 702l5 14-5 14-5-14Z" fill="var(--red,#f0164f)" stroke-width="2"/><path d="M104 708c3-6 8-9 13-9" stroke="#fff" stroke-width="3" fill="none"/>
+<!-- hair behind -->
+<path d="M206 176c-30 40-22 92-6 118-12 2-20-2-26-6 4 24 24 34 42 34 8 14 22 22 36 22h96c14 0 28-8 36-22 18 0 38-10 42-34-6 4-14 8-26 6 16-26 24-78-6-118Z" fill="var(--hair,#241552)"/>
+<!-- ears -->
+<path d="M222 232c-18-8-28 6-24 24 4 16 16 26 28 20Z" fill="var(--skin,#d08a60)"/><path d="M378 232c18-8 28 6 24 24-4 16-16 26-28 20Z" fill="var(--skin2,#a9644a)"/>
+<circle cx="394" cy="280" r="7" fill="var(--gold,#ffd23f)" stroke-width="3"/>
+<!-- face -->
+<path d="M220 180c-4 60 0 100 22 130 16 22 38 36 58 36s42-14 58-36c22-30 26-70 22-130Z" fill="var(--skin,#d08a60)"/>
+<path d="M336 180h44c4 60 0 100-22 130-14 20-34 33-52 36 26-24 34-60 32-100Z" fill="var(--skin2,#b06c4c)" stroke="none"/>
+<path d="M220 180c-4 60 0 100 22 130 16 22 38 36 58 36s42-14 58-36c22-30 26-70 22-130" fill="none"/>
+<!-- brows -->
+<path d="M234 214c16-14 34-14 50-3l-3 11c-16-8-30-7-45 2ZM366 214c-16-14-34-14-50-3l3 11c16-8 30-7 45 2Z" fill="var(--hair,#241552)" stroke-width="2"/>
+<!-- eyes -->
+<g class="cap-eyes"><path d="M236 246c10-16 36-18 48 2-10 18-38 18-48-2ZM364 246c-10-16-36-18-48 2 10 18 38 18 48-2Z" fill="var(--shirt,#fff)" stroke-width="4"/>
+<circle cx="262" cy="246" r="11" fill="var(--iris,#5a2f1c)" stroke-width="3"/><circle cx="338" cy="246" r="11" fill="var(--iris,#5a2f1c)" stroke-width="3"/>
+<circle cx="266" cy="242" r="3.500" fill="#fff" stroke="none"/><circle cx="342" cy="242" r="3.500" fill="#fff" stroke="none"/></g>
+<!-- nose, grin, scar -->
+<path d="M302 246c-2 18-10 26-10 34 6 6 14 6 20 1" fill="none" stroke-width="4"/>
+<path d="M264 302c22 10 52 8 74-6-4 24-20 34-38 34-16 0-30-8-36-28Z" fill="var(--shirt,#fff)" stroke-width="4"/><path d="M280 308l3 18M300 309l1 20M320 304l-2 18" stroke-width="2.500" fill="none"/>
+<!-- curtain fringe -->
+<path d="M208 166c-14 46-6 86 8 116 8-24 10-40 24-58 20-22 48-26 60-54 12 28 40 32 60 54 14 18 16 34 24 58 14-30 22-70 8-116Z" fill="var(--hair,#241552)"/>
+<path d="M226 200c-8 20-10 38-8 52M252 196c-12 12-18 20-20 30M350 196c12 12 18 20 20 30" stroke="var(--hair2,#6a4fd8)" stroke-width="5" fill="none"/>
+<g transform="translate(0 -20)">
+<!-- straw hat -->
+<path d="M206 160C200 74 240 28 300 28s100 46 94 132Z" fill="var(--straw,#ffd257)"/>
+<path d="M340 36c38 20 58 64 54 124h-40c6-50 4-92-14-124Z" fill="var(--straw2,#ee9f38)" stroke="none"/>
+<path d="M206 160C200 74 240 28 300 28s100 46 94 132" fill="none"/>
+<path d="M204 122c58 22 134 22 192 0l-1 46H205Z" fill="var(--red,#f0164f)"/><path d="M356 134c14-3 28-7 40-12l-1 46h-44Z" fill="var(--red2,#a80f45)" stroke="none"/>
+<path d="M128 168c36-26 96-30 172-30s136 4 172 30c14 12 8 24-10 28-90 20-234 20-324 0-18-4-24-16-10-28Z" fill="var(--straw,#ffd257)"/>
+<path d="M138 196c90 20 234 20 324 0 18-4 24-16 10-28-8 14-24 16-40 18-84 12-180 12-264 0-16-2-32-4-40-18-14 12-8 24 10 28Z" fill="var(--straw2,#ee9f38)" stroke="none"/>
+<path d="M128 168c36-26 96-30 172-30s136 4 172 30c14 12 8 24-10 28-90 20-234 20-324 0-18-4-24-16-10-28Z" fill="none"/>
+<path d="M236 90c6-18 16-30 30-38M176 164l24-8M230 154l30-4M336 150l30 4M400 156l24 8" stroke="var(--straw3,#fff0b0)" stroke-width="5" fill="none"/>
+</g>
+</g>
+<!-- hard rim light, right side -->
+<g fill="none" stroke="var(--rim,#fff04d)" stroke-width="6" stroke-linecap="round" class="rim">
+<path d="M388 92c3 8 5 16 5 24M374 214c2 40-2 66-18 90M470 440c4 14 6 28 8 42l28 190M514 736c2 18-2 40-10 52M424 1040c6 8 4 22-6 26"/>
+</g>
+</symbol>
+<!-- same pose, under the scanner -->
+<symbol id="captain-xray" viewBox="0 0 600 1120">
+<path d="M206 140C200 54 240 8 300 8s100 46 94 132M128 148c36-26 96-30 172-30s136 4 172 30c14 12 8 24-10 28-90 20-234 20-324 0-18-4-24-16-10-28ZM186 398c-40 8-58 40-62 82L88 710c-10 27-10 59 2 81 10 16 42 20 56 4M414 398c40 8 58 40 62 82l36 230c10 27 10 59-2 81-10 16-42 20-56 4M174 438c-8 60-2 140-4 210-2 90-22 190-42 286l74 18M426 438c8 60 2 140 4 210 2 90 22 190 42 286l-74 18M208 966v32c0 18-10 28-28 40-16 12-12 34 8 34h84c18 0 28-8 28-26v-80M392 966v32c0 18 10 28 28 40 16 12 12 34-8 34h-84c-18 0-28-8-28-26" fill="rgba(122,86,255,.16)" stroke="#8d6bff" stroke-width="5" stroke-linejoin="round" opacity=".85"/>
+<g fill="#3558e6" stroke="url(#gXray)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<!-- skull -->
+<path d="M300 92c-62 0-92 44-92 100 0 34 12 58 30 72l4 36c2 14 10 20 22 20h72c12 0 20-6 22-20l4-36c18-14 30-38 30-72 0-56-30-100-92-100Z"/>
+<path d="M252 318c0 26 18 38 48 38s48-12 48-38Z"/>
+<!-- brain -->
+<g style="opacity:var(--o0,1)"><path d="M300 112c-20-14-48-4-52 14-20 4-26 26-14 40-6 20 12 36 32 32 10 10 26 8 34-2 8 10 24 12 34 2 20 4 38-12 32-32 12-14 6-36-14-40-4-18-32-28-52-14Z" fill="#ff5fae" stroke="#ffc1e4"/><path d="M300 112v84M262 136c12 0 18 8 16 18M338 136c-12 0-18 8-16 18M250 172c10-6 20-4 26 4M350 172c-10-6-20-4-26 4" fill="none" stroke="#ffc1e4" stroke-width="4"/></g>
+<path d="M234 236c2-22 42-26 50-4 4 18-6 34-24 34s-26-14-26-30ZM366 236c-2-22-42-26-50-4-4 18 6 34 24 34s26-14 26-30Z" fill="#120a33"/>
+<path d="M300 256l-12 24h24Z" fill="#120a33"/>
+<path d="M254 306h92M266 296v22M282 296v24M300 296v24M318 296v24M334 296v22" stroke-width="4"/>
+<!-- spine -->
+<path d="M286 366h28v16h-28ZM286 388h28v16h-28ZM288 560h24v18h-24ZM286 584h28v18h-28ZM286 608h28v18h-28ZM284 632h32v18h-32Z"/>
+<!-- collar bones -->
+<path d="M292 410c-40-10-74-8-104 6-8 4-6 14 4 12 34-8 66-6 100 6ZM308 410c40-10 74-8 104 6 8 4 6 14-4 12-34-8-66-6-100 6Z"/>
+<path d="M290 414h20l4 120-14 18-14-18Z"/>
+<!-- ribs -->
+<g fill="none" stroke-width="11"><path d="M286 442c-40-8-68 2-80 30M286 468c-44-8-74 6-86 40M286 494c-44-6-72 10-82 44M288 520c-38-2-60 14-68 46M314 442c40-8 68 2 80 30M314 468c44-8 74 6 86 40M314 494c44-6 72 10 82 44M312 520c38-2 60 14 68 46"/></g>
+<!-- heart -->
+<g style="opacity:var(--o1,1)"><path d="M340 474c14-22 46-12 44 14-2 24-26 40-44 54-18-14-42-30-44-54-2-26 30-36 44-14Z" fill="#ff2f5f" stroke="#ffb3c4"/><path d="M312 498h14l8-16 12 32 8-16h14" fill="none" stroke="#fff" stroke-width="4"/></g>
+<!-- stomach engine -->
+<g style="opacity:var(--o2,1)"><path d="M252 566h96c10 0 14 6 14 14v60c0 10-6 14-14 14h-96c-8 0-14-4-14-14v-60c0-8 4-14 14-14Z" fill="#ffb52e" stroke="#ffe7a3"/><path d="M238 592h124M238 622h124" stroke="#ffe7a3" stroke-width="4"/><circle cx="260" cy="579" r="4" fill="#fff" stroke="none"/><circle cx="260" cy="607" r="4" fill="#fff" stroke="none"/><circle cx="260" cy="638" r="4" fill="#fff" stroke="none"/><path d="M284 579h60M284 607h44M284 638h52" stroke="#a84b00" stroke-width="5"/></g>
+<!-- pelvis -->
+<path d="M300 664c-30-14-66-14-82 0-12 14-2 46 18 60 16 10 30 4 38-10 6-10 46-10 52 0 8 14 22 20 38 10 20-14 30-46 18-60-16-14-52-14-82 0Z"/>
+<!-- arms -->
+<path d="M158 424c-14 2-18 16-12 26l-14 96c-10 6-10 20 0 24l20 3c10-2 12-14 6-22l16-94c10-8 6-32-16-33ZM442 424c14 2 18 16 12 26l14 96c10 6 10 20 0 24l-20 3c-10-2-12-14-6-22l-16-94c-10-8-6-32 16-33Z"/>
+<path d="M126 582l-20 118 12 3 20-118ZM150 587l-20 118 12 3 18-118ZM474 582l20 118-12 3-20-118ZM450 587l20 118-12 3-18-118Z"/>
+<!-- hands -->
+<g style="opacity:var(--o3,1)" fill="#14b8a6" stroke="#b7fff4"><path d="M100 716l52 9-4 24-52-9ZM96 746l12 3-4 40-10-3ZM114 750l12 2-2 42-11-1ZM132 752l12 2 2 38-11 1Z"/><path d="M500 716l-52 9 4 24 52-9ZM504 746l-12 3 4 40 10-3ZM486 750l-12 2 2 42 11-1ZM468 752l-12 2-2 38 11 1Z"/><path d="M70 782l70 18-4 16-70-18-20-14Z" fill="#5ff0e0"/></g>
+<!-- legs -->
+<g style="opacity:var(--o4,1)"><path d="M242 716c-12 0-16 14-8 22l4 108c-10 8-8 24 4 26h22c10-2 12-18 2-26l0-108c8-10 0-22-10-22Z"/><path d="M358 716c12 0 16 14 8 22l-4 108c10 8 8 24-4 26h-22c-10-2-12-18-2-26v-108c-8-10 0-22 10-22Z"/>
+<path d="M236 882h30l-4 130h-22ZM364 882h-30l4 130h22Z"/></g>
+<path d="M242 1020h24c10 10 14 22 14 36h-86c2-14 26-18 48-36Z"/>
+<!-- mechanical boot -->
+<g style="opacity:var(--o5,1)" fill="#7f5cff" stroke="#e2d6ff"><path d="M328 960h52v50h-52Z"/><path d="M320 1016h68c4 16 26 20 32 40h-100Z"/><circle cx="354" cy="985" r="13" fill="#5ff0e0"/><path d="M354 964v8M354 998v8M333 985h8M367 985h8M336 1036h20M366 1036h20" stroke-width="5"/><path d="M328 900v60M380 900v60" stroke="#5ff0e0" stroke-width="4" stroke-dasharray="6 8"/></g>
+</g>
+</symbol>
+<symbol id="cardback" viewBox="0 0 400 600">
+<path d="M0 0h400v600H0Z" fill="#6d47d6"/><path d="M0 0h400l-22 22H22v556L0 600Z" fill="#8f69f2"/><path d="M400 0v600H0l22-22h356V22Z" fill="#4b2ba6"/>
+<path d="M30 30h340v540H30Z" fill="#2a1766"/>
+<g fill="none" stroke="#3f2791" stroke-width="5"><path d="M44 100a26 26 0 0 0 52 0"/><path d="M96 100a26 26 0 0 0 52 0"/><path d="M148 100a26 26 0 0 0 52 0"/><path d="M200 100a26 26 0 0 0 52 0"/><path d="M252 100a26 26 0 0 0 52 0"/><path d="M304 100a26 26 0 0 0 52 0"/><path d="M70 136a26 26 0 0 0 52 0"/><path d="M122 136a26 26 0 0 0 52 0"/><path d="M174 136a26 26 0 0 0 52 0"/><path d="M226 136a26 26 0 0 0 52 0"/><path d="M278 136a26 26 0 0 0 52 0"/><path d="M330 136a26 26 0 0 0 52 0"/><path d="M44 172a26 26 0 0 0 52 0"/><path d="M96 172a26 26 0 0 0 52 0"/><path d="M148 172a26 26 0 0 0 52 0"/><path d="M200 172a26 26 0 0 0 52 0"/><path d="M252 172a26 26 0 0 0 52 0"/><path d="M304 172a26 26 0 0 0 52 0"/><path d="M70 208a26 26 0 0 0 52 0"/><path d="M122 208a26 26 0 0 0 52 0"/><path d="M174 208a26 26 0 0 0 52 0"/><path d="M226 208a26 26 0 0 0 52 0"/><path d="M278 208a26 26 0 0 0 52 0"/><path d="M330 208a26 26 0 0 0 52 0"/><path d="M44 244a26 26 0 0 0 52 0"/><path d="M96 244a26 26 0 0 0 52 0"/><path d="M148 244a26 26 0 0 0 52 0"/><path d="M200 244a26 26 0 0 0 52 0"/><path d="M252 244a26 26 0 0 0 52 0"/><path d="M304 244a26 26 0 0 0 52 0"/><path d="M70 280a26 26 0 0 0 52 0"/><path d="M122 280a26 26 0 0 0 52 0"/><path d="M174 280a26 26 0 0 0 52 0"/><path d="M226 280a26 26 0 0 0 52 0"/><path d="M278 280a26 26 0 0 0 52 0"/><path d="M330 280a26 26 0 0 0 52 0"/><path d="M44 316a26 26 0 0 0 52 0"/><path d="M96 316a26 26 0 0 0 52 0"/><path d="M148 316a26 26 0 0 0 52 0"/><path d="M200 316a26 26 0 0 0 52 0"/><path d="M252 316a26 26 0 0 0 52 0"/><path d="M304 316a26 26 0 0 0 52 0"/><path d="M70 352a26 26 0 0 0 52 0"/><path d="M122 352a26 26 0 0 0 52 0"/><path d="M174 352a26 26 0 0 0 52 0"/><path d="M226 352a26 26 0 0 0 52 0"/><path d="M278 352a26 26 0 0 0 52 0"/><path d="M330 352a26 26 0 0 0 52 0"/><path d="M44 388a26 26 0 0 0 52 0"/><path d="M96 388a26 26 0 0 0 52 0"/><path d="M148 388a26 26 0 0 0 52 0"/><path d="M200 388a26 26 0 0 0 52 0"/><path d="M252 388a26 26 0 0 0 52 0"/><path d="M304 388a26 26 0 0 0 52 0"/><path d="M70 424a26 26 0 0 0 52 0"/><path d="M122 424a26 26 0 0 0 52 0"/><path d="M174 424a26 26 0 0 0 52 0"/><path d="M226 424a26 26 0 0 0 52 0"/><path d="M278 424a26 26 0 0 0 52 0"/><path d="M330 424a26 26 0 0 0 52 0"/><path d="M44 460a26 26 0 0 0 52 0"/><path d="M96 460a26 26 0 0 0 52 0"/><path d="M148 460a26 26 0 0 0 52 0"/><path d="M200 460a26 26 0 0 0 52 0"/><path d="M252 460a26 26 0 0 0 52 0"/><path d="M304 460a26 26 0 0 0 52 0"/><path d="M70 496a26 26 0 0 0 52 0"/><path d="M122 496a26 26 0 0 0 52 0"/><path d="M174 496a26 26 0 0 0 52 0"/><path d="M226 496a26 26 0 0 0 52 0"/><path d="M278 496a26 26 0 0 0 52 0"/><path d="M330 496a26 26 0 0 0 52 0"/></g>
+<path d="M30 30h340l-60 70H90Z" fill="#7d57e6"/><path d="M200 30h170l-60 70H200Z" fill="#5a37bd"/>
+<path d="M30 570h340l-60-70H90Z" fill="#5a37bd"/><path d="M200 570H30l60-70h110Z" fill="#7d57e6"/>
+<path d="M30 30l60 70v400l-60 70Z" fill="#4b2ba6"/><path d="M370 30l-60 70v400l60 70Z" fill="#3c2189"/>
+<path d="M90 100h220v400H90Z" fill="none" stroke="#9f7dff" stroke-width="4"/>
+<!-- brackets -->
+<path d="M0 250h44v100H0ZM400 250h-44v100h44Z" fill="#8f69f2" stroke="#2a1766" stroke-width="4"/>
+<!-- corner gems -->
+<g fill="#ff6a5a"><path d="M18 18h58L18 76ZM382 18h-58l58 58ZM18 582h58l-58-58ZM382 582h-58l58-58Z"/></g>
+<g fill="#ffb18a"><path d="M18 18h58L36 36ZM382 18h-58l40 18ZM18 582v-58l18 40ZM382 582v-58l-18 40Z"/></g>
+<!-- cutlasses -->
+<g stroke="#1b1036" stroke-width="5" stroke-linejoin="round">
+<g id="cut"><path d="M288 142l30-34 18 18-34 30Z" fill="#c4284f"/><path d="M262 140c18-6 40 14 34 36l-14-8-18-16Z" fill="#ffd23f"/><path d="M268 154l20 20C240 240 190 330 120 440c-14 14-30 14-34 10 0-14 4-30 14-42C170 320 220 230 268 154Z" fill="#a9b6ff"/><path d="M288 174C240 240 190 330 120 440c-14 14-30 14-34 10 80-90 130-190 190-288Z" fill="#6b6fe0" stroke="none"/></g>
+<use href="#cut" transform="matrix(-1 0 0 1 400 0)"/>
+</g>
+<!-- spikes + gem -->
+<path d="M200 176l18 48 44-22-10 48 50 6-38 40 38 40-50 6 10 48-44-22-18 48-18-48-44 22 10-48-50-6 38-40-38-40 50-6-10-48 44 22Z" fill="#8f69f2" stroke="#1b1036" stroke-width="5"/>
+<path d="M200 216l70 40v80l-70 40-70-40v-80Z" fill="#1b1036"/>
+<path d="M200 228l60 34v68l-60 34-60-34v-68Z" fill="#f0416a"/><path d="M200 228l60 34-26 14-34-18-34 18-26-14Z" fill="#ffb18a"/><path d="M260 262v68l-26-14v-40ZM140 262v68l26-14v-40Z" fill="#d42a63"/><path d="M200 364l60-34-26-14-34 18-34-18-26 14Z" fill="#8c0d3e"/><path d="M200 258l34 18v40l-34 18-34-18v-40Z" fill="#ff7a6a"/><path d="M200 258l34 18-68 40v-40Z" fill="#ffa98a"/>
+<use href="#roger" x="160" y="396" width="80" height="80" style="--rg:#c9b5ff;--rh:#c9b5ff;--rb:#6d47d6;--ko:#2a1766"/>
+</symbol><symbol id="front-inkflow" viewBox="0 0 400 340">
+<path d="M0 0h400v340H0Z" fill="#1d2f7a"/><circle cx="200" cy="130" r="112" fill="#3f63d6"/><path d="M0 240c60-24 90 14 150-4s80-20 130 0 80 0 120-10v114H0Z" fill="#14b8a6"/>
+<g stroke="#1b1036" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M80 250l112 22v60L64 306ZM320 250l-112 22v60l128-26Z" fill="#fff5e6"/><path d="M192 272h16v60h-16Z" fill="#f0164f"/>
+<path d="M100 272l74 14M98 288l74 14M300 272c-20 14-30-6-44 10s-20 4-30 14" fill="none" stroke="#8f7bff"/>
+<path d="M150 210c-60 0-80 30-96 14s6-34 18-22M160 226c-40 40-80 26-84 8M250 210c60 0 80 30 96 14s-6-34-18-22M176 232c-6 40-30 40-40 30M224 232c6 40 30 40 40 30" fill="none" stroke="#1b1036" stroke-width="30"/><path d="M150 210c-60 0-80 30-96 14s6-34 18-22M160 226c-40 40-80 26-84 8M250 210c60 0 80 30 96 14s-6-34-18-22M176 232c-6 40-30 40-40 30M224 232c6 40 30 40 40 30" fill="none" stroke="#ff6fae" stroke-width="20"/>
+<path d="M124 130c0-60 34-94 76-94s76 34 76 94c0 40-10 60-20 90-20 20-92 20-112 0-10-30-20-50-20-90Z" fill="#ff6fae"/><path d="M230 44c30 14 46 44 46 86 0 40-10 60-20 90-10 10-30 14-50 15 40-50 50-120 24-191Z" fill="#d43b8c" stroke="none"/><path d="M124 130c0-60 34-94 76-94s76 34 76 94c0 40-10 60-20 90-20 20-92 20-112 0-10-30-20-50-20-90Z" fill="none"/>
+<circle cx="170" cy="146" r="21" fill="#fff"/><circle cx="230" cy="146" r="21" fill="#fff"/><circle cx="175" cy="150" r="9" fill="#1b1036"/><circle cx="225" cy="150" r="9" fill="#1b1036"/><path d="M188 184c8 8 16 8 24 0" fill="none"/>
+<path d="M318 190l34-110c16-20 30-20 30-20 4 20-2 34-10 46l-38 90Z" fill="#fff5e6"/><path d="M318 190l16 6-22 34Z" fill="#ffd23f"/></g>
+<g fill="#1b1036"><circle cx="120" cy="80" r="9"/><circle cx="96" cy="104" r="5"/><circle cx="290" cy="60" r="7"/></g>
+</symbol>
+<symbol id="front-voyagemap" viewBox="0 0 400 340">
+<path d="M0 0h400v340H0Z" fill="#a83268"/><path d="M0 0h400v170H0Z" fill="#d14a7e"/>
+<g stroke="#1b1036" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M40 70l100-24 110 26 110-26v216l-110 26-110-26-100 24Z" fill="#ffe3a8"/><path d="M140 46l110 26v216l-110-26Z" fill="#f6c779"/>
+<path d="M70 200c-6-30 20-50 44-46 20 4 20 24 40 26 24 2 20 34 0 42-34 12-78 10-84-22Z" fill="#35d6c0"/><path d="M250 120c10-26 50-30 64-10s10 44-14 50-60-10-50-40Z" fill="#35d6c0"/><path d="M200 240c10-14 40-12 44 4s-50 18-44-4Z" fill="#35d6c0"/>
+<path d="M106 186c30-50 60 20 90-20s30-60 84-36" fill="none" stroke="#f0164f" stroke-width="7" stroke-dasharray="4 15"/><path d="M270 118l24 24M294 118l-24 24" stroke="#f0164f" stroke-width="9"/>
+<circle cx="306" cy="238" r="58" fill="#ffd23f"/><circle cx="306" cy="238" r="42" fill="#2a1766"/></g>
+<g class="needle"><path d="M306 202l12 36h-24Z" fill="#f0164f"/><path d="M306 274l12-36h-24Z" fill="#fff"/></g>
+<path d="M92 168l-10-34 14 10 10-16 8 16 14-8-10 32Z" fill="#6d47d6" stroke="#1b1036" stroke-width="4"/>
+</symbol>
+<symbol id="front-paperpulse" viewBox="0 0 400 340">
+<path d="M0 0h400v340H0Z" fill="#2d74d6"/><circle cx="310" cy="70" r="44" fill="#ffd98a"/><g fill="#8fd0ff"><path d="M0 250c40-30 70-20 90-6 20-30 70-30 90-4 30-20 60-10 76 10 30-20 100-24 144 10v80H0Z"/></g>
+<g stroke="#1b1036" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M96 136L122 190M200 96v70M304 146l-24 44" fill="none" stroke-width="4"/>
+<path d="M108 180c60 12 130-14 186 4l-10 110c-60-12-110 10-170-2Z" fill="#fff8ea"/><path d="M130 260c20-50 40 10 60-26s34 24 74-20" fill="none" stroke="#f0164f" stroke-width="8"/><circle cx="150" cy="212" r="10" fill="#35d6c0"/><path d="M226 262l24-6-10 18Z" fill="#6d47d6"/>
+<g transform="translate(96 120) scale(0.8 1)"><path d="M0 0C-20-30-60-34-80-20c24 4 36 16 50 34ZM8 0c14-34 50-46 76-36-26 8-36 26-44 44Z" fill="#fff"/><path d="M-34 20C-30-4 30-14 44 10c4 20-60 34-78 10Z" fill="#fff"/><path d="M40 4l22 8-22 6Z" fill="#ffb52e"/><path d="M14-6c0-12 26-14 28 0Z" fill="#3f63d6"/><circle cx="32" cy="4" r="3" fill="#1b1036"/></g><g transform="translate(200 80) scale(1 1)"><path d="M0 0C-20-30-60-34-80-20c24 4 36 16 50 34ZM8 0c14-34 50-46 76-36-26 8-36 26-44 44Z" fill="#fff"/><path d="M-34 20C-30-4 30-14 44 10c4 20-60 34-78 10Z" fill="#fff"/><path d="M40 4l22 8-22 6Z" fill="#ffb52e"/><path d="M14-6c0-12 26-14 28 0Z" fill="#3f63d6"/><circle cx="32" cy="4" r="3" fill="#1b1036"/></g><g transform="translate(306 130) scale(-0.8 1)"><path d="M0 0C-20-30-60-34-80-20c24 4 36 16 50 34ZM8 0c14-34 50-46 76-36-26 8-36 26-44 44Z" fill="#fff"/><path d="M-34 20C-30-4 30-14 44 10c4 20-60 34-78 10Z" fill="#fff"/><path d="M40 4l22 8-22 6Z" fill="#ffb52e"/><path d="M14-6c0-12 26-14 28 0Z" fill="#3f63d6"/><circle cx="32" cy="4" r="3" fill="#1b1036"/></g></g>
+</symbol>
+<symbol id="front-shikisynth" viewBox="0 0 400 340">
+<path d="M0 0h400v340H0Z" fill="#47207f"/>
+<g fill="none" stroke-width="12" stroke-linecap="round"><path d="M236 170c30-40 30-90-4-130" stroke="#ff6fae"/><path d="M276 190c44-60 42-120-2-170" stroke="#ffd23f"/><path d="M316 206c56-76 56-140 4-206" stroke="#5ff0e0"/></g>
+<g stroke="#1b1036" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M50 250c-10-90 50-160 130-150 70 10 90 70 70 120-10 30-40 60-80 70-50 10-110 0-120-40Z" fill="#ffe3a8"/><path d="M200 106c56 20 66 72 50 114-10 30-40 60-80 70-20 4-40 4-60 2 80-20 120-100 90-186Z" fill="#f2a32e" stroke="none"/><path d="M50 250c-10-90 50-160 130-150 70 10 90 70 70 120-10 30-40 60-80 70-50 10-110 0-120-40Z" fill="none"/>
+<path d="M84 250c-6-60 30-110 84-104 44 6 54 50 34 76-18 22-54 20-58-4-2-18 18-26 28-14" fill="none" stroke="#a83268" stroke-width="9"/><circle cx="96" cy="276" r="9" fill="#f0164f"/>
+<path d="M20 310c40-30 70 14 110-6s80-20 120 0 70-20 130-10" fill="none" stroke="#5ff0e0" stroke-width="9"/><path d="M356 292l28-70 14 6-24 70-16 14Z" fill="#fff8ea"/></g>
+<g fill="#fff"><path d="M118 40v40a12 10 0 1 1-8-9V34l40-10v38a12 10 0 1 1-8-9V36Z"/></g>
+</symbol>
+<!-- journey card faces -->
+<symbol id="jc-helm" viewBox="0 0 100 140"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="50" cy="70" r="26"/><circle cx="50" cy="70" r="7"/><path d="M50 32v30M50 78v30M12 70h30M58 70h30M23 43l21 21M56 76l21 21M77 43L56 64M44 76L23 97"/></g></symbol>
+<symbol id="jc-crew" viewBox="0 0 100 140"><path d="M28 32v78M28 34c20-10 30 10 50 0v36c-20 10-30-10-50 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46" cy="96" r="7" fill="currentColor"/><circle cx="64" cy="96" r="7" fill="currentColor"/><circle cx="82" cy="96" r="7" fill="currentColor"/></symbol>
+<symbol id="jc-ship" viewBox="0 0 100 140"><path d="M14 88h72c-4 18-14 24-24 24H36c-12 0-20-8-22-24ZM50 84V30M50 34c18 6 26 20 26 42H50M44 42c-10 8-16 18-18 34h18" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="jc-sun" viewBox="0 0 100 140"><path d="M26 88a24 24 0 0 1 48 0M10 88h80M22 102h56M36 116h28M50 36v14M18 56l10 10M82 56L72 66" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol><symbol id="wright" viewBox="0 0 180 420"><g stroke="#1b1036" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 320h26v76H60ZM98 320h26v76H98Z" fill="#5a2038"/><path d="M50 392h38v16H46c-2-8 0-14 4-16ZM96 392h38c6 2 8 8 6 16H96Z" fill="#ffd23f"/>
+<path d="M50 130c-14 60-20 140-20 210h124c0-70-8-150-22-210Z" fill="var(--wc,#4a6ff0)"/><path d="M112 130h20c14 60 22 140 22 210h-26c0-80-4-150-16-210Z" fill="var(--wc2,#2d45b8)" stroke="none"/><path d="M50 130c-14 60-20 140-20 210h124c0-70-8-150-22-210Z" fill="none"/><path d="M90 240v98" fill="none"/>
+<path d="M54 134c-26 10-34 50-30 90l50 14 6-24-28-14Z" fill="var(--wc,#4a6ff0)"/><path d="M70 212l34-16 18 50-34 16Z" fill="#fff5e6"/><path d="M84 218l16-8M90 232l16-8" stroke-width="4"/>
+<path d="M76 100h30v34H76Z" fill="#a9644a"/><ellipse cx="92" cy="74" rx="36" ry="40" fill="#a9644a"/>
+<path d="M56 84C46 30 70 18 94 18s44 14 36 62c-4 20-14 30-24 34-20 4-44 0-50-30Z" fill="var(--wh,#1b1036)"/><path d="M52 56c0-34 80-34 80 0Z" fill="var(--wb,#f0164f)"/><path d="M52 54h82c4 6 0 10-8 10H60c-8 0-12-4-8-10Z" fill="var(--wb,#f0164f)"/><path d="M50 66l-18 18 22-6Z" fill="var(--wb,#f0164f)"/></g></symbol></svg>
 
-  <!-- SVG Turbulence Filter for Hand-Drawn Wobble -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="wobble">
-      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="4" />
-      <feDisplacementMap in="SourceGraphic" scale="2.5" />
-    </filter>
-  </svg>
-
-  <!-- LOADER: manga title page -->
-  <div id="loader" role="status" aria-label="Loading portfolio">
-    <div class="mg-loader-lines" aria-hidden="true"></div>
-    <div class="mg-loader-card">
-      <div class="mg-loader-top">
-        <span class="mg-loader-kicker">VOL.01 · THE PORTFOLIO</span>
-        <button class="hat-wrapper mg-seal" id="hatClicker" type="button" title="Stamp the seal" aria-label="Stamp the seal">DP</button>
-      </div>
-      <div class="mg-loader-name" aria-hidden="true">DEEPAK<br><span>PANDEY</span></div>
-      <div class="mg-bubble">
-        <div class="quote" id="q">“As long as I live, there are infinite chances.”</div>
-        <div class="by" id="by">— Monkey D. Luffy</div>
-      </div>
-      <div class="mg-loader-foot">
-        <svg class="mg-loader-bar" id="bar" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
-          <path class="mg-bar-base" d="M4 13C70 7 150 17 316 11" />
-          <path class="mg-bar-ink" pathLength="1" d="M4 13C70 7 150 17 316 11" />
-        </svg>
-        <div class="pct" id="pct">0%</div>
-      </div>
-      <button class="skip-loader-btn" id="skipLoaderBtn" type="button" aria-label="Skip intro">
-        <span>Skip ➜</span>
-      </button>
-    </div>
-  </div>
-
-  <main>
-    <!-- NAVIGATION -->
-    <header class="site-header">
-      <nav class="nav-island">
-        <div class="nav-brand-row">
-          <a class="brand" href="#top" title="Back to top">
-            <span class="brand-enso" aria-hidden="true">
-              <svg viewBox="0 0 64 64" width="36" height="36">
-                <path d="M47 14 C36 6 16 9 11 27 C6 45 22 58 38 55 C52 52 58 38 54 26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
-                <path d="M54 26 C53 22 51 19 49 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-                <text x="32" y="43" text-anchor="middle" font-family="Spicy Rice, sans-serif" font-size="27" fill="#dc2626">D</text>
-                <circle cx="52" cy="12" r="2.2" fill="currentColor" />
-                <circle cx="57" cy="17" r="1.3" fill="currentColor" />
-              </svg>
-            </span>
-            <div class="brand-text-col">
-              <span class="logo logo-ja" id="siteLogoName" lang="ja" aria-label="Deepak">ディーパック</span>
-              <span class="logo-romaji" aria-hidden="true">DEEPAK</span>
-            </div>
-            <span class="logo-stamp">portfolio</span>
-          </a>
-        </div>
-
-        <!-- Tactile Dock Navigation Pills -->
-        <ul class="nav-links-dock" id="navLinksDock">
-          <li><a class="nav-link active" href="#top" data-section="top"><span>home</span></a></li>
-          <li><a class="nav-link" href="#work" data-section="work"><span>work</span></a></li>
-          <li><a class="nav-link" href="#journey" data-section="journey"><span>journey</span></a></li>
-          <li><a class="nav-link" href="#skills" data-section="skills"><span>skills</span></a></li>
-          <li><a class="nav-link" href="#contact" data-section="contact"><span>contact</span></a></li>
-        </ul>
-
-      </nav>
-    </header>
-
-    <!-- HERO SECTION -->
-    <header class="hero" id="top">
-      <!-- Hero Content Row: Balanced Columns -->
-      <div class="hero-content-row">
-        <div class="hero-left-col">
-          <h1 id="heroName"><span class="name-first">Deepak</span> <span class="name-last">Pandey</span></h1>
-          <svg class="doodle draw" style="width:min(420px,85%);height:8px;display:block;margin:2px 0 16px"
-            viewBox="0 0 380 8" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M2 4 L378 4" stroke="var(--ink, #18181b)" stroke-width="3" stroke-linecap="round" />
-          </svg>
-          <p class="hero-tagline ink" id="heroTagline" aria-label="Founder &amp; Software Craftsman &middot; Crafting scalable web platforms, digital systems, and creative code.">
-            <span class="typewriter-text" id="typewriterText">Founder &amp; Software Craftsman &middot; Crafting scalable web platforms, digital systems, and creative code.</span><span class="typewriter-cursor" aria-hidden="true">|</span>
-          </p>
-
-          <div class="hero-actions ink">
-            <a class="hero-btn primary" href="#work">
-              <span>Explore Works</span>
-              <svg class="doodle" viewBox="0 0 24 24" width="20" height="20">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-            <a class="hero-btn" href="#contact">
-              <span>Say Hello</span>
-              <svg class="doodle" viewBox="0 0 24 24" width="20" height="20">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-            </a>
-          </div>
-
-        </div>
-
-      <!-- Clean Straight Hero Portrait Frame -->
-      <div class="hero-portrait-frame ink" id="heroPortrait" role="region"
-        aria-label="Deepak Pandey Portrait">
-        <img id="heroPortraitImg" src="images/deepak-wanted.jpg"
-          alt="Deepak Pandey Portrait" class="hero-portrait-img" />
-      </div>
-    </div>
-
-    <!-- Compact Hero Bottom Bar: Stats Row & Animated Scroll Hint -->
-    <div class="hero-bottom-bar" role="region" aria-label="Quick Highlights &amp; Navigation">
-      <div class="hero-stats-row">
-        <span class="hero-stat-pill"><strong class="stat-num">3+ yrs</strong> experience</span>
-        <span class="hero-stat-sep" aria-hidden="true">&middot;</span>
-        <span class="hero-stat-pill"><strong class="stat-num">10+</strong> projects</span>
-        <span class="hero-stat-sep" aria-hidden="true">&middot;</span>
-        <span class="hero-stat-pill"><strong class="stat-num">2</strong> products shipped</span>
-      </div>
-      <a class="hero-scroll-hint" href="#work" title="Scroll down to explore works" aria-label="Scroll down to explore works">
-        <span class="scroll-hint-label">scroll down</span>
-        <svg class="doodle scroll-hint-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <path d="M12 4v16m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
-    </div>
+  <header class="nav" id="nav">
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a class="nav-mark" href="#top" aria-label="Deepak Pandey, back to top"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#roger"/></svg></a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-    <!-- ABOUT SECTION: CAPTAIN'S LOGBOOK & MANIFESTO -->
-    <section class="about-container" id="about">
-      <!-- Manga ink tape: two crossing bands (replaces the running-guy ticker) -->
-      <div class="ink-tape-cross" aria-label="Core stack and focus areas">
-        <div class="ink-tape ink-tape-back" aria-hidden="true">
-          <div class="ink-tape-track ink-tape-reverse">
-            <div class="ink-tape-group">
-              <span class="ink-word outline">FULL-STACK</span><span class="ink-sfx">ドン!</span>
-              <span class="ink-word outline">FOUNDER</span><span class="ink-sfx">ゴゴゴ</span>
-              <span class="ink-word outline">CREATIVE CODE</span><span class="ink-sfx">ドン!</span>
-              <span class="ink-word outline">DESIGN × ENGINEERING</span><span class="ink-sfx">ゴゴゴ</span>
-            </div>
-            <div class="ink-tape-group">
-              <span class="ink-word outline">FULL-STACK</span><span class="ink-sfx">ドン!</span>
-              <span class="ink-word outline">FOUNDER</span><span class="ink-sfx">ゴゴゴ</span>
-              <span class="ink-word outline">CREATIVE CODE</span><span class="ink-sfx">ドン!</span>
-              <span class="ink-word outline">DESIGN × ENGINEERING</span><span class="ink-sfx">ゴゴゴ</span>
-            </div>
+  <main>
+    <!-- 1. HERO, then the camera pulls back until the hero is the photo in the wanted poster -->
+    <section class="voyage" id="top">
+      <div class="voyage-run">
+      <div class="voyage-pin">
+
+        <div class="stage" id="stage">
+          <div class="sky"></div>
+          <div class="layer stars" style="--d:.15" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="layer sun" style="--d:.2" aria-hidden="true"></div>
+          <div class="layer streaks" style="--d:.35" aria-hidden="true">
+            <svg class="k1" viewBox="0 0 420 180"><use href="#streak"/></svg><svg class="k2" viewBox="0 0 420 180"><use href="#streak"/></svg><svg class="k3" viewBox="0 0 420 180"><use href="#streak"/></svg><svg class="k4" viewBox="0 0 420 180"><use href="#streak"/></svg><svg class="k5" viewBox="0 0 420 180"><use href="#streak"/></svg>
           </div>
+          <div class="layer isle-wrap" style="--d:.45"><svg class="art isle" viewBox="0 0 760 420" aria-hidden="true">
+<!-- skull rock -->
+<path d="M30 420c20-60 60-80 90-100 10-80 40-190 130-240 60-34 150-30 196 20 60 60 70 140 80 200 60 20 120 60 180 120Z" fill="#8a63d8"/>
+<path d="M446 100c60 60 70 140 80 200 60 20 120 60 180 120H470c20-110 20-220-24-320Z" fill="#6c47bd"/>
+<path d="M206 180c30-26 78-16 86 20 4 34-24 54-56 50-30-6-50-44-30-70ZM346 190c14-34 66-38 84-4 12 36-8 60-40 62-32-2-54-28-44-58Z" fill="#4d2f98"/>
+<path d="M312 240l-22 44h44Z" fill="#4d2f98"/>
+<path d="M230 316h170l-10 60h-28l-4-30-8 30h-30l-4-30-6 30h-30l-4-30-6 30h-28Z" fill="#4d2f98"/>
+<path d="M150 300c10-70 40-150 110-190" stroke="#b99aff" stroke-width="8" fill="none" stroke-linecap="round"/>
+<!-- waterfall from the eye -->
+<path class="isle-fall" d="M236 236c10 60 6 120 0 184h30c4-60 8-120-6-186Z" fill="#c9fff4" opacity=".85"/>
+<!-- palms -->
+<g fill="#3a2087"><path d="M300 72c4-26 12-44 22-58l6 4c-8 16-14 34-16 56ZM592 330c4-40 14-66 30-90l8 4c-14 26-20 50-22 86Z"/>
+<path d="M322 16c-20-14-40-10-52 4 18-6 34-4 50 2-20 2-34 14-38 32 12-14 24-22 40-26-6 14-4 28 6 40-2-16 2-28 6-38 10 6 18 16 22 30 4-20-4-34-16-38 16-4 30 0 44 10-8-20-28-28-50-20-2-4-6-4-12 4Z"/>
+<path d="M622 242c-24-16-50-12-64 6 22-8 42-6 60 2-24 2-42 18-46 40 14-18 30-28 48-32-8 18-4 34 8 48-2-18 2-32 6-46 14 8 24 20 28 38 4-24-6-42-20-48 20-4 38 0 54 14-10-26-34-34-60-26-4-4-8-4-14 4Z"/></g>
+</svg></div>
+          <div class="sea" aria-hidden="true"></div>
+          <div class="wave w1" aria-hidden="true"></div>
+          <div class="layer ship-wrap" style="--d:.8"><svg class="art ship" viewBox="0 0 520 520" aria-hidden="true">
+<g class="ship-bob" stroke="#1b1036" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<!-- masts -->
+<path d="M176 84h12v320h-12ZM322 40h14v360h-14Z" fill="#7a3b4e"/>
+<!-- rigging -->
+<path d="M182 90 60 392M329 48l118 330M329 48 182 200M329 48 230 392" fill="none" stroke-width="2"/>
+<!-- flag -->
+<g class="ship-flag"><path d="M329 14c26-10 44 10 70-2v40c-26 12-44-8-70 2Z" fill="#1b1036"/><use href="#roger" x="346" y="13" width="36" height="36"/></g>
+<!-- back sail -->
+<path d="M112 138h140c-12 44-10 78 4 124-50 14-100 14-148 0 14-46 16-80 4-124Z" fill="#fff1dc"/>
+<path d="M206 138h46c-12 44-10 78 4 124-16 5-32 8-48 9 10-48 10-90-2-133Z" fill="#e7b9d6" stroke="none"/>
+<path d="M128 138c10 40 10 86-2 129M158 138c8 44 8 92 0 134M206 138c12 43 12 85 2 133" stroke="#f0164f" stroke-width="10" fill="none" opacity=".85"/>
+<path d="M112 138h140c-12 44-10 78 4 124-50 14-100 14-148 0 14-46 16-80 4-124Z" fill="none"/>
+<path d="M100 130h164v12H100Z" fill="#a85a5c"/>
+<!-- main sails -->
+<path d="M258 76h146c-8 22-8 38 2 58H254c10-20 12-36 4-58Z" fill="#fff1dc"/><path d="M364 76h40c-8 22-8 38 2 58h-42c8-20 8-38 0-58Z" fill="#e7b9d6" stroke="none"/>
+<path d="M236 146h186c-16 60-14 108 6 168-68 18-134 18-198 0 20-60 22-108 6-168Z" fill="#fff8ea"/>
+<path d="M368 146h54c-16 60-14 108 6 168-22 6-42 10-64 12 14-64 18-120 4-180Z" fill="#e7b9d6" stroke="none"/>
+<path d="M236 146h186c-16 60-14 108 6 168-68 18-134 18-198 0 20-60 22-108 6-168Z" fill="none"/>
+<path d="M246 68h166v12H246ZM222 138h212v13H222Z" fill="#a85a5c"/>
+<use href="#roger" x="266" y="164" width="126" height="126"/>
+<!-- bowsprit + bud figurehead -->
+<path d="M430 356l64-46 8 10-60 56Z" fill="#a85a5c"/>
+<path d="M470 300c0-28 14-46 34-56 4 26 2 50-16 70-10 4-18-2-18-14Z" fill="#ff6fae"/><path d="M504 244c-22 14-28 38-24 62M504 244c14 14 16 40 4 58-8 10-16 14-20 12" fill="#ffd23f"/>
+<!-- hull -->
+<path d="M40 330c4 70 26 126 70 146h258c44-16 76-60 92-128l-70 26H128c-26 0-36-20-38-44Z" fill="#c4284f"/>
+<path d="M54 392c8 40 28 72 56 84h258c30-12 54-36 72-72-40 18-90 24-160 24-90 0-170-6-226-36Z" fill="#7c1f55" stroke="none"/>
+<path d="M40 330c4 70 26 126 70 146h258c44-16 76-60 92-128l-70 26H128c-26 0-36-20-38-44Z" fill="none"/>
+<path d="M46 368c14 14 40 24 74 26h284c18-4 34-10 48-18l-6 18c-14 8-30 12-46 14H116c-28-2-50-10-66-20Z" fill="#ffd23f"/>
+<!-- cabin -->
+<path d="M46 278h92v92h-72c-12-8-20-22-20-40Z" fill="#8a3158"/><path d="M36 262h112l-8 20H44Z" fill="#ffd23f"/>
+<path d="M62 300h22v28H62ZM98 300h22v28H98Z" fill="#ffe98a"/>
+<!-- portholes -->
+<g fill="#ffe98a"><circle cx="156" cy="428" r="10"/><circle cx="206" cy="432" r="10"/><circle cx="256" cy="433" r="10"/><circle cx="306" cy="431" r="10"/><circle cx="356" cy="427" r="10"/></g>
+<path d="M142 356v18M176 356v18M210 356v18M244 356v18M278 356v18M312 356v18M346 356v18M380 356v18M138 354h252" stroke-width="6" stroke="#ffd23f"/>
+<path d="M448 380c-14 40-34 68-66 88" fill="none" stroke="#fff04d" stroke-width="5"/>
+</g>
+</svg></div>
+          <div class="wave w2" aria-hidden="true"></div>
+          <div class="layer king-wrap" style="--d:1.300"><svg class="art seaking" viewBox="0 0 900 900" aria-hidden="true">
+<g stroke="#1b1036" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<!-- far fin -->
+<g class="sk-fin2"><path d="M640 330C700 200 800 110 890 40c0 70-10 100-30 140 20-6 30-4 40-2-30 50-60 80-90 104 20 0 30 4 40 10-60 60-120 90-190 98Z" fill="#c41a5a"/><path d="M660 350C720 240 790 150 868 84M672 366c60-70 120-120 200-178M690 380c50-30 100-56 150-78" fill="none" stroke="#ff8a3d" stroke-width="7"/></g>
+<!-- neck -->
+<path d="M790 910c70-150 80-330-30-450-80-90-220-130-350-110l10 150c90-8 170 20 200 90 40 90-10 200-80 320Z" fill="#4c3bd0"/>
+<path d="M790 910c70-150 80-330-30-450-80-90-220-130-350-110l4 40c120-16 250 16 316 100 86 110 70 270 0 420Z" fill="#32239a" stroke="none"/>
+<!-- belly -->
+<path d="M416 452c100-6 180 26 214 96 42 100 0 220-64 362h-26c70-120 120-230 80-320-30-70-110-98-200-90Z" fill="#8f9bff"/>
+<path d="M470 454l-3 36M520 466l-10 34M564 492l-20 30M600 530l-28 22M624 582l-34 10M634 640l-36-1M632 700l-38-8M618 764l-38-14M596 830l-36-14" fill="none" stroke="#5a48e6" stroke-width="4"/>
+<path d="M790 910c70-150 80-330-30-450-80-90-220-130-350-110l10 150c90-8 170 20 200 90 40 90-10 200-80 320Z" fill="none"/>
+<!-- scales -->
+<path d="M520 400c10 12 24 12 34 2M580 420c8 14 22 16 34 8M640 456c4 14 18 20 32 14M690 510c2 14 14 24 28 20M720 580c0 14 10 26 26 26M734 660c-2 14 6 26 20 30M728 740c-4 14 2 26 16 32M700 820c-6 12-2 26 10 34M680 580c0 14 10 24 24 24M690 660c-2 14 6 24 20 28M680 740c-4 12 0 24 12 30" fill="none" stroke="#8f7bff" stroke-width="5"/>
+<!-- dorsal spikes -->
+<path d="M560 350l54-92 14 118ZM650 390l90-80-16 124ZM736 456l104-44-46 110ZM796 556l98 0-72 84ZM822 668l84 38-90 52Z" fill="#ff5a4d"/>
+<path d="M614 258l14 118-30-14ZM740 310l-16 124-26-20ZM840 412l-46 110-18-30Z" fill="#c41a5a" stroke="none"/>
+<!-- crest feathers behind head -->
+<g class="sk-crest">
+<path d="M400 300C420 200 480 120 590 60c-8 70-30 110-50 140 20-4 34-2 50 4-40 60-100 100-160 130Z" fill="#f0164f"/>
+<path d="M418 296c30-90 80-150 150-210M430 312c40-50 80-80 140-106" fill="none" stroke="#ffb03a" stroke-width="9"/>
+<path d="M350 290c-10-90 10-170 70-240 16 60 14 100 4 140 14-8 24-10 40-8-14 60-40 100-74 130Z" fill="#ff6a3d"/>
+<path d="M368 284c0-80 14-140 46-200" fill="none" stroke="#ffd23f" stroke-width="9"/>
+<path d="M430 400c70-20 130-20 190 20-40 10-60 24-80 44-50 20-90 10-120-14Z" fill="#f0164f"/><path d="M446 416c50-10 90-8 134 6" fill="none" stroke="#ffb03a" stroke-width="8"/>
+</g>
+<!-- lower jaw -->
+<g class="sk-jaw"><path d="M440 430C400 490 300 530 200 514c-40-8-60-26-60-44l60-10 150-30Z" fill="#32239a"/>
+<path d="M176 470l14-34 16 32 16-38 18 36 18-38 18 34 18-36 18 32" fill="#fff8ea"/><path d="M160 484c70 14 170 0 250-44" stroke="#8f9bff" stroke-width="8" fill="none"/></g>
+<path d="M396 372c-60 20-140 44-220 90 70 6 180-10 250-54Z" fill="#a80f45" stroke="none"/>
+<!-- upper head -->
+<path d="M440 420c20-60 10-130-50-154-60-22-120-6-170 34-60 20-110 60-140 106-8 20 0 34 18 38 60-2 130-12 200-40 50-6 100 0 142 16Z" fill="#5a48e6"/>
+<path d="M440 420c20-60 10-130-50-154 20 40 10 90-30 110-70 10-180 40-262 68 60-2 130-12 200-40 50-6 100 0 142 16Z" fill="#32239a" stroke="none"/>
+<path d="M440 420c20-60 10-130-50-154-60-22-120-6-170 34-60 20-110 60-140 106-8 20 0 34 18 38 60-2 130-12 200-40 50-6 100 0 142 16Z" fill="none"/>
+<path d="M110 442l14 40 16-44 18 46 16-52 20 44 16-54 20 42 14-52 18 34 12-44" fill="#fff8ea"/>
+<!-- brow + eye -->
+<path d="M250 300c30-34 90-40 130-10l-40 10Z" fill="#ff6a3d"/>
+<path d="M262 334c14-32 62-38 88-12-10 34-60 44-88 12Z" fill="#ffd23f"/><g class="sk-pupil"><ellipse cx="308" cy="328" rx="8" ry="17" fill="#1b1036" stroke="none"/></g>
+<path d="M112 396c6-10 18-14 26-8" fill="none"/>
+<!-- whiskers -->
+<path class="sk-whisk" d="M130 430C60 440 20 500 40 580M150 440c-40 40-50 90-20 140" fill="none" stroke="#ff5a4d" stroke-width="9"/>
+<!-- near fin -->
+<g class="sk-fin"><path d="M640 640C520 600 380 620 240 720c50 0 80 6 104 16-30 14-50 30-66 50 50-4 84 2 108 12-20 14-32 30-40 48 120-10 230-50 300-130Z" fill="#ff5a4d"/><path d="M620 650c-120-20-230 0-340 64M620 676c-100 0-190 30-280 96M626 704c-80 20-160 60-230 124" fill="none" stroke="#ffd23f" stroke-width="9"/><path d="M640 640c-10 40-10 60 6 76-40 46-90 78-146 100 40-50 80-100 80-176Z" fill="#c41a5a" stroke="none"/></g>
+</g>
+</svg></div>
+          <div class="wave w3" aria-hidden="true"></div>
+          <div class="title-block">
+            <span class="kana" lang="ja" aria-hidden="true">ディーパック</span>
+            <h1>Deepak Pandey</h1>
+            <p class="tagline">Founder and software craftsman</p>
+            <p class="cta"><a class="btn btn-hot" href="#work">See my work</a><a class="btn" href="#contact">Say hello</a></p>
+          </div>
+          <div class="wave w4" aria-hidden="true"></div>
+          <div class="layer rocks-wrap" style="--d:1.900"><svg class="art rocks" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 360V190c60-50 120-60 180-20s90 20 140 60 140 30 200 60 200 0 280-10 160 20 240-20 120-90 220-90 160-60 200-90 100-10 140 10v270Z" fill="var(--rk2,#3a2a9a)"/>
+<path d="M0 360V250c40-40 110-50 160-10s100 30 160 60 180 10 260 24 200-10 300 0 180-10 260-50 140-60 220-50 160-40 240-40v176Z" fill="var(--rk1,#1d1259)"/>
+<path d="M0 252c40-40 110-50 160-10M1140 274c80-40 140-60 220-50" stroke="var(--rkl,#6a55e0)" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g fill="var(--rf,#8d4fe8)" stroke="#120a2c" stroke-width="3"><g id="flw"><path d="M200 268c-20-14-44-2-42 18 10 14 30 14 42 6 12 8 32 8 42-6 2-20-22-32-42-18Z"/><path d="M200 262c-16-24-6-40 0-46 6 6 16 22 0 46Z"/><circle cx="200" cy="282" r="9" fill="var(--rc,#ff6fae)"/></g><use href="#flw" x="110" y="42"/><use href="#flw" x="1180" y="-24"/><use href="#flw" x="1290" y="-40"/></g>
+<g fill="var(--rl,#140c40)"><path d="M60 360c0-60-20-90-44-120 40 10 60 40 66 76 6-50 26-80 60-96-16 40-30 80-28 140ZM1470 360c0-60-20-100-50-130 44 10 64 50 72 90 4-60 30-90 64-110-20 50-32 90-30 150Z"/></g>
+</svg></div>
+          <div class="layer cap-wrap" style="--d:2.300"><svg class="art hero-captain" viewBox="0 0 760 760" aria-hidden="true">
+<g stroke="#120a2c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<!-- cape blowing left -->
+<g class="hc-cape"><path d="M250 330C160 350 90 430-20 420c30 40 40 60 34 96 24-6 40-2 56 14 4 60-20 130-60 190 60 10 110 40 150 90h330L470 340Z" fill="#2b1d7d"/>
+<path d="M250 330C160 350 90 430-20 420c30 40 40 60 34 96 80-10 150-60 220-130Z" fill="#43319f" stroke="none"/><path d="M220 420c-40 80-90 130-140 180M260 460c-30 110-80 190-140 240" fill="none" stroke="#1d1259" stroke-width="7"/>
+<path d="M-20 420c30 40 40 60 34 96 24-6 40-2 56 14" fill="none" stroke="#ffd23f" stroke-width="9"/></g>
+<!-- body -->
+<path d="M236 330c50-34 180-34 236 0 26 40 22 110 14 190l30 250H200l24-250c-14-80-16-150 12-190Z" fill="#3a2aa6"/>
+<path d="M430 312c18 4 32 10 42 18 26 40 22 110 14 190l30 250h-96c20-150 40-310 10-458Z" fill="#231663" stroke="none"/>
+<path d="M236 330c50-34 180-34 236 0 26 40 22 110 14 190l30 250H200l24-250c-14-80-16-150 12-190Z" fill="none"/>
+<use href="#roger" x="272" y="352" width="160" height="160" style="--ko:#3a2aa6"/>
+<!-- sash -->
+<path d="M220 560c80 24 190 24 274 0l6 52c-90 24-200 24-286 0Z" fill="#f0164f"/><path d="M428 574c24-2 46-8 66-14l6 52c-24 7-48 12-72 14Z" fill="#a80f45" stroke="none"/><path d="M222 584c80 22 190 22 274 0" fill="none" stroke-width="3"/>
+<g class="hc-tail"><path d="M236 606c-20 60-70 90-130 100 10 14 14 24 12 40 80-16 140-60 160-130Z" fill="#f0164f"/></g>
+<!-- left arm on hip -->
+<path d="M240 334c-50 16-80 70-96 130-4 18 4 30 20 40l80 60 26-34-60-54 50-70Z" fill="#4a35c4"/><path d="M226 536l30 36 24-22-22-38Z" fill="#ffd23f"/>
+<!-- right arm with sword -->
+<g class="hc-arm"><path d="M462 332c50 20 74 70 84 126l40 90-40 26-70-96-30-60Z" fill="#4a35c4"/><path d="M510 372c20 26 30 56 36 86l40 90-20 14-50-90c-14-34-16-64-6-100Z" fill="#231663" stroke="none"/>
+<path d="M462 332c50 20 74 70 84 126l40 90-40 26-70-96-30-60Z" fill="none"/>
+<path d="M534 562l44-28 14 18-46 32Z" fill="#ffd23f"/><path d="M548 576l38-24c18 6 30 20 30 36-4 22-34 30-52 20Z" fill="#c07a55"/>
+<path d="M530 612l70-28 40 14-20 8-70 28Z" fill="#f0164f"/><path d="M612 566l18 48 12-6-14-48Z" fill="#ffd23f"/>
+<path d="M632 582l216-54c20-4 34-10 50-22-8 26-24 42-50 50l-210 48Z" fill="#cfd6ff"/><path d="M640 594l206-50c22-6 38-18 52-38-8 26-24 42-50 50l-210 48Z" fill="#7a78e6" stroke="none"/><path d="M632 582l216-54c20-4 34-10 50-22-8 26-24 42-50 50l-210 48Z" fill="none"/></g>
+<!-- epaulettes -->
+<path d="M250 318c-50 0-84 30-92 72 34-18 70-24 104-18Z" fill="#ffd23f"/><path d="M458 318c50 0 84 30 92 72-34-18-70-24-104-18Z" fill="#f2a32e"/>
+<!-- hair -->
+<path class="hc-hair" d="M270 200c-30 40-40 70-90 84 20 10 40 10 56 4-8 20-22 30-40 38 50 10 80 0 100-14 6 18 0 30-6 40 40 0 70-20 80-40 14 18 34 30 60 30-8-12-10-24-8-36 20 8 44 8 60-4-26-14-34-60-46-102Z" fill="#1a0f3f"/>
+<path d="M286 220c-14 40-36 66-60 80M330 226c0 40-8 70-20 90M390 224c2 30 10 60 20 80" fill="none" stroke="#5b41c9" stroke-width="6"/>
+<!-- hat -->
+<path d="M252 186C244 90 290 44 354 44s112 46 104 142Z" fill="#ffd257"/><path d="M400 54c44 22 64 66 58 132h-44c8-54 6-98-14-132Z" fill="#ee9f38" stroke="none"/><path d="M252 186C244 90 290 44 354 44s112 46 104 142" fill="none"/>
+<path d="M250 144c62 24 148 24 210 0l-1 50H251Z" fill="#f0164f"/><path d="M414 158c16-3 32-8 46-14l-1 50h-46Z" fill="#a80f45" stroke="none"/>
+<path d="M160 200c40-30 110-34 196-34s154 4 194 34c14 14 8 26-12 30-100 24-262 24-366 0-20-4-26-16-12-30Z" fill="#ffd257"/>
+<path d="M172 230c104 24 266 24 366 0 20-4 26-16 12-30-10 16-28 18-46 20-96 14-204 14-300 0-18-2-36-4-44-20-14 14-8 26 12 30Z" fill="#ee9f38" stroke="none"/>
+<path d="M160 200c40-30 110-34 196-34s154 4 194 34c14 14 8 26-12 30-100 24-262 24-366 0-20-4-26-16-12-30Z" fill="none"/>
+<path d="M284 112c8-22 20-36 36-44M210 198l28-8M276 184l34-4M400 180l34 4M474 190l26 8" stroke="#fff0b0" stroke-width="6" fill="none"/>
+<g fill="none" stroke="#ff5a7d" stroke-width="7"><path d="M548 206c6 8 0 14-8 17M480 400c8 40 4 90-2 130M554 470l34 78M548 386c-4-24-16-40-34-52"/></g>
+</g>
+</svg></div>
+          <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+          <div class="stage-dim" id="stageDim"></div>
         </div>
-        <div class="skills-ticker-tape ink-tape ink-tape-front">
-          <div class="ink-tape-track">
-            <div class="ink-tape-group">
-              <span class="ink-word">TypeScript</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">React</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Next.js</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Python</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Node.js</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">PostgreSQL</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Docker</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">AWS</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">FastAPI</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Redis</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Figma</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Blender</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">PyTorch</span><span class="ink-burst" aria-hidden="true"></span>
-            </div>
-            <div class="ink-tape-group" aria-hidden="true">
-              <span class="ink-word">TypeScript</span><span class="ink-burst"></span>
-              <span class="ink-word">React</span><span class="ink-burst"></span>
-              <span class="ink-word">Next.js</span><span class="ink-burst"></span>
-              <span class="ink-word">Python</span><span class="ink-burst"></span>
-              <span class="ink-word">Node.js</span><span class="ink-burst"></span>
-              <span class="ink-word">PostgreSQL</span><span class="ink-burst"></span>
-              <span class="ink-word">Docker</span><span class="ink-burst"></span>
-              <span class="ink-word">AWS</span><span class="ink-burst"></span>
-              <span class="ink-word">FastAPI</span><span class="ink-burst"></span>
-              <span class="ink-word">Redis</span><span class="ink-burst"></span>
-              <span class="ink-word">Figma</span><span class="ink-burst"></span>
-              <span class="ink-word">Blender</span><span class="ink-burst"></span>
-              <span class="ink-word">PyTorch</span><span class="ink-burst"></span>
+
+        <div class="world" id="world">
+          <div class="world-clip" id="worldClip">
+            <svg class="art cabin-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="gCabin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a95fd8"/><stop offset=".6" stop-color="#e274bf"/><stop offset="1" stop-color="#ffc48f"/></linearGradient></defs>
+<path fill="url(#gCabin)" d="M0 0h1600v900H0z"/>
+<g stroke="#f7a5dc" stroke-width="2" opacity=".45"><path d="M0 90h1600M0 180h1600M0 270h1600M0 360h1600M0 450h1600M0 540h1600M100 0v600M300 0v600M500 0v600M700 0v600M900 0v600M1100 0v600M1300 0v600M1500 0v600"/></g>
+<!-- ghost mural of the captain, both sides -->
+<g opacity=".3" style="--skin:transparent;--skin2:#c85fcb;--coat:transparent;--coat2:#c85fcb;--red:transparent;--red2:#c85fcb;--gold:transparent;--gold2:transparent;--hair:#b655cf;--hair2:transparent;--straw:transparent;--straw2:#d868c6;--straw3:transparent;--pant:transparent;--pant2:transparent;--boot:transparent;--boot2:transparent;--steel:transparent;--cyan:transparent;--iris:transparent;--shirt:transparent;--shirt2:#c85fcb;--rim:transparent;--ln:#8d45c9;--lw:4">
+<use href="#captain" x="-60" y="-40" width="860" height="1600"/></g>
+<!-- rail with straw hats -->
+<path d="M0 716h1600v84H0Z" fill="#d93f8f"/><path d="M0 716h1600v12H0ZM0 788h1600v12H0Z" fill="#ff8fc0"/>
+<g fill="#ff8fc0"><g transform="translate(30 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g><g transform="translate(150 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g><g transform="translate(270 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g><g transform="translate(390 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g><g transform="translate(510 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g><g transform="translate(630 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g><g transform="translate(750 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g><g transform="translate(870 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g><g transform="translate(990 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g><g transform="translate(1110 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g><g transform="translate(1230 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g><g transform="translate(1350 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g><g transform="translate(1470 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g><g transform="translate(1590 734)"><path d="M14 30C14 8 24 0 36 0s22 8 22 30Z"/><path d="M0 32c10-6 62-6 72 0 3 4 0 9-6 10-18 4-42 4-60 0-6-1-9-6-6-10Z"/></g></g>
+<!-- desk -->
+<path d="M0 800h1600v100H0Z" fill="#4b2a92"/><path d="M0 800h1600v12H0Z" fill="#fff04d"/><path d="M0 840h1600M400 812v28M900 840v60M1300 812v28" stroke="#341a73" stroke-width="5"/>
+</svg>
+            <div class="poster" id="poster">
+              <i class="nail" aria-hidden="true"></i>
+              <p class="poster-wanted">Wanted</p>
+              <div class="poster-hole" id="posterHole"></div>
+              <p class="poster-for">For internships and collaborations</p>
+              <p class="poster-name">Deepak Pandey</p>
+              <p class="poster-bounty"><span aria-hidden="true">฿</span><span id="bounty">3,000,000,000</span></p>
             </div>
           </div>
+          <div class="poster poster-photo"><div class="poster-hole"><img id="portrait" src="images/deepak-wanted.jpg" width="960" height="1024" alt="Portrait of Deepak Pandey"></div></div>
+          <svg class="art crew crew-a" viewBox="0 0 460 420" aria-hidden="true"><g stroke="#1b1036" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 420c0-90 40-150 120-164h90c80 14 120 74 120 164Z" fill="#35d6c0"/><path d="M280 258c74 18 110 76 110 162h-70c0-70-10-120-40-162Z" fill="#1a9e98" stroke="none"/><path d="M60 420c0-90 40-150 120-164h90c80 14 120 74 120 164" fill="none"/>
+<path d="M192 220h66v50c-10 22-56 22-66 0Z" fill="#c07a55"/>
+<path d="M130 150c-6-80 40-130 96-130s104 50 98 130c-4 60-40 96-98 96s-92-36-96-96Z" fill="#1b1036"/>
+<path class="crew-tail" d="M196 30c-20-30 40-44 56-12 40 20 70 90 62 180-4 70 20 110 44 140-60 6-104-30-112-100-4-70-10-140-50-208Z" fill="#1b1036"/>
+<path d="M262 40c30 40 42 90 38 150-2 50 6 90 26 120" fill="none" stroke="#fff04d" stroke-width="6"/><path d="M196 24c16-10 40-10 54 4" stroke="#fff04d" stroke-width="14" fill="none"/>
+<path d="M150 130c4-40 20-66 46-80" fill="none" stroke="#5b41c9" stroke-width="7"/>
+</g></svg>
+          <svg class="art crew crew-b" viewBox="0 0 460 460" aria-hidden="true"><g stroke="#1b1036" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M50 460c0-110 46-180 130-190h100c84 10 130 80 130 190Z" fill="#ffc928"/><path d="M300 272c74 20 110 86 110 188h-70c2-80-8-140-40-188Z" fill="#e8892a" stroke="none"/><path d="M50 460c0-110 46-180 130-190h100c84 10 130 80 130 190" fill="none"/>
+<circle cx="224" cy="390" r="58" fill="#5a2bb0"/><use href="#roger" x="180" y="344" width="88" height="88" style="--ko:#5a2bb0"/>
+<path d="M196 226h70v52c-10 22-60 22-70 0Z" fill="#8a4a3a"/>
+<path d="M140 180c0 50 36 82 90 82s90-32 90-82c0-40-30-90-90-90s-90 50-90 90Z" fill="#8a4a3a"/>
+<path d="M126 200c-30-10-40-30-44-50 14 4 22 2 30-4-24-20-30-46-24-70 14 12 24 14 36 12-8-26 0-48 16-62 8 16 18 22 30 22 6-22 24-38 48-42-2 16 4 26 14 32 18-14 40-16 62-6-12 10-16 22-12 34 22-2 42 8 52 26-14 0-24 8-28 18 20 10 30 30 26 52-12-8-22-8-32-4 2 24-8 44-22 56-20-24-130-30-152-14Z" fill="#f0164f"/>
+<path d="M290 60c14 8 20 20 20 34M326 100c12 10 14 24 10 38M306 160c6 12 4 26-4 36" fill="none" stroke="#fff04d" stroke-width="7"/><path d="M120 110c4 20 14 34 30 42M170 60c0 20 8 36 22 46" fill="none" stroke="#8c0d3e" stroke-width="7"/>
+</g></svg>
         </div>
       </div>
 
-      <div style="text-align:center;margin-bottom:20px;">
-        <div class="hof-meta-tag">01 / ABOUT</div>
-        <h2 class="section-title write">about me</h2>
-        <svg class="doodle draw" style="width:min(320px,75%);height:14px;display:block;margin:8px auto"
-          viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M4 10C70 2 140 14 200 8S280 4 316 9" />
-        </svg>
       </div>
-
-      <div class="about-card">
-        <p class="about-lead">I build websites and digital products, and I care about making them feel good to use.</p>
-        <div class="about-body">
-          <p>
-            I'm <strong>Deepak Pandey</strong>, founder of <strong>Synapse Calyx</strong>, a small studio that builds
-            websites and apps for clients. I also run hackathons and workshops with <strong>Cluster Community</strong>
-            at Galgotias University, and before that I was Tech Lead at <strong>Ralph Co.</strong>
-          </p>
-          <p>
-            Most of my work starts as a sketch in a notebook. I like clear design, fast pages and the small details
-            that make a product feel finished.
-          </p>
-        </div>
-        <ul class="about-facts">
-          <li><span>Now</span>Founder, Synapse Calyx</li>
-          <li><span>Community</span>Cluster Community, GU</li>
-          <li><span>Before</span>Tech Lead, Ralph Co.</li>
-          <li><span>Open to</span>Internships &amp; collaborations</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- WORK SECTION -->
-    <section id="work">
-      <div style="text-align:center;margin-bottom:8px;"><div class="hof-meta-tag">02 / WORK</div></div>
-      <h2 class="section-title write">things I’ve made</h2>
-      <p class="section-subtitle ink">A few projects. Tap any card for details.</p>
-
-      <!-- Project Cards Grid -->
-      <div class="project-grid" id="projectGrid">
-        <!-- Card 1 -->
-        <article class="card ink" data-category="fullstack" data-project-id="inkflow" tabindex="0" role="button"
-          aria-haspopup="dialog">
-          <div class="card-top">
-            <span class="card-badge featured">Featured ★</span>
-            <span class="tags">Web app</span>
-          </div>
-          <h3>InkFlow Journal</h3>
-          <p>A notes app where you can type and sketch by hand on the same page. It works offline and keeps everything private on your device.</p>
-          <div class="card-footer">
-            <span class="tags">Notes & sketching app</span>
-            <span class="card-inspect-hint">see details →</span>
-          </div>
-        </article>
-
-        <!-- Card 2 -->
-        <article class="card ink" data-category="frontend" data-project-id="voyagemap" tabindex="0" role="button"
-          aria-haspopup="dialog">
-          <div class="card-top">
-            <span class="card-badge">Interactive</span>
-            <span class="tags">Web app</span>
-          </div>
-          <h3>VoyageMap Explorer</h3>
-          <p>An interactive map that draws journeys as hand-drawn trails, so you can follow a story or a trip stop by stop.</p>
-          <div class="card-footer">
-            <span class="tags">Interactive map</span>
-            <span class="card-inspect-hint">see details →</span>
-          </div>
-        </article>
-
-        <!-- Card 3 -->
-        <article class="card ink" data-category="fullstack" data-project-id="paperpulse" tabindex="0" role="button"
-          aria-haspopup="dialog">
-          <div class="card-top">
-            <span class="card-badge">Real-time</span>
-            <span class="tags">Web app</span>
-          </div>
-          <h3>PaperPulse Sync</h3>
-          <p>A shared whiteboard where several people can draw together live, and nothing gets lost if someone's internet drops.</p>
-          <div class="card-footer">
-            <span class="tags">Live collaboration</span>
-            <span class="card-inspect-hint">see details →</span>
-          </div>
-        </article>
-
-        <!-- Card 4 -->
-        <article class="card ink" data-category="tools" data-project-id="shikisynth" tabindex="0" role="button"
-          aria-haspopup="dialog">
-          <div class="card-top">
-            <span class="card-badge">Experiment</span>
-            <span class="tags">Browser toy</span>
-          </div>
-          <h3>ShikiSynth Audio</h3>
-          <p>A drawing toy that turns your pen strokes into music: faster, bigger or curvier strokes change the sound.</p>
-          <div class="card-footer">
-            <span class="tags">Sound experiment</span>
-            <span class="card-inspect-hint">see details →</span>
-          </div>
-        </article>
-      </div>
-
-      <!-- Playground: link to the Doodle Studio -->
-      <a class="playground-card" href="doodle.html" id="sketchbookRibbonBtn">
-        <span class="playground-kicker">Playground</span>
-        <span class="playground-title">Doodle Studio</span>
-        <span class="playground-text">A drawing app built into this site: brushes, ink palettes, stamps and PNG export. Works on phones too.</span>
-        <span class="playground-cta">Open the studio ➜</span>
-      </a>
-    </section>
-
-    <!-- SKETCHBOOK MODAL (Case Study Viewer) -->
-    <div class="modal-overlay" id="sketchModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
-      <div class="modal-sketchbook">
-        <button class="modal-close-btn" id="modalCloseBtn" type="button"
-          aria-label="Close case study dialog">&times;</button>
-        <div class="card-badge" id="modalBadge" style="display:inline-block;margin-bottom:8px">Case Study</div>
-        <h3 class="modal-title" id="modalHeading">Project Title</h3>
-        <div class="modal-tags" id="modalTags"></div>
-        <p class="modal-desc" id="modalDescription">Detailed description...</p>
-
-        <div class="modal-highlight-box">
-          <h4>What it does</h4>
-          <ul id="modalHighlights"></ul>
-        </div>
-
-        <div class="modal-actions">
-          <a class="hero-btn primary" id="modalLiveLink" href="#" target="_blank" rel="noopener">
-            <span>Live Demo</span>
-            <svg class="doodle" viewBox="0 0 24 24" width="18" height="18">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-            </svg>
-          </a>
-          <a class="hero-btn" id="modalGithubLink" href="#" target="_blank" rel="noopener">
-            <span>Source Code</span>
-            <svg class="doodle" viewBox="0 0 24 24" width="18" height="18">
-              <path
-                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- DIVIDER -->
-    <svg class="doodle draw" style="width:100%;height:14px;display:block;margin:36px 0" viewBox="0 0 600 14"
-      preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2 7C60 14 110 0 170 7S260 13 320 6 420 0 480 8 560 12 598 6" />
-    </svg>
-
-    <!-- JOURNEY SECTION: MANGA PAGE (4 PANELS) -->
-    <section id="journey" class="journey-manga-section">
-      <div class="journey-header-block">
-        <div class="hof-meta-tag">03 / EXPERIENCE</div>
-        <h2 class="section-title write">my journey</h2>
-        <svg class="doodle draw" style="width:min(320px,75%);height:14px;display:block;margin:8px auto"
-          viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M4 10C70 2 140 14 200 8S280 4 316 9" />
-        </svg>
-        <p class="section-subtitle ink">
-          Four chapters so far, from engineering leadership and community building to founding Synapse Calyx.
-        </p>
-      </div>
-
-      <div class="manga-page">
-        <article class="manga-panel panel-1" id="milestone-1">
-          <span class="panel-num" aria-hidden="true">01</span>
-          <div class="panel-meta"><span class="panel-chip">Ch.01 · Foundations</span><span class="panel-years">2024 – 2025</span></div>
-          <h3 class="panel-role">Tech Lead</h3>
-          <p class="panel-org">Ralph Co.</p>
-          <p class="panel-caption">Ran engineering sprints, set code-review and test standards, and mentored full-stack engineers to ship production releases on time.</p>
-          <details class="panel-more">
-            <summary>Read chapter</summary>
-            <ul>
-              <li>Directed agile sprints across multi-disciplinary developers with 100% on-time milestone delivery.</li>
-              <li>Architected modular full-stack web apps with high test coverage and zero-downtime CI/CD.</li>
-              <li>Mentored junior and mid-level engineers on clean architecture, React state management and Node APIs.</li>
-            </ul>
-            <div class="panel-tags"><span>Technical Leadership</span><span>Sprint Planning</span><span>Full-Stack Architecture</span><span>React / Node.js</span><span>CI/CD</span></div>
-          </details>
-        </article>
-
-        <article class="manga-panel panel-2" id="milestone-2">
-          <span class="panel-num" aria-hidden="true">02</span>
-          <div class="panel-meta"><span class="panel-chip">Ch.02 · Crew</span><span class="panel-years">2025 – Now</span></div>
-          <h3 class="panel-role">Event Organiser</h3>
-          <p class="panel-org">Cluster Community | GU</p>
-          <p class="panel-caption">Hackathons, workshops and codefests for student builders at Galgotias University.</p>
-          <details class="panel-more">
-            <summary>Read chapter</summary>
-            <ul>
-              <li>Ran university-wide hackathons and build sprints with hundreds of student developers.</li>
-              <li>Led hands-on workshops on modern web tooling, Git and open source.</li>
-              <li>Connected student builders with tech mentors and opportunities.</li>
-            </ul>
-            <div class="panel-tags"><span>Community</span><span>Hackathons</span><span>Workshops</span><span>Public Speaking</span></div>
-          </details>
-        </article>
-
-        <article class="manga-panel panel-3" id="milestone-3">
-          <span class="panel-num" aria-hidden="true">03</span>
-          <span class="panel-sfx" aria-hidden="true">ドン!</span>
-          <div class="panel-meta"><span class="panel-chip red">Ch.03 · Flagship</span><span class="panel-years">2025 – 2026</span></div>
-          <h3 class="panel-role">Founder &amp; Principal</h3>
-          <p class="panel-org">Synapse Calyx</p>
-          <p class="panel-caption">A studio shipping bespoke web platforms, client architectures and digital products.</p>
-          <details class="panel-more">
-            <summary>Read chapter</summary>
-            <ul>
-              <li>Builds and launches full-stack platforms engineered for speed and uptime.</li>
-              <li>Partners with founders to turn rough ideas into products that convert.</li>
-              <li>Hand-crafted CSS, tactile micro-interactions and zero-bloat code.</li>
-            </ul>
-            <div class="panel-tags"><span>Venture Building</span><span>System Architecture</span><span>Next.js / TypeScript</span><span>Cloud</span></div>
-          </details>
-        </article>
-
-        <article class="manga-panel panel-4" id="milestone-4">
-          <span class="panel-num" aria-hidden="true">04</span>
-          <div class="panel-meta"><span class="panel-chip">Ch.04 · Next</span><span class="panel-years">2026 →</span></div>
-          <h3 class="panel-role">The Horizon</h3>
-          <p class="panel-org">AI agents &amp; global ventures</p>
-          <p class="panel-caption">Growing Synapse Calyx into an international studio, building autonomous agent systems and open-source tools.</p>
-          <details class="panel-more">
-            <summary>Read chapter</summary>
-            <ul>
-              <li>Autonomous agent workflows and edge-native AI applications.</li>
-              <li>Global engineering partnerships and venture incubation.</li>
-              <li>Hand-crafted developer tools with tactile feedback.</li>
-            </ul>
-            <div class="panel-tags"><span>AI Agents</span><span>Open Source</span><span>Global Ventures</span></div>
-          </details>
-          <span class="panel-tbc" aria-hidden="true">To be continued ➜</span>
-        </article>
-      </div>
-    </section>
-
-
-    <!-- SKILLS SECTION (Categorized Icon Showcase) -->
-    <section id="skills" class="skills-showcase-section">
-      <div class="skills-header-wrap">
-        <div class="hof-meta-tag">04 / SKILLS</div>
-        <h2 class="section-title write">what I use</h2>
-        <svg class="doodle draw" style="width:min(340px,80%);height:14px;display:block;margin:10px auto"
-          viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M4 10C70 2 150 14 220 8S300 4 336 9" />
-        </svg>
-        <p class="section-subtitle ink" style="text-align:center;max-width:720px;margin:0 auto 36px">
-          The tools I use most, grouped by what they're for.
-        </p>
-      </div>
-
-      <!-- Categorized Interactive Squircles Deck (Inspired by Image 2) -->
-      <div class="skills-categories-deck">
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">🧠</span>
-              <span class="cat-title">Core Languages & Foundations</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="JavaScript" title="JavaScript">
-              <i class="devicon-javascript-plain colored"></i>
-              <span class="tech-tooltip">JavaScript</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="TypeScript" title="TypeScript">
-              <i class="devicon-typescript-plain colored"></i>
-              <span class="tech-tooltip">TypeScript</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Python" title="Python">
-              <i class="devicon-python-plain colored"></i>
-              <span class="tech-tooltip">Python</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Java" title="Java">
-              <i class="devicon-java-plain colored"></i>
-              <span class="tech-tooltip">Java</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="PHP" title="PHP">
-              <i class="devicon-php-plain colored"></i>
-              <span class="tech-tooltip">PHP</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="HTML5" title="HTML5">
-              <i class="devicon-html5-plain colored"></i>
-              <span class="tech-tooltip">HTML5</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="CSS3" title="CSS3">
-              <i class="devicon-css3-plain colored"></i>
-              <span class="tech-tooltip">CSS3</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Bash / Shell" title="Bash / Shell">
-              <i class="devicon-bash-plain colored"></i>
-              <span class="tech-tooltip">Bash / Shell</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Markdown" title="Markdown">
-              <i class="devicon-markdown-original"></i>
-              <span class="tech-tooltip">Markdown</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="LaTeX" title="LaTeX">
-              <i class="devicon-latex-original"></i>
-              <span class="tech-tooltip">LaTeX</span>
-            </div>
-
-          </div>
-        </div>
-
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">⚙️</span>
-              <span class="cat-title">Frontend & UI Engineering</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="React" title="React">
-              <i class="devicon-react-original colored"></i>
-              <span class="tech-tooltip">React</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Next.js" title="Next.js">
-              <i class="devicon-nextjs-plain"></i>
-              <span class="tech-tooltip">Next.js</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Redux" title="Redux">
-              <i class="devicon-redux-original colored"></i>
-              <span class="tech-tooltip">Redux</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Flutter" title="Flutter">
-              <i class="devicon-flutter-plain colored"></i>
-              <span class="tech-tooltip">Flutter</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Tailwind CSS" title="Tailwind CSS">
-              <i class="devicon-tailwindcss-plain colored"></i>
-              <span class="tech-tooltip">Tailwind CSS</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Sass / SCSS" title="Sass / SCSS">
-              <i class="devicon-sass-original colored"></i>
-              <span class="tech-tooltip">Sass / SCSS</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Three.js" title="Three.js">
-              <i class="devicon-threejs-original"></i>
-              <span class="tech-tooltip">Three.js</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Vite" title="Vite">
-              <i class="devicon-vitejs-plain colored"></i>
-              <span class="tech-tooltip">Vite</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Figma" title="Figma">
-              <i class="devicon-figma-plain colored"></i>
-              <span class="tech-tooltip">Figma</span>
-            </div>
-
-          </div>
-        </div>
-
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">🛠️</span>
-              <span class="cat-title">Backend, APIs & Databases</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Node.js" title="Node.js">
-              <i class="devicon-nodejs-plain colored"></i>
-              <span class="tech-tooltip">Node.js</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Express" title="Express">
-              <i class="devicon-express-original"></i>
-              <span class="tech-tooltip">Express</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="FastAPI" title="FastAPI">
-              <i class="devicon-fastapi-plain colored"></i>
-              <span class="tech-tooltip">FastAPI</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Prisma" title="Prisma">
-              <i class="devicon-prisma-original"></i>
-              <span class="tech-tooltip">Prisma</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="PostgreSQL" title="PostgreSQL">
-              <i class="devicon-postgresql-plain colored"></i>
-              <span class="tech-tooltip">PostgreSQL</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="MySQL" title="MySQL">
-              <i class="devicon-mysql-plain colored"></i>
-              <span class="tech-tooltip">MySQL</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="MongoDB" title="MongoDB">
-              <i class="devicon-mongodb-plain colored"></i>
-              <span class="tech-tooltip">MongoDB</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="SQLite" title="SQLite">
-              <i class="devicon-sqlite-plain colored"></i>
-              <span class="tech-tooltip">SQLite</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Redis" title="Redis">
-              <i class="devicon-redis-plain colored"></i>
-              <span class="tech-tooltip">Redis</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Supabase" title="Supabase">
-              <i class="devicon-supabase-plain colored"></i>
-              <span class="tech-tooltip">Supabase</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Nginx" title="Nginx">
-              <i class="devicon-nginx-original colored"></i>
-              <span class="tech-tooltip">Nginx</span>
-            </div>
-
-          </div>
-        </div>
-
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">☁️</span>
-              <span class="cat-title">Cloud, DevOps & CI/CD</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Docker" title="Docker">
-              <i class="devicon-docker-plain colored"></i>
-              <span class="tech-tooltip">Docker</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="AWS" title="AWS">
-              <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
-              <span class="tech-tooltip">AWS</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Google Cloud" title="Google Cloud">
-              <i class="devicon-googlecloud-plain colored"></i>
-              <span class="tech-tooltip">Google Cloud</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Vercel" title="Vercel">
-              <i class="devicon-vercel-original"></i>
-              <span class="tech-tooltip">Vercel</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Firebase" title="Firebase">
-              <i class="devicon-firebase-plain colored"></i>
-              <span class="tech-tooltip">Firebase</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="GitHub Actions" title="GitHub Actions">
-              <i class="devicon-githubactions-plain colored"></i>
-              <span class="tech-tooltip">GitHub Actions</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="npm" title="npm">
-              <i class="devicon-npm-original-wordmark colored"></i>
-              <span class="tech-tooltip">npm</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Linux" title="Linux">
-              <i class="devicon-linux-plain"></i>
-              <span class="tech-tooltip">Linux</span>
-            </div>
-
-          </div>
-        </div>
-
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">🧰</span>
-              <span class="cat-title">Tools, IDEs & Platforms</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Git" title="Git">
-              <i class="devicon-git-plain colored"></i>
-              <span class="tech-tooltip">Git</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="GitHub" title="GitHub">
-              <i class="devicon-github-original"></i>
-              <span class="tech-tooltip">GitHub</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="VS Code" title="VS Code">
-              <i class="devicon-vscode-plain colored"></i>
-              <span class="tech-tooltip">VS Code</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Postman" title="Postman">
-              <i class="devicon-postman-plain colored"></i>
-              <span class="tech-tooltip">Postman</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Ubuntu" title="Ubuntu">
-              <i class="devicon-ubuntu-plain colored"></i>
-              <span class="tech-tooltip">Ubuntu</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Debian" title="Debian">
-              <i class="devicon-debian-plain colored"></i>
-              <span class="tech-tooltip">Debian</span>
-            </div>
-
-          </div>
-        </div>
-
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">🎨</span>
-              <span class="cat-title">Design, Animation & 3D</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Figma UI/UX" title="Figma UI/UX">
-              <i class="devicon-figma-plain colored"></i>
-              <span class="tech-tooltip">Figma UI/UX</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Blender 3D" title="Blender 3D">
-              <i class="devicon-blender-original colored"></i>
-              <span class="tech-tooltip">Blender 3D</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Unity" title="Unity">
-              <i class="devicon-unity-original"></i>
-              <span class="tech-tooltip">Unity</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Photoshop" title="Photoshop">
-              <i class="devicon-photoshop-plain colored"></i>
-              <span class="tech-tooltip">Photoshop</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Premiere Pro" title="Premiere Pro">
-              <i class="devicon-premierepro-plain colored"></i>
-              <span class="tech-tooltip">Premiere Pro</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="After Effects" title="After Effects">
-              <i class="devicon-aftereffects-plain colored"></i>
-              <span class="tech-tooltip">After Effects</span>
-            </div>
-
-          </div>
-        </div>
-
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">🤖</span>
-              <span class="cat-title">AI, Hardware & Embedded</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="PyTorch" title="PyTorch">
-              <i class="devicon-pytorch-original colored"></i>
-              <span class="tech-tooltip">PyTorch</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Arduino" title="Arduino">
-              <i class="devicon-arduino-plain colored"></i>
-              <span class="tech-tooltip">Arduino</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Raspberry Pi" title="Raspberry Pi">
-              <i class="devicon-raspberrypi-line colored"></i>
-              <span class="tech-tooltip">Raspberry Pi</span>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- DIVIDER -->
-    <svg class="doodle draw" style="width:100%;height:14px;display:block;margin:32px 0" viewBox="0 0 600 14"
-      preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2 8C50 0 100 14 150 7S250 1 300 8 400 14 450 7 550 1 598 8" />
-    </svg>
-
-
-    <!-- CONTACT / LET'S BUILD SECTION -->
-    <section class="contact-container" id="contact">
-      <div class="contact-kurian-wrap">
-        <div class="contact-meta-header">
-          <div class="contact-meta-num">05 / CONTACT</div>
-          <h2 class="contact-headline write">LET'S TALK</h2>
-          <p class="contact-sub-motto ink">OPEN TO INTERNSHIPS, FREELANCE WORK AND COLLABORATIONS</p>
-        </div>
-
-        <div class="contact-kurian-grid">
-          <!-- Left Column: Speech bubble, Email copy box, Sticky notes -->
-          <div class="contact-left-col">
-            <div class="speech-bubble-row">
-              <div class="speech-avatar">
-                <img src="images/deepak-wanted.jpg" alt="" width="44" height="44" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
-              </div>
-              <div class="speech-bubble ink">
-                Have a project, a role or an idea in mind? Send me a message. I usually reply within a couple of days.
-              </div>
-            </div>
-
-            <div class="contact-email-section ink">
-              <span class="contact-field-label">EMAIL</span>
-              <div class="email-copy-box">
-                <span class="email-text-val" id="contactEmailDisplay">tech.deepakk@outlook.com</span>
-                <button class="copy-email-btn" id="copyEmailBtn" type="button" title="Copy email address to clipboard">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <span id="copyBtnLabel">Copy</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="sticky-notes-cluster">
-              <a class="contact-sticky-note blue" id="contactLinkedInLink" href="https://www.linkedin.com/in/deepak-pandey-459080369" target="_blank"
-                rel="noopener" title="Visit LinkedIn">
-                <svg class="sticky-note-icon" viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.66 1.66 0 0 0-1.66 1.66c0 .92.74 1.66 1.66 1.66 1 0 1.66-.74 1.66-1.66 0-.92-.7-1.66-1.66-1.66Z" />
-                </svg>
-                <span class="sticky-note-title">LinkedIn ↗</span>
-              </a>
-
-              <a class="contact-sticky-note yellow" id="contactGithubLink" href="https://github.com/zerefnochills" target="_blank"
-                rel="noopener" title="Visit GitHub">
-                <svg class="sticky-note-icon" viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
-                </svg>
-                <span class="sticky-note-title">GitHub ↗</span>
-              </a>
-
-              <a class="contact-sticky-note" id="contactXLink" href="https://x.com/zerefgotchills" target="_blank"
-                rel="noopener" title="Visit X">
-                <svg class="sticky-note-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.17-8.2L2 3h6.34l4.37 5.78L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.57l11.1 14.43Z" />
-                </svg>
-                <span class="sticky-note-title">X ↗</span>
-              </a>
-
-              <a class="contact-sticky-note" id="contactBehanceLink" href="https://www.behance.net/zerefwhatever" target="_blank"
-                rel="noopener" title="Visit Behance">
-                <svg class="sticky-note-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M8.2 11.3c.9-.4 1.6-1.2 1.6-2.4C9.8 6.7 8.2 6 6.3 6H1v12h5.5c2.1 0 4-1 4-3.4 0-1.5-.9-2.8-2.3-3.3ZM3.4 8h2.5c.9 0 1.6.3 1.6 1.2 0 .9-.7 1.3-1.5 1.3H3.4V8Zm2.8 8H3.4v-3.3h2.8c1.1 0 1.8.5 1.8 1.7 0 1.2-.8 1.6-1.8 1.6ZM18.6 9.1c-2.7 0-4.5 2-4.5 4.6 0 2.7 1.7 4.6 4.5 4.6 2.1 0 3.5-1 4.1-3h-2.2c-.2.7-1 1.1-1.8 1.1-1.3 0-2.1-.8-2.1-2.2h6.3c.2-2.8-1.3-5.1-4.3-5.1Zm-2 3.6c.1-1.1.8-1.8 1.9-1.8s1.7.7 1.8 1.8h-3.7ZM15.6 6.8h5.6v1.4h-5.6V6.8Z" />
-                </svg>
-                <span class="sticky-note-title">Behance ↗</span>
-              </a>
-
-            </div>
-          </div>
-
-          <!-- Right Column: SEND A TRANSMISSION Card -->
-          <div class="transmission-card ink">
-            <div class="transmission-card-title">SEND A MESSAGE</div>
-            <form class="trans-form" id="transmissionForm">
-              <div class="trans-grid-2">
-                <div class="trans-field">
-                  <label for="transName">Name</label>
-                  <input type="text" id="transName" placeholder="Who are you?" required autocomplete="name">
-                </div>
-                <div class="trans-field">
-                  <label for="transEmail">Email</label>
-                  <input type="email" id="transEmail" placeholder="you@company.com" required autocomplete="email">
-                </div>
-              </div>
-
-              <div class="trans-field">
-                <label for="transProblem">Message</label>
-                <textarea id="transProblem" placeholder="What would you like to work on?"
-                  required></textarea>
-              </div>
-
-              <button type="submit" class="transmit-btn" id="transSubmitBtn">
-                <span>SEND</span>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="22" y1="2" x2="11" y2="13"></line>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-              </button>
-
-              <div class="trans-feedback" id="transFeedback"></div>
-            </form>
-          </div>
+      <div class="about" id="about">
+        <div class="about-copy">
+          <h2>About me</h2>
+          <p class="lead">I build websites and digital products, and I care about making them feel good to use.</p>
+          <p>I'm the founder of <strong>Synapse Calyx</strong>, a small studio that builds websites and apps for clients. I also run hackathons and workshops with <strong>Cluster Community</strong> at Galgotias University, and before that I was Tech Lead at <strong>Ralph Co.</strong></p>
+          <p>Most of my work starts as a sketch in a notebook. I like clear design, fast pages and the small details that make a product feel finished.</p>
+          <dl class="facts">
+            <div><dt>3+ years</dt><dd>of experience</dd></div>
+            <div><dt>10+</dt><dd>projects</dd></div>
+            <div><dt>2</dt><dd>products shipped</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-      <div class="footer-brand">Deepak <span>Pandey</span></div>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="https://github.com/zerefnochills" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/deepak-pandey-459080369" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://x.com/zerefgotchills" target="_blank" rel="noopener">X</a>
-        <a href="https://www.behance.net/zerefwhatever" target="_blank" rel="noopener">Behance</a>
-        <a href="mailto:tech.deepakk@outlook.com" id="footerEmailLink">Email</a>
-        <a href="doodle.html" id="footerDoodleLink">Doodle Studio</a>
-        <a href="stash-trial.html" class="footer-secret" title="Solve 4 riddles">Secret trial ✦</a>
-      </nav>
-      <p class="footer-copy">© 2026 Deepak Pandey · Founder, Synapse Calyx</p>
-    </footer>
+    <!-- 2. WORK: treasure cards that flip -->
+    <section class="work" id="work">
+      <div class="work-head">
+        <h2>Things I've made</h2>
+        <p>Turn a card over to see what's on it.</p>
+      </div>
+      <div class="deck" id="deck" role="group" aria-roledescription="carousel" aria-label="Projects">
+        <article class="pcard" data-project-id="inkflow" aria-label="InkFlow Journal">
+          <div class="pcard-in">
+            <div class="pcard-back" aria-hidden="true"><svg viewBox="0 0 400 600"><use href="#cardback"/></svg></div>
+            <div class="pcard-front">
+              <svg class="pcard-art" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#front-inkflow"/></svg>
+              <div class="pcard-copy"><h3>InkFlow Journal</h3><p>A notes app where you can type and sketch by hand on the same page. It works offline and keeps everything private on your device.</p><button type="button" class="pcard-open" data-open="inkflow">See details</button></div>
+              <i class="gem g1"></i><i class="gem g2"></i><i class="gem g3"></i><i class="gem g4"></i>
+            </div>
+          </div>
+        </article>
+        <article class="pcard" data-project-id="voyagemap" aria-label="VoyageMap Explorer">
+          <div class="pcard-in">
+            <div class="pcard-back" aria-hidden="true"><svg viewBox="0 0 400 600"><use href="#cardback"/></svg></div>
+            <div class="pcard-front">
+              <svg class="pcard-art" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#front-voyagemap"/></svg>
+              <div class="pcard-copy"><h3>VoyageMap Explorer</h3><p>An interactive map that draws journeys as hand-drawn trails, so you can follow a story or a trip stop by stop.</p><button type="button" class="pcard-open" data-open="voyagemap">See details</button></div>
+              <i class="gem g1"></i><i class="gem g2"></i><i class="gem g3"></i><i class="gem g4"></i>
+            </div>
+          </div>
+        </article>
+        <article class="pcard" data-project-id="paperpulse" aria-label="PaperPulse Sync">
+          <div class="pcard-in">
+            <div class="pcard-back" aria-hidden="true"><svg viewBox="0 0 400 600"><use href="#cardback"/></svg></div>
+            <div class="pcard-front">
+              <svg class="pcard-art" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#front-paperpulse"/></svg>
+              <div class="pcard-copy"><h3>PaperPulse Sync</h3><p>A shared whiteboard where several people can draw together live, and nothing gets lost if someone's internet drops.</p><button type="button" class="pcard-open" data-open="paperpulse">See details</button></div>
+              <i class="gem g1"></i><i class="gem g2"></i><i class="gem g3"></i><i class="gem g4"></i>
+            </div>
+          </div>
+        </article>
+        <article class="pcard" data-project-id="shikisynth" aria-label="ShikiSynth Audio">
+          <div class="pcard-in">
+            <div class="pcard-back" aria-hidden="true"><svg viewBox="0 0 400 600"><use href="#cardback"/></svg></div>
+            <div class="pcard-front">
+              <svg class="pcard-art" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#front-shikisynth"/></svg>
+              <div class="pcard-copy"><h3>ShikiSynth Audio</h3><p>A drawing toy that turns your pen strokes into music: faster, bigger or curvier strokes change the sound.</p><button type="button" class="pcard-open" data-open="shikisynth">See details</button></div>
+              <i class="gem g1"></i><i class="gem g2"></i><i class="gem g3"></i><i class="gem g4"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="deck-nav">
+        <button type="button" id="prevCard"><span class="chev" aria-hidden="true"></span>Previous</button>
+        <div class="deck-dots" id="deckDots"></div>
+        <button type="button" id="nextCard">Next<span class="chev r" aria-hidden="true"></span></button>
+      </div>
+    </section>
 
+    <!-- 3. SKILLS: the scanner -->
+    <section class="skills" id="skills">
+      <div class="scan-panel" id="scanPanel" aria-hidden="true">
+        <svg class="scan-grid" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#ffd9f3" stroke-width="2"><path d="M80 60v880M200 60v880M320 60v880M440 60v880M560 60v880M680 60v880M60 100h680M60 240h680M60 380h680M60 520h680M60 660h680M60 800h680" opacity=".35"/><circle cx="400" cy="420" r="320"/><circle cx="640" cy="640" r="110"/><path d="M640 530v220M530 640h220M60 60h680v20M60 60v20" opacity=".8"/></g><g fill="#fff"><circle cx="112" cy="560" r="8"/><path d="M160 200l14 14-14 14-14-14ZM700 520l12 12-12 12-12-12Z"/></g></svg>
+        <div class="fig" id="fig">
+          <svg class="fig-skin" viewBox="0 0 600 1120"><use href="#captain"/></svg>
+          <div class="scanner" id="scanner">
+            <div class="scanner-screen"><div class="scanner-in" id="scannerIn"><svg viewBox="0 0 600 1120" id="xray"><use href="#captain-xray"/></svg></div><i class="scan-line"></i></div>
+            <b class="grip l"></b><b class="grip r"></b>
+            <span class="scan-label" id="scanLabel">Brain</span>
+          </div>
+        </div>
+      </div>
+      <div class="scan-copy">
+        <div class="scan-head">
+          <h2>What I'm made of</h2>
+          <p>The tools I use most, grouped by what they're for. Scroll to run the scan.</p>
+        </div>
+        <article class="scan-block" data-part="Brain">
+          <h3>Core languages and foundations</h3>
+          <ul class="tech">
+            <li><i style="--i:url(../images/tech/javascript.svg)"></i>JavaScript</li>
+            <li><i style="--i:url(../images/tech/typescript.svg)"></i>TypeScript</li>
+            <li><i style="--i:url(../images/tech/python.svg)"></i>Python</li>
+            <li><i style="--i:url(../images/tech/java.svg)"></i>Java</li>
+            <li><i style="--i:url(../images/tech/php.svg)"></i>PHP</li>
+            <li><i style="--i:url(../images/tech/html5.svg)"></i>HTML5</li>
+            <li><i style="--i:url(../images/tech/css3.svg)"></i>CSS3</li>
+            <li><i style="--i:url(../images/tech/bash.svg)"></i>Bash / Shell</li>
+            <li><i style="--i:url(../images/tech/markdown.svg)"></i>Markdown</li>
+            <li><i style="--i:url(../images/tech/latex.svg)"></i>LaTeX</li>
+          </ul>
+        </article>
+        <article class="scan-block" data-part="Heart">
+          <h3>Frontend and UI engineering</h3>
+          <ul class="tech">
+            <li><i style="--i:url(../images/tech/react.svg)"></i>React</li>
+            <li><i style="--i:url(../images/tech/nextjs.svg)"></i>Next.js</li>
+            <li><i style="--i:url(../images/tech/redux.svg)"></i>Redux</li>
+            <li><i style="--i:url(../images/tech/flutter.svg)"></i>Flutter</li>
+            <li><i style="--i:url(../images/tech/tailwind.svg)"></i>Tailwind CSS</li>
+            <li><i style="--i:url(../images/tech/sass.svg)"></i>Sass / SCSS</li>
+            <li><i style="--i:url(../images/tech/threejs.svg)"></i>Three.js</li>
+            <li><i style="--i:url(../images/tech/vite.svg)"></i>Vite</li>
+            <li><i style="--i:url(../images/tech/figma.svg)"></i>Figma</li>
+          </ul>
+        </article>
+        <article class="scan-block" data-part="Engine room">
+          <h3>Backend, APIs and databases</h3>
+          <ul class="tech">
+            <li><i style="--i:url(../images/tech/nodejs.svg)"></i>Node.js</li>
+            <li><i style="--i:url(../images/tech/express.svg)"></i>Express</li>
+            <li><i style="--i:url(../images/tech/fastapi.svg)"></i>FastAPI</li>
+            <li><i style="--i:url(../images/tech/prisma.svg)"></i>Prisma</li>
+            <li><i style="--i:url(../images/tech/postgresql.svg)"></i>PostgreSQL</li>
+            <li><i style="--i:url(../images/tech/mysql.svg)"></i>MySQL</li>
+            <li><i style="--i:url(../images/tech/mongodb.svg)"></i>MongoDB</li>
+            <li><i style="--i:url(../images/tech/sqlite.svg)"></i>SQLite</li>
+            <li><i style="--i:url(../images/tech/redis.svg)"></i>Redis</li>
+            <li><i style="--i:url(../images/tech/supabase.svg)"></i>Supabase</li>
+            <li><i style="--i:url(../images/tech/nginx.svg)"></i>Nginx</li>
+          </ul>
+        </article>
+        <article class="scan-block" data-part="Hands">
+          <h3>Tools, IDEs and platforms</h3>
+          <ul class="tech">
+            <li><i style="--i:url(../images/tech/git.svg)"></i>Git</li>
+            <li><i style="--i:url(../images/tech/github.svg)"></i>GitHub</li>
+            <li><i style="--i:url(../images/tech/vscode.svg)"></i>VS Code</li>
+            <li><i style="--i:url(../images/tech/postman.svg)"></i>Postman</li>
+            <li><i style="--i:url(../images/tech/ubuntu.svg)"></i>Ubuntu</li>
+            <li><i style="--i:url(../images/tech/debian.svg)"></i>Debian</li>
+            <li><i style="--i:url(../images/tech/blender.svg)"></i>Blender 3D</li>
+            <li><i style="--i:url(../images/tech/unity.svg)"></i>Unity</li>
+            <li><i style="--i:url(../images/tech/photoshop.svg)"></i>Photoshop</li>
+            <li><i style="--i:url(../images/tech/premiere.svg)"></i>Premiere Pro</li>
+            <li><i style="--i:url(../images/tech/aftereffects.svg)"></i>After Effects</li>
+          </ul>
+        </article>
+        <article class="scan-block" data-part="Sea legs">
+          <h3>Cloud, DevOps and CI/CD</h3>
+          <ul class="tech">
+            <li><i style="--i:url(../images/tech/docker.svg)"></i>Docker</li>
+            <li><i style="--i:url(../images/tech/aws.svg)"></i>AWS</li>
+            <li><i style="--i:url(../images/tech/gcp.svg)"></i>Google Cloud</li>
+            <li><i style="--i:url(../images/tech/vercel.svg)"></i>Vercel</li>
+            <li><i style="--i:url(../images/tech/firebase.svg)"></i>Firebase</li>
+            <li><i style="--i:url(../images/tech/githubactions.svg)"></i>GitHub Actions</li>
+            <li><i style="--i:url(../images/tech/npm.svg)"></i>npm</li>
+            <li><i style="--i:url(../images/tech/linux.svg)"></i>Linux</li>
+          </ul>
+        </article>
+        <article class="scan-block" data-part="Mechanical boot">
+          <h3>AI, hardware and embedded</h3>
+          <ul class="tech">
+            <li><i style="--i:url(../images/tech/pytorch.svg)"></i>PyTorch</li>
+            <li><i style="--i:url(../images/tech/arduino.svg)"></i>Arduino</li>
+            <li><i style="--i:url(../images/tech/raspberrypi.svg)"></i>Raspberry Pi</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. JOURNEY: cards on a candlelit table -->
+    <section class="journey" id="journey">
+      <div class="journey-copy">
+        <div class="journey-head">
+          <h2>My journey</h2>
+          <p>Four chapters so far, from engineering leadership and community building to founding Synapse Calyx.</p>
+        </div>
+        <article class="chapter" id="milestone-1">
+          <p class="chapter-years">2024 – 2025</p>
+          <h3>Tech Lead</h3>
+          <p class="chapter-org">Ralph Co.</p>
+          <p class="chapter-lead">Ran engineering sprints, set code-review and test standards, and mentored full-stack engineers to ship production releases on time.</p>
+          <ul class="chapter-list"><li>Directed agile sprints across multi-disciplinary developers with 100% on-time milestone delivery.</li><li>Architected modular full-stack web apps with high test coverage and zero-downtime CI/CD.</li><li>Mentored junior and mid-level engineers on clean architecture, React state management and Node APIs.</li></ul>
+          <p class="chapter-tags">Technical leadership, Sprint planning, Full-stack architecture, React / Node.js, CI/CD</p>
+        </article>
+        <article class="chapter" id="milestone-2">
+          <p class="chapter-years">2025 – Now</p>
+          <h3>Event Organiser</h3>
+          <p class="chapter-org">Cluster Community, Galgotias University</p>
+          <p class="chapter-lead">Hackathons, workshops and codefests for student builders at Galgotias University.</p>
+          <ul class="chapter-list"><li>Ran university-wide hackathons and build sprints with hundreds of student developers.</li><li>Led hands-on workshops on modern web tooling, Git and open source.</li><li>Connected student builders with tech mentors and opportunities.</li></ul>
+          <p class="chapter-tags">Community, Hackathons, Workshops, Public speaking</p>
+        </article>
+        <article class="chapter" id="milestone-3">
+          <p class="chapter-years">2025 – 2026</p>
+          <h3>Founder and Principal</h3>
+          <p class="chapter-org">Synapse Calyx</p>
+          <p class="chapter-lead">A studio shipping bespoke web platforms, client architectures and digital products.</p>
+          <ul class="chapter-list"><li>Builds and launches full-stack platforms engineered for speed and uptime.</li><li>Partners with founders to turn rough ideas into products that convert.</li><li>Hand-crafted CSS, tactile micro-interactions and zero-bloat code.</li></ul>
+          <p class="chapter-tags">Venture building, System architecture, Next.js / TypeScript, Cloud</p>
+        </article>
+        <article class="chapter" id="milestone-4">
+          <p class="chapter-years">2026 onwards</p>
+          <h3>The Horizon</h3>
+          <p class="chapter-org">AI agents and global ventures</p>
+          <p class="chapter-lead">Growing Synapse Calyx into an international studio, building autonomous agent systems and open-source tools.</p>
+          <ul class="chapter-list"><li>Autonomous agent workflows and edge-native AI applications.</li><li>Global engineering partnerships and venture incubation.</li><li>Hand-crafted developer tools with tactile feedback.</li></ul>
+          <p class="chapter-tags">AI agents, Open source, Global ventures</p>
+        </article>
+      </div>
+      <div class="table-scene" id="tableScene" aria-hidden="true">
+        <svg class="art table-bg" viewBox="0 0 900 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="gWall" x1="0" x2="1"><stop offset="0" stop-color="#1c0d26"/><stop offset=".6" stop-color="#4a1634"/><stop offset="1" stop-color="#6b1f38"/></linearGradient><linearGradient id="gTable" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e2a3c"/><stop offset="1" stop-color="#1c0d26"/></linearGradient></defs>
+<path d="M0 0h900v900H0Z" fill="url(#gWall)"/>
+<path d="M0 150h900M0 420h900M240 0v620M560 0v620M820 0v620" stroke="#7c2b45" stroke-width="10" opacity=".55"/>
+<!-- map on wall -->
+<g transform="translate(60 190) rotate(-4)" opacity=".8"><path d="M0 0h200v140H0Z" fill="#a8604a"/><path d="M20 90c30-50 60 10 90-20s40-40 70-30" stroke="#ffcf7a" stroke-width="5" stroke-dasharray="3 12" fill="none" stroke-linecap="round"/><path d="M30 40c14-14 40-8 40 8s-40 14-40-8ZM120 90c14-10 40-4 36 12s-44 6-36-12Z" fill="#5a2038"/></g>
+<!-- shadow of captain -->
+<path d="M250 640c0-160 20-240 80-270 0-90 30-130 90-130s80 60 80 130v270Z" fill="#16081f" opacity=".55"/>
+<circle cx="740" cy="190" r="230" fill="url(#gGlow)" class="flick"/>
+</svg>
+        <svg class="sitter" viewBox="0 0 600 660"><use href="#captain" width="600" height="1120"/></svg>
+        <svg class="art lantern" viewBox="0 0 160 300" aria-hidden="true"><g stroke="#1b0a1c" stroke-width="5" stroke-linejoin="round"><path d="M80 0v80" stroke="#3a1a24" stroke-width="8"/><path d="M44 118c0-30 72-30 72 0" fill="none" stroke="#3a1a24" stroke-width="7"/><path d="M30 130c10-34 90-34 100 0Z" fill="#6b2f3a"/><path d="M36 130h88l-10 100H46Z" fill="#ffc34d"/><path d="M92 130h32l-10 100H88Z" fill="#ff8a3a" stroke="none"/><path class="flame" d="M80 150c16 20 20 32 16 46-4 12-28 12-32 0-4-14 2-26 16-46Z" fill="#fff6c9" stroke="none"/><path d="M62 130l4 100M98 130l-4 100M40 180h80" stroke="#3a1a24" stroke-width="6"/><path d="M36 228h88l10 20H26Z" fill="#6b2f3a"/></g></svg>
+        <div class="table-top"></div>
+        <div class="tcards" id="tcards">
+          <div class="tcard" style="--n:0"><div class="tcard-in"><div class="tcard-back"><svg viewBox="0 0 120 120"><use href="#roger"/></svg></div><div class="tcard-face"><svg viewBox="0 0 100 140"><use href="#jc-helm"/></svg></div></div></div>
+          <div class="tcard" style="--n:1"><div class="tcard-in"><div class="tcard-back"><svg viewBox="0 0 120 120"><use href="#roger"/></svg></div><div class="tcard-face"><svg viewBox="0 0 100 140"><use href="#jc-crew"/></svg></div></div></div>
+          <div class="tcard" style="--n:2"><div class="tcard-in"><div class="tcard-back"><svg viewBox="0 0 120 120"><use href="#roger"/></svg></div><div class="tcard-face"><svg viewBox="0 0 100 140"><use href="#jc-ship"/></svg></div></div></div>
+          <div class="tcard" style="--n:3"><div class="tcard-in"><div class="tcard-back"><svg viewBox="0 0 120 120"><use href="#roger"/></svg></div><div class="tcard-face"><svg viewBox="0 0 100 140"><use href="#jc-sun"/></svg></div></div></div>
+        </div>
+        <div class="cndl c1"><svg class="art candles" viewBox="0 0 260 300" aria-hidden="true"><circle cx="130" cy="90" r="130" fill="url(#gGlow)" class="flick"/>
+<g><path d="M30 150c0-10 80-10 80 0v130c0 14-80 14-80 0Z" fill="url(#gWax)"/><path d="M30 150c0 10 10 30 14 50s10 10 10-10 10-20 14 4 10 24 12 0 10-20 14-10 14-10 16-34c0-12-80-12-80 0Z" fill="#ffd9a0"/><path class="flame" d="M70 80c18 24 22 38 14 54-6 10-22 10-28 0-8-16-4-30 14-54Z" fill="url(#gFire)"/>
+<path d="M130 96c0-10 90-10 90 0v184c0 16-90 16-90 0Z" fill="url(#gWax)"/><path d="M130 96c0 10 8 40 14 70s12 12 12-14 12-24 16 10 12 24 14-4 10-24 16-10 16-14 18-52c0-12-90-12-90 0Z" fill="#ffd9a0"/><path class="flame f2" d="M175 16c22 28 26 46 18 64-8 12-28 12-36 0-8-18-4-36 18-64Z" fill="url(#gFire)"/></g></svg></div>
+        <div class="cndl c2"><svg class="art candles" viewBox="0 0 260 300" aria-hidden="true"><circle cx="130" cy="90" r="130" fill="url(#gGlow)" class="flick"/>
+<g><path d="M30 150c0-10 80-10 80 0v130c0 14-80 14-80 0Z" fill="url(#gWax)"/><path d="M30 150c0 10 10 30 14 50s10 10 10-10 10-20 14 4 10 24 12 0 10-20 14-10 14-10 16-34c0-12-80-12-80 0Z" fill="#ffd9a0"/><path class="flame" d="M70 80c18 24 22 38 14 54-6 10-22 10-28 0-8-16-4-30 14-54Z" fill="url(#gFire)"/>
+<path d="M130 96c0-10 90-10 90 0v184c0 16-90 16-90 0Z" fill="url(#gWax)"/><path d="M130 96c0 10 8 40 14 70s12 12 12-14 12-24 16 10 12 24 14-4 10-24 16-10 16-14 18-52c0-12-90-12-90 0Z" fill="#ffd9a0"/><path class="flame f2" d="M175 16c22 28 26 46 18 64-8 12-28 12-36 0-8-18-4-36 18-64Z" fill="url(#gFire)"/></g></svg></div>
+      </div>
+    </section>
+
+    <!-- 5. DOODLE STUDIO: sketch turns into colour -->
+    <section class="doodle" id="playground">
+      <div class="doodle-copy">
+        <h2>Doodle Studio</h2>
+        <p class="lead">A drawing app built into this site.</p>
+        <p>Brushes, ink palettes, stamps and PNG export. It works on phones too.</p>
+        <p class="cta"><a class="btn btn-hot" id="sketchbookRibbonBtn" href="doodle.html">Open the studio</a><button type="button" class="btn" id="inkBtn" aria-pressed="false">Colour the sketch</button></p>
+      </div>
+      <div class="room-wrap" id="room" aria-hidden="true">
+        <svg class="art room" viewBox="0 0 700 760" aria-hidden="true">
+<defs><linearGradient id="gRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a52d8"/><stop offset=".55" stop-color="#c06fe0"/><stop offset="1" stop-color="#ffc48f"/></linearGradient><clipPath id="cRoom"><path d="M70 110 350 40l280 70v480H70Z"/></clipPath></defs>
+<path d="M44 640 230 540h330l130 120-130 70H160Z" fill="#6b45c4" opacity=".6"/>
+<path d="M50 92 350 16l300 76v514H50Z" fill="#6a43cf"/><path d="M50 92 350 16l300 76v18L350 40 70 110v496H50Z" fill="#a583ff"/>
+<path d="M70 110 350 40l280 70v480H70Z" fill="url(#gRoom)"/>
+<g clip-path="url(#cRoom)"><g fill="#fff" opacity=".18"><path d="M100 600 380 0h70L190 600ZM300 600 560 40h40L350 600Z"/></g>
+<use href="#streak" x="60" y="110" width="220" height="100"/><use href="#streak" x="440" y="70" width="220" height="100"/>
+<circle cx="540" cy="150" r="40" fill="#fff1dc"/><circle cx="554" cy="142" r="34" fill="#ffd9b8"/>
+<g color="#fff"><use href="#spark" x="180" y="80" width="24" height="24"/><use href="#spark" x="420" y="200" width="18" height="18"/><use href="#spark" x="120" y="240" width="20" height="20"/></g>
+<path d="M70 480c80-30 140 10 220-10s200-30 340 10v120H70Z" fill="#3cc9cf"/><path d="M70 520c90-16 160 14 260 0s200-10 300 6v70H70Z" fill="#2a8fc4"/></g>
+<!-- pedestal -->
+<g stroke="#1b1036" stroke-width="5" stroke-linejoin="round"><path d="M140 610 330 540l240 50-180 84Z" fill="#5ff0e0"/><path d="M140 610v44l250 66v-46Z" fill="#23b8ae"/><path d="M570 590v44l-180 86v-46Z" fill="#158a90"/><path d="M160 636l210 56M410 692l146-70" stroke="#0f6a78" stroke-width="4" stroke-dasharray="2 24" stroke-linecap="round"/></g>
+</svg>
+        <svg class="model sketch" viewBox="0 0 600 1120"><use href="#captain"/></svg>
+        <svg class="model colour" viewBox="0 0 600 1120"><use href="#captain"/></svg>
+        <div class="brush"><svg viewBox="0 0 120 120"><g stroke="#1b1036" stroke-width="5" stroke-linejoin="round"><path d="M118 10 58 70 46 58 104-2Z" fill="#ffd23f"/><path d="M58 70 46 58 34 66l16 18Z" fill="#cfd6ff"/><path d="M50 84C40 100 20 104 4 108c8-14 8-34 30-42Z" fill="#f0164f"/></g></svg></div>
+        <svg class="wr wr1" viewBox="0 0 180 420"><use href="#wright"/></svg>
+        <svg class="wr wr2" viewBox="0 0 180 420"><use href="#wright"/></svg>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT: snail phone at night -->
+    <section class="contact" id="contact">
+      <div class="night-stars" aria-hidden="true"></div>
+      <div class="moon" aria-hidden="true"></div>
+      <canvas class="flies" id="flies" aria-hidden="true"></canvas>
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <h2>Let's talk</h2>
+          <p class="lead">Have a project, a role or an idea in mind? Send me a message. I usually reply within a couple of days.</p>
+          <div class="mail"><a href="mailto:tech.deepakk@outlook.com" id="contactEmailDisplay">tech.deepakk@outlook.com</a><button type="button" id="copyEmailBtn">Copy</button></div>
+          <ul class="ports">
+            <li><a href="https://github.com/zerefnochills" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/deepak-pandey-459080369" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://x.com/zerefgotchills" target="_blank" rel="noopener">X</a></li>
+            <li><a href="https://www.behance.net/zerefwhatever" target="_blank" rel="noopener">Behance</a></li>
+          </ul>
+        </div>
+        <form class="letter" id="transmissionForm" novalidate>
+          <i class="gem g1"></i><i class="gem g2"></i><i class="gem g3"></i><i class="gem g4"></i>
+          <label>Name<input type="text" id="transName" name="name" autocomplete="name" required></label>
+          <label>Email<input type="email" id="transEmail" name="email" autocomplete="email" required></label>
+          <label>Message<textarea id="transProblem" name="message" rows="4" required></textarea></label>
+          <button class="btn btn-hot" type="submit" id="transSubmitBtn">Write the email</button>
+          <p class="form-note" id="transFeedback" role="status">This opens your email app with the message filled in.</p>
+        </form>
+      </div>
+      <div class="snail-shore" aria-hidden="true">
+        <div class="snail-wrap" id="snail"><svg class="art snail" viewBox="0 0 560 460" aria-hidden="true">
+<circle cx="330" cy="200" r="230" fill="url(#gGlow)" class="flick"/>
+<g stroke="#120a2c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<!-- body -->
+<path d="M90 420c-30 0-40-20-20-34 30-20 34-60 30-120-4-50 20-90 66-90 44 0 62 40 58 84l-2 66h180c60 0 90 40 130 74 14 14 4 20-10 20Z" fill="#c9b6ff"/><path d="M90 420c-30 0-40-20-20-34 40 14 300 10 442-6 12 10 24 20 26 26 2 10-6 14-16 14Z" fill="#8f7bff" stroke="none"/>
+<path d="M90 420c-30 0-40-20-20-34 30-20 34-60 30-120-4-50 20-90 66-90 44 0 62 40 58 84l-2 66h180c60 0 90 40 130 74 14 14 4 20-10 20Z" fill="none"/>
+<!-- shell lantern -->
+<circle cx="340" cy="216" r="138" fill="#ff8a3a"/><path d="M340 78a138 138 0 0 1 0 276c60-60 70-190 0-276Z" fill="#d8344e" stroke="none"/><circle cx="340" cy="216" r="138" fill="none"/>
+<circle class="shell-glow" cx="330" cy="216" r="96" fill="#ffd23f" stroke="none"/><path d="M340 354c-90 0-130-70-112-140 16-64 96-92 152-54 50 36 46 110-6 134-44 18-90-10-86-56 4-36 50-50 72-22 12 20-4 40-22 34" fill="none" stroke="#7c1f45" stroke-width="12"/>
+<!-- handset -->
+<path d="M248 74c50-34 130-34 180 0l-10 24c-20-6-34-8-44-8l-6 16h-60l-6-16c-12 0-26 2-44 8Z" fill="#f0164f"/><path d="M228 60c20-14 50 0 48 24-2 20-40 28-54 14-10-12-6-30 6-38ZM448 60c-20-14-50 0-48 24 2 20 40 28 54 14 10-12 6-30-6-38Z" fill="#f0164f"/>
+<!-- eyes -->
+<path d="M134 186l-24-62M186 180l10-64" stroke-width="20"/><path d="M134 186l-24-62M186 180l10-64" stroke="#c9b6ff" stroke-width="10"/>
+<g class="snail-eyes"><circle cx="106" cy="104" r="32" fill="#fff"/><circle cx="202" cy="98" r="32" fill="#fff"/><circle cx="98" cy="108" r="12" fill="#120a2c"/><circle cx="194" cy="102" r="12" fill="#120a2c"/><path d="M76 92c14-20 44-24 62-2M172 84c16-18 46-18 62 4" fill="#8f7bff"/></g>
+<path d="M110 236c20 22 66 24 90 0-6 34-22 46-46 46s-38-14-44-46Z" fill="#fff5e6"/><path d="M134 250v26M156 252v28M178 248v28" stroke-width="3"/>
+<path d="M92 420c-24 0-34-14-22-26" stroke="#ffb35c" fill="none"/></g>
+</svg></div>
+        <svg class="art rocks" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 360V190c60-50 120-60 180-20s90 20 140 60 140 30 200 60 200 0 280-10 160 20 240-20 120-90 220-90 160-60 200-90 100-10 140 10v270Z" fill="var(--rk2,#3a2a9a)"/>
+<path d="M0 360V250c40-40 110-50 160-10s100 30 160 60 180 10 260 24 200-10 300 0 180-10 260-50 140-60 220-50 160-40 240-40v176Z" fill="var(--rk1,#1d1259)"/>
+<path d="M0 252c40-40 110-50 160-10M1140 274c80-40 140-60 220-50" stroke="var(--rkl,#6a55e0)" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g fill="var(--rf,#8d4fe8)" stroke="#120a2c" stroke-width="3"><g id="flw"><path d="M200 268c-20-14-44-2-42 18 10 14 30 14 42 6 12 8 32 8 42-6 2-20-22-32-42-18Z"/><path d="M200 262c-16-24-6-40 0-46 6 6 16 22 0 46Z"/><circle cx="200" cy="282" r="9" fill="var(--rc,#ff6fae)"/></g><use href="#flw" x="110" y="42"/><use href="#flw" x="1180" y="-24"/><use href="#flw" x="1290" y="-40"/></g>
+<g fill="var(--rl,#140c40)"><path d="M60 360c0-60-20-90-44-120 40 10 60 40 66 76 6-50 26-80 60-96-16 40-30 80-28 140ZM1470 360c0-60-20-100-50-130 44 10 64 50 72 90 4-60 30-90 64-110-20 50-32 90-30 150Z"/></g>
+</svg>
+      </div>
+      <footer class="foot">
+        <p>© 2026 Deepak Pandey</p>
+        <nav aria-label="Footer"><a href="doodle.html" id="footerDoodleLink">Doodle Studio</a><a href="stash-trial.html" class="footer-secret">Secret trial</a><a href="#top">Back to top</a></nav>
+      </footer>
+    </section>
   </main>
 
-  <!-- FLOATING BACK TO TOP BUTTON -->
-  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top of page" title="Back to top">
-    <svg class="doodle" viewBox="0 0 24 24" width="22" height="22">
-      <path d="M12 19V5M5 12l7-7 7 7" />
-    </svg>
-  </button>
+  <!-- Project details -->
+  <dialog class="log" id="sketchModal" aria-labelledby="modalHeading">
+    <button type="button" class="log-close" id="modalCloseBtn" aria-label="Close project details">Close</button>
+    <svg class="log-art" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use id="modalArt" href="#front-inkflow"/></svg>
+    <div class="log-body">
+      <h2 id="modalHeading"></h2>
+      <p class="log-kind" id="modalBadge"></p>
+      <p id="modalDescription"></p>
+      <ul id="modalHighlights"></ul>
+      <p class="log-tags" id="modalTags"></p>
+      <p class="cta"><a class="btn btn-hot" id="modalLiveLink" target="_blank" rel="noopener">Open the live demo</a><a class="btn" id="modalGithubLink" target="_blank" rel="noopener">Read the source</a></p>
+    </div>
+  </dialog>
 
-  <script src="js/main.js"></script>
-  <script src="js/polish.js"></script>
+  <script src="js/voyage.js"></script>
   <script src="js/page-transition.js"></script>
   <script src="js/dispatches.js"></script>
-  <script src="js/motion.js"></script>
 </body>
-
 </html>

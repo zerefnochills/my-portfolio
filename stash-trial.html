@@ -6,11 +6,9 @@
   <title>The Trial • Deepak Pandey</title>
   <meta name="description" content="Four riddles. Get them all right to open the vault.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0b0b0d">
+  <meta name="theme-color" content="#17103a">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/page-transition.css">
   <link rel="stylesheet" href="css/secret.css">
   <script>
@@ -27,7 +25,7 @@
   <div class="sp-lines" aria-hidden="true"></div>
 
   <header class="sp-top">
-    <a href="index.html" class="sp-back">← Portfolio</a>
+    <a href="index.html" class="sp-back">Back to the ship</a>
     <ol class="sp-progress" aria-label="Progress">
       <li class="is-current"><span>1</span></li>
       <li><span>2</span></li>
@@ -111,7 +109,7 @@
         panel.className = 'sp-panel is-entering';
         panel.innerHTML = `
           <div class="sp-panel-top">
-            <span class="sp-chip">Riddle ${index + 1} / ${RIDDLES.length}</span>
+            <span class="sp-chip">Riddle ${index + 1} of ${RIDDLES.length}</span>
             <span class="sp-chip ghost">${esc(r.tag)}</span>
           </div>
           <h2 class="sp-q">${esc(r.q)}</h2>
@@ -175,7 +173,7 @@
           <p class="sp-kicker">All four solved</p>
           <h2 class="sp-win-title">The vault is open.</h2>
           <p class="sp-win-text">Nice work. There's a note, a passcode and a certificate waiting inside.</p>
-          <a class="sp-cta" href="treasure-chest.html">Enter the vault ➜</a>`;
+          <a class="sp-cta" href="treasure-chest.html">Enter the vault</a>`;
         stage.appendChild(panel);
         requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.remove('is-entering')));
       }

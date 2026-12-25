@@ -12,6 +12,13 @@
    ========================================================== */
 const DISPATCHES = [
   {
+    date: "2026-12-25",
+    title: "The site has set sail",
+    text: "The whole site is now an illustrated voyage: a sea king, a wanted poster, flipping project cards and a skills scanner. Every drawing is code.",
+    link: "#skills",
+    linkLabel: "Run the scanner"
+  },
+  {
     date: "2026-12-17",
     title: "Portfolio redesign is live",
     text: "Rebuilt this site in a manga-ink style: new journey panels, a redesigned Doodle Studio and a fresh secret trial.",
@@ -66,7 +73,7 @@ const DISPATCHES = [
             <h3>${esc(d.title)}</h3>
             ${d.image ? `<img src="${esc(d.image)}" alt="" loading="lazy">` : ""}
             <p>${esc(d.text)}</p>
-            ${d.link ? `<a href="${esc(d.link)}"${/^https?:/.test(d.link) ? ' target="_blank" rel="noopener"' : ""}>${esc(d.linkLabel || "Open")} ➜</a>` : ""}
+            ${d.link ? `<a href="${esc(d.link)}"${/^https?:/.test(d.link) ? ' target="_blank" rel="noopener"' : ""}>${esc(d.linkLabel || "Open")}</a>` : ""}
           </li>`).join("")}
       </ol>
     </aside>`;
@@ -92,6 +99,6 @@ const DISPATCHES = [
   }
 
   btn.addEventListener("click", open);
-  wrap.addEventListener("click", e => { if (e.target.closest("[data-close]")) close(); });
+  wrap.addEventListener("click", e => { if (e.target.closest('[data-close], a[href^="#"]')) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !wrap.hidden) close(); });
 })();
