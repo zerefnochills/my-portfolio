@@ -52,7 +52,7 @@ html:not([data-theme]),
   background: transparent;
   box-shadow: none;
   color: var(--ds-ink);
-  font-family: var(--face);
+  font-family: var(--text);
   font-size: 0.92rem;
   font-weight: 600;
   text-decoration: none;
@@ -92,7 +92,7 @@ html:not([data-theme]),
   background: var(--paper-card);
   color: var(--ds-ink);
   box-shadow: 0 2px 0 var(--ds-ink);
-  font-family: var(--face);
+  font-family: var(--text);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
@@ -177,7 +177,7 @@ html:not([data-theme]),
   border-radius: 6px;
   background: var(--ds-ink);
   color: #fff;
-  font-family: var(--face);
+  font-family: var(--text);
   font-size: 0.78rem;
   font-weight: 600;
   white-space: nowrap;
@@ -209,7 +209,7 @@ html:not([data-theme]),
 .ds .canvas-status-bar {
   border-top: 1.5px solid var(--ds-line);
   background: var(--paper-card);
-  font-family: var(--face);
+  font-family: var(--text);
   font-size: 0.72rem;
   color: rgba(20, 20, 20, 0.6);
 }
@@ -244,7 +244,7 @@ html:not([data-theme]),
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  font-family: var(--face);
+  font-family: var(--text);
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -254,7 +254,7 @@ html:not([data-theme]),
 
 .ds .ds-label b,
 .ds .ds-label small {
-  font-family: var(--face);
+  font-family: var(--text);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0;
@@ -269,7 +269,7 @@ html:not([data-theme]),
 .ds .slider-header {
   display: flex;
   justify-content: space-between;
-  font-family: var(--face);
+  font-family: var(--text);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ds-ink);
@@ -341,7 +341,7 @@ html:not([data-theme]),
   border-radius: 999px;
   background: transparent;
   color: var(--ds-ink);
-  font-family: var(--face);
+  font-family: var(--text);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -380,7 +380,7 @@ html:not([data-theme]),
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--face);
+  font-family: var(--text);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ds-ink);
@@ -402,7 +402,7 @@ html:not([data-theme]),
 .ds .color-picker-input::-webkit-color-swatch { border: none; border-radius: 50%; }
 
 .ds .hex-display {
-  font-family: var(--face);
+  font-family: var(--text);
   font-size: 0.8rem;
   color: rgba(20, 20, 20, 0.6);
 }
@@ -454,7 +454,7 @@ html:not([data-theme]),
   background: var(--ds-tile);
   color: var(--ds-ink);
   box-shadow: none;
-  font-family: var(--face);
+  font-family: var(--text);
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
@@ -474,7 +474,7 @@ html:not([data-theme]),
   border: none;
   border-radius: 999px;
   box-shadow: 0 4px 0 var(--ds-red);
-  font-family: var(--face);
+  font-family: var(--text);
   font-weight: 600;
 }
 
@@ -536,7 +536,7 @@ html:not([data-theme]),
     border-radius: 10px;
     background: transparent;
     color: #e4e4e7;
-    font-family: var(--face);
+    font-family: var(--text);
     font-size: 0.66rem;
     font-weight: 600;
     transition: background 0.2s ease, color 0.2s ease;
@@ -580,7 +580,7 @@ html:not([data-theme]),
   }
 
   .ds .mob-panel-title {
-    font-family: var(--face);
+    font-family: var(--text);
     font-weight: 400;
     font-size: 1.3rem;
   }
@@ -591,7 +591,7 @@ html:not([data-theme]),
     border-radius: 999px;
     background: transparent;
     color: var(--ds-ink);
-    font-family: var(--face);
+    font-family: var(--text);
     font-size: 0.8rem;
     font-weight: 600;
   }
@@ -625,7 +625,7 @@ html:not([data-theme]),
     background: var(--ds-tile);
     color: var(--ds-ink);
     box-shadow: none;
-    font-family: var(--face);
+    font-family: var(--text);
     font-size: 0.78rem;
     font-weight: 600;
   }
@@ -637,7 +637,7 @@ html:not([data-theme]),
   .ds .mob-slider-label {
     display: flex;
     justify-content: space-between;
-    font-family: var(--face);
+    font-family: var(--text);
     font-size: 0.85rem;
     font-weight: 600;
   }

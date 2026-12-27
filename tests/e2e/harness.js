@@ -31,6 +31,7 @@ class AssertionReporter {
     this.tiers = {
       1: { name: 'Layout on every screen size', assertions: 0, passed: 0, failed: 0 },
       2: { name: 'Scenes, Zeref and play', assertions: 0, passed: 0, failed: 0 },
+      4: { name: 'Phones, foldables and tablets', assertions: 0, passed: 0, failed: 0 },
       3: { name: 'Other pages, links and files', assertions: 0, passed: 0, failed: 0 }
     };
   }
@@ -263,7 +264,7 @@ class TestHarness {
       width: Math.round(width),
       height: Math.round(height),
       deviceScaleFactor: 1,
-      mobile: width <= 680
+      mobile: width <= 680 || height <= 480
     });
     // Brief sleep to allow media queries and CSS reflow
     await new Promise(r => setTimeout(r, 120));

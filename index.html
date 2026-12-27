@@ -19,6 +19,9 @@
   <link rel="icon" type="image/svg+xml" href="images/icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/wall.css">
@@ -35,7 +38,7 @@
   <canvas id="three" aria-hidden="true"></canvas>
 
   <main>
-    <section class="hero" id="top">
+    <section class="hero" id="top" data-tint="#ffb20f">
       <div class="host" id="nameHost"></div>
       <div class="hero-copy">
         <p class="lead">I'm a tech student with a small studio called Synapse&nbsp;Calyx. I build things I'd want to use myself.</p>
@@ -44,7 +47,7 @@
       <h1><span>Deepak</span> <span>Pandey</span></h1>
     </section>
 
-    <section class="work" id="work" aria-label="Work">
+    <section class="work" id="work" data-tint="#f0431f" aria-label="Work">
       <div class="pin">
         <article class="poster ember" id="p-ember" data-art="ember">
           <canvas aria-hidden="true"></canvas>
@@ -105,7 +108,7 @@
       </div>
     </section>
 
-    <section class="more" id="more">
+    <section class="more" id="more" data-tint="#fff6e3">
       <h2>And the rest</h2>
       <ul>
         <li><a href="https://github.com/zerefnochills/Project-Z" target="_blank" rel="noopener"><b>GamersHub</b><span>An Android app for finding people to play with, and remembering who was a good teammate.</span><i>Kotlin</i></a></li>
@@ -120,7 +123,7 @@
       <p><a class="btn dark" href="https://github.com/zerefnochills?tab=repositories" target="_blank" rel="noopener">See everything on GitHub</a></p>
     </section>
 
-    <section class="about" id="about">
+    <section class="about" id="about" data-tint="#f0431f">
       <div class="about-copy">
         <h2>Hi, I'm Deepak</h2>
         <p class="lead">Almost everything I make starts as a messy sketch in a notebook.</p>
@@ -131,12 +134,12 @@
       <ul class="nums"><li><b data-count="3">3+</b> years of building things</li><li><b data-count="20">20+</b> public repos on GitHub</li><li><b data-count="2">2</b> products out in the world</li></ul>
     </section>
 
-    <section class="skills" id="skills">
+    <section class="skills" id="skills" data-tint="#e3b8fb">
       <div class="host" id="blockHost"></div>
       <p class="big-name" id="bigName" aria-hidden="true"></p>
       <div class="skills-copy">
         <h2>My toolbox</h2>
-        <p class="lead">The stuff I reach for. Pick a pile, or throw a few blocks around.</p>
+        <p class="lead">The stuff I reach for. Pick a pile, or poke a few blocks.</p>
         <div class="row" role="group" aria-label="Choose a group of skills"><button type="button" class="btn" data-group="0">Languages</button><button type="button" class="btn" data-group="1">Frontend</button><button type="button" class="btn" data-group="2">Backend</button><button type="button" class="btn" data-group="3">Tools</button><button type="button" class="btn" data-group="4">Cloud</button><button type="button" class="btn" data-group="5">AI and hardware</button></div>
         <div class="lists">
         <div data-list="0"><h3>Languages I write</h3><ul><li data-skill="JavaScript">JavaScript</li><li data-skill="TypeScript">TypeScript</li><li data-skill="Python">Python</li><li data-skill="Java">Java</li><li data-skill="PHP">PHP</li><li data-skill="HTML5">HTML5</li><li data-skill="CSS3">CSS3</li><li data-skill="Bash / Shell">Bash / Shell</li><li data-skill="Markdown">Markdown</li><li data-skill="LaTeX">LaTeX</li></ul></div>
@@ -149,7 +152,7 @@
       </div>
     </section>
 
-    <section class="journey" id="journey" aria-label="Journey">
+    <section class="journey" id="journey" data-tint="#35a5a0" aria-label="Journey">
       <div class="pin">
         <div class="sky" aria-hidden="true"></div>
         <div class="tower" id="tower">
@@ -181,18 +184,18 @@
       </div>
     </section>
 
-    <section class="wall" id="wall" hidden>
+    <section class="wall" id="wall" data-tint="#ff7d3c" hidden>
       <div class="wall-head"><h2>On the wall</h2><p class="row"><button type="button" class="btn" data-tidy>Tidy up</button><a class="btn dark" href="wall.html" data-all>See the whole wall</a></p></div>
       <div class="wall-room"></div>
     </section>
 
-    <section class="now" id="now">
+    <section class="now" id="now" data-tint="#fff6e3">
       <h2>Right now</h2>
       <ul class="flap-board" id="flapBoard"></ul>
       <p class="now-links"><a href="https://github.com/zerefnochills" target="_blank" rel="noopener">Have a look at my GitHub</a></p>
     </section>
 
-    <section class="play" id="play">
+    <section class="play" id="play" data-tint="#35a5a0">
       <div class="play-head"><h2>Go on, play</h2><div class="row" role="group" aria-label="Choose an activity"><button type="button" class="btn" data-play="doodle">Doodle</button><button type="button" class="btn" data-play="bugs">Squash bugs</button><button type="button" class="btn" data-play="beats">Make a beat</button></div></div>
       <div class="play-body">
       <canvas id="board" width="960" height="512" role="img" aria-label="Play board"></canvas>
@@ -202,7 +205,7 @@
       </div>
     </section>
 
-    <section class="contact" id="contact">
+    <section class="contact" id="contact" data-tint="#ffb20f">
       <div class="host" id="planeHost"></div>
       <h2>Say hi</h2>
       <div class="contact-copy">

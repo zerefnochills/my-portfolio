@@ -5,7 +5,7 @@ const W = 960, H = 512;
 const COL = ["#17120d", "#f0431f", "#ffb20f", "#0a6b50", "#ff93c4", "#7a4fd0"];
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } } };
 
-export const play = { mode: "doodle", colour: COL[0], size: 14, score: 0, best: +(store.get("bugs_best") || 0), left: 0, running: false, playing: false, onchange() { } };
+export const play = { mode: "doodle", colour: COL[0], size: 14, score: 0, best: +(store.get("bugs_best") || 0), left: 0, running: false, playing: false, onchange() { }, onhit() { } };
 export const PALETTE = COL;
 
 /* ---- Doodle ---- */
@@ -48,7 +48,7 @@ function drawBugs(c, s) {
     if (play.left <= 0) { play.running = false; if (play.score > play.best) { play.best = play.score; store.set("bugs_best", play.best); } play.onchange(); }
   }
   bugs.forEach(b => { const dx = b.tx - b.x, dy = b.ty - b.y, w = Math.atan2(dy, dx); b.a += Math.atan2(Math.sin(w - b.a), Math.cos(w - b.a)) * .12; b.x += Math.cos(b.a) * b.v * s.dt; b.y += Math.sin(b.a) * b.v * s.dt; if (Math.hypot(dx, dy) < 34) { b.tx = 50 + Math.random() * (W - 100); b.ty = 90 + Math.random() * (H - 140); } });
-  if (tap && play.running) { const i = bugs.findIndex(b => Math.hypot(b.x - s.x, b.y - s.y) < b.r + 26); if (i >= 0) { const b = bugs.splice(i, 1)[0]; splats.push({ x: b.x, y: b.y, col: b.col, t: s.t, p: [...Array(44)].map(() => [Math.random() * 6.28, 30 + Math.random() * 130]) }); play.score++; play.onchange(); } }
+  if (tap && play.running) { const i = bugs.findIndex(b => Math.hypot(b.x - s.x, b.y - s.y) < b.r + 26); if (i >= 0) { const b = bugs.splice(i, 1)[0]; splats.push({ x: b.x, y: b.y, col: b.col, t: s.t, p: [...Array(44)].map(() => [Math.random() * 6.28, 30 + Math.random() * 130]) }); play.score++; play.onhit(); play.onchange(); } }
   splats = splats.filter(p => s.t - p.t < .8); splats.forEach(p => { const k = (s.t - p.t) / .8, e = 1 - Math.pow(1 - k, 3); c.globalAlpha = 1 - k; c.fillStyle = p.col; p.p.forEach(([a, d]) => c.fillRect(p.x + Math.cos(a) * d * e, p.y + Math.sin(a) * d * e, 9, 9)); font(c, 500, 24); c.fillText("fixed", p.x + 22, p.y - 14 - k * 24); c.globalAlpha = 1; });
   bugs.forEach(b => bug(c, b, s.t)); c.fillStyle = BG;
   if (play.running) { font(c, 500, 40); c.fillText(String(play.score), 30, 56); c.textAlign = "right"; c.fillStyle = play.left < 6 ? "#fff6e3" : BG; c.fillText(Math.ceil(play.left) + "s", W - 30, 56); c.textAlign = "left"; }

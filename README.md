@@ -24,7 +24,8 @@ index.html            page content and the lift drawings
 css/base.css          font, colours, buttons (shared by every page)
 css/site.css          home page
 src/                  source for the home page script
-  stage.js            3D scenes: letters, blocks, paper plane
+  stage.js            3D scenes: letters, blocks, paper plane (its own file, loaded after the page)
+  icons.js            skill icons
   posters.js          the five project posters
   play.js             doodle, bug game, beat maker
   bot.js              Zeref
@@ -34,7 +35,7 @@ src/                  source for the home page script
   skills.js           skills and their icons
   glyphs.js           letter outlines for the 3D name
   main.js             scrolling and everything else
-js/site.js            built from src/, do not edit by hand
+js/*.js               built from src/, do not edit by hand (except page-transition.js)
 doodle.html           Doodle Studio
 wall.html             every photo
 post.html             where Deepak posts photos
@@ -80,4 +81,4 @@ npm test
 
 Tests need Chrome installed. Vercel needs no build step: `js/site.js` is committed.
 
-Skill icons are from Devicon (MIT). Three.js and cannon-es are MIT. Archivo is OFL.
+Skill icons are from Devicon (MIT). Three.js and cannon-es are MIT. Archivo (headlines) and Bricolage Grotesque (text) are OFL.

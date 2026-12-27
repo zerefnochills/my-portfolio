@@ -1,13 +1,15 @@
 /* base.css: font, colours and buttons shared by every page */
 @font-face { font-family: "Archivo"; src: url("../fonts/Archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-:root { --gold: #ffb20f; --ink: #17120d; --paper: #fff6e3; --red: #f0431f; --pink: #ff93c4; --green: #0a6b50; --lilac: #e3b8fb; --dusk: #38204f; --face: "Archivo", "Arial Black", sans-serif; --ease: cubic-bezier(.2, .9, .2, 1); }
+@font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/Bricolage.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+/* --face shouts (headlines, numbers), --text talks (everything you read) */
+:root { --gold: #ffb20f; --ink: #17120d; --paper: #fff6e3; --red: #f0431f; --pink: #ff93c4; --green: #0a6b50; --lilac: #e3b8fb; --dusk: #38204f; --face: "Archivo", "Arial Black", sans-serif; --text: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif; --ease: cubic-bezier(.2, .9, .2, 1); }
 .btn {
   position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 22px; border: 0; border-radius: 0; background: var(--paper); color: var(--ink);
-  font: 700 1.0625rem/1.2 var(--face); text-decoration: none; cursor: pointer; transition: color .15s;
+  font: 700 1.0625rem/1.2 var(--text); text-decoration: none; cursor: pointer; transition: color .15s;
 }
 .btn::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 130%; aspect-ratio: 1; border-radius: 50%; background: var(--red); transform: translate(-50%, -50%) scale(0); transition: transform .45s var(--ease); }
-.btn:hover::before { transform: translate(-50%, -50%) scale(1); } .btn:active { scale: .96; }
-.btn.dark, .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); } .btn.dark:hover, .btn[aria-pressed="true"]:hover { color: var(--ink); }
+@media (hover: hover) { .btn:hover::before { transform: translate(-50%, -50%) scale(1); } } .btn:active { scale: .96; }
+.btn.dark, .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); } @media (hover: hover) { .btn.dark:hover, .btn[aria-pressed="true"]:hover { color: var(--ink); } }
 [hidden] { display: none !important; }
 :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--paper); }
 ::selection { background: var(--ink); color: var(--gold); }

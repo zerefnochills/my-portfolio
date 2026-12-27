@@ -3,14 +3,14 @@
 /**
  * Browser tests for the portfolio. Needs Chrome, nothing else.
  *   node tests/e2e/runner.js
- *   node tests/e2e/runner.js --tier=1      (1 layout, 2 scenes, 3 other pages)
+ *   node tests/e2e/runner.js --tier=1      (1 layout, 2 scenes, 3 other pages, 4 devices)
  *   node tests/e2e/runner.js --json=test_results.json
  */
 
 const fs = require('fs');
 const path = require('path');
 const { TestHarness } = require('./harness');
-const { runTier1, runTier2, runTier3 } = require('./site.test');
+const { runTier1, runTier2, runTier3, runTier4 } = require('./site.test');
 
 // Parse CLI flags
 const args = process.argv.slice(2);
@@ -18,7 +18,7 @@ const tierArg = args.find(a => a.startsWith('--tier='));
 const jsonArg = args.find(a => a.startsWith('--json='));
 const bail = args.includes('--bail');
 
-let selectedTiers = [1, 2, 3];
+let selectedTiers = [1, 2, 3, 4];
 if (tierArg) {
   const val = tierArg.split('=')[1].toLowerCase();
   if (val !== 'all') {
@@ -72,6 +72,10 @@ async function main() {
     if (selectedTiers.includes(3)) {
       await runTier3(harness);
       if (bail && harness.reporter.tiers[3].failed > 0) throw new Error('Bail on Tier 3 failure');
+    }
+    if (selectedTiers.includes(4)) {
+      await runTier4(harness);
+      if (bail && harness.reporter.tiers[4].failed > 0) throw new Error('Bail on Tier 4 failure');
     }
 
   } catch (err) {

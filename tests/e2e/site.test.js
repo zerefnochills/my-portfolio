@@ -4,9 +4,8 @@ const ready = async h => { await h.navigate('/index.html'); for (let i = 0; i < 
 const until = async (h, code, ms = 6000) => { for (let t = 0; t < ms; t += 150) { if (await h.evaluate(code)) return true; await wait(150); } return false; };
 
 /* 1. Layout */
-async function runTier1(h) {
-  const rec = (n, ok, d) => h.reporter.record(1, 'Layout', n, ok, d);
-  for (const [w, ht] of [[360, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
+async function fits(h, rec, sizes) {
+  for (const [w, ht] of sizes) {
     await h.setViewport(w, ht); await ready(h);
     const m = await h.evaluate(`(() => { const off = [...document.querySelectorAll('h2, h3, p, li, .btn, .nav a')].filter(e => { if (e.closest('.zeref, .dispatch-layer, .big-name, .poster:not(:first-child), [hidden]') || e.matches('.big-name')) return false; const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).map(e => e.className + e.textContent.slice(0, 20)); return { over: document.documentElement.scrollWidth - innerWidth, off }; })()`);
     rec(`${w}px: no sideways scroll, no text off the edge`, m.over <= 0 && !m.off.length, { actual: m });
@@ -14,6 +13,22 @@ async function runTier1(h) {
       const o = await h.evaluate(`(() => { const e = document.getElementById('${id}'), k = [...e.querySelectorAll('.poster-copy > *, .floor-copy > *')].filter(q => q.getBoundingClientRect().height), b = Math.max(...k.map(q => q.getBoundingClientRect().bottom)), t = Math.min(...k.map(q => q.getBoundingClientRect().top)); return { t, b: innerHeight - b }; })()`); if (o.t < -1 || o.b < 50) bad.push([id, o]); }
     rec(`${w}px: every poster and floor fits its screen`, !bad.length, { actual: bad });
   }
+}
+
+const runTier1 = h => fits(h, (n, ok, d) => h.reporter.record(1, 'Layout', n, ok, d), [[360, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]);
+
+/* 4. Devices: foldables, sideways phones, tablets, sliding address bars, keyboards, data saver */
+async function runTier4(h) {
+  const rec = (n, ok, d) => h.reporter.record(4, 'Devices', n, ok, d); await h.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await fits(h, rec, [[280, 653], [344, 882], [412, 915], [740, 360], [915, 412], [820, 1180]]);
+  await h.setViewport(740, 360); await ready(h); await until(h, '__pf.state().dropping === false', 9000); rec('Sideways phone: the whole name is on screen', await h.evaluate(`[0, 5, 6, 11].every(i => { const [x, y] = __pf.letter(i); return x > 0 && x < innerWidth && y > 0 && y < innerHeight - 44; })`));
+  await h.setViewport(412, 780); await ready(h); await h.evaluate(`__pf.go('p-phantomscope')`); await until(h, '__pf.state().poster === 4'); await h.setViewport(412, 836); await wait(500); rec('A sliding address bar does not move the posters on', await h.evaluate(`__pf.state().poster === 4 && Math.abs(document.querySelector('#p-phantomscope').getBoundingClientRect().top) < 2`)); await h.evaluate(`__pf.go('job-next')`); rec('The lift still reaches the roof after the bar slides', await until(h, '__pf.state().floor === 3'));
+  rec('The browser bar takes the colour of the section', await h.evaluate(`(() => { __pf.go('skills'); return new Promise(r => setTimeout(() => r(document.querySelector('meta[name=theme-color]').content === '#e3b8fb'), 400)); })()`));
+  rec('Buttons and links are big enough to tap', await h.evaluate(`[...document.querySelectorAll('.btn, .nav a, .zeref-btn, .panel button, .swatches button, .social a')].filter(e => { const r = e.getBoundingClientRect(); return r.width && !e.closest('[hidden]') && (r.height < 38 || r.width < 38); }).map(e => e.textContent).filter(t => t !== 'X').length === 0`));
+  await h.evaluate(`document.documentElement.style.setProperty('--kb', '330px'); document.getElementById('zerefBtn').click()`); await wait(700); rec('Zeref stays above the on-screen keyboard', await h.evaluate(`(() => { const r = document.getElementById('zerefInput').getBoundingClientRect(); return r.bottom <= innerHeight - 325 && document.getElementById('zerefPanel').getBoundingClientRect().top >= 0; })()`));
+  rec('Text boxes are 16 px or more, so phones do not zoom in', await h.evaluate(`[...document.querySelectorAll('input:not([type=range]), textarea')].every(e => parseFloat(getComputedStyle(e).fontSize) >= 16)`));
+  const size = fs.statSync(path.join(__dirname, '../../js/site.js')).size; rec('The first script is under 80 KB', size < 80000, { actual: size });
+  const { identifier } = await h.send('Page.addScriptToEvaluateOnNewDocument', { source: `Object.defineProperty(navigator, 'connection', { value: { saveData: true } })` }); await h.navigate('/index.html'); await wait(1200); rec('Data saver: no 3D download, and the name still shows', await h.evaluate(`!performance.getEntriesByType('resource').some(e => /stage\\.js/.test(e.name)) && document.documentElement.classList.contains('no3d') && getComputedStyle(document.querySelector('h1')).opacity === '1'`)); await h.send('Page.removeScriptToEvaluateOnNewDocument', { identifier }); await h.send('Emulation.setTouchEmulationEnabled', { enabled: false });
 }
 
 /* 2. Scenes, Zeref, play */
@@ -83,4 +98,4 @@ async function runTier3(h) {
   const errs = h.consoleErrors.length; rec('No script errors along the way', errs === 0, { actual: h.consoleErrors });
   await h.navigate('/index.html'); await until(h, `document.documentElement.classList.contains('no3d')`); rec('Without 3D the name still shows and Zeref still answers', await h.evaluate(`getComputedStyle(document.querySelector('h1')).opacity === '1' && document.querySelector('#p-ember h3').getBoundingClientRect().width > 0 && (document.getElementById('zerefBtn').click(), document.getElementById('zeref').classList.contains('open'))`)); await h.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
 }
-module.exports = { runTier1, runTier2, runTier3 };
+module.exports = { runTier1, runTier2, runTier3, runTier4 };

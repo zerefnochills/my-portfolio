@@ -4,12 +4,13 @@
   "description": "A bold, playable portfolio for Deepak Pandey",
   "main": "index.html",
   "scripts": {
-    "bundle": "esbuild site=src/main.js wall=src/wall-page.js post=src/post.js --bundle --minify --target=es2020 --outdir=js --legal-comments=eof",
+    "bundle": "esbuild site=src/main.js stage=src/stage.js wall=src/wall-page.js post=src/post.js --bundle --minify --target=es2020 --outdir=js --legal-comments=eof",
     "watch": "npm run bundle -- --watch",
     "test": "node tests/e2e/runner.js",
     "test:tier1": "node tests/e2e/runner.js --tier=1",
     "test:tier2": "node tests/e2e/runner.js --tier=2",
-    "test:tier3": "node tests/e2e/runner.js --tier=3"
+    "test:tier3": "node tests/e2e/runner.js --tier=3",
+    "test:tier4": "node tests/e2e/runner.js --tier=4"
   },
   "dependencies": {
     "@vercel/analytics": "^1.4.1"

@@ -1,7 +1,7 @@
 /* The five project posters. Each is a full-bleed drawing about what the project does, and reacts to the pointer.
    draw(c, s): s = { w, h, t, dt, x, y, on, down, tap, ax, ay, aw, ah }. The art stays inside ax/ay/aw/ah, clear of the text. */
 const INK = "#17120d", GOLD = "#ffb20f", PAPER = "#fff6e3", RED = "#f0431f", PINK = "#ff93c4", GREEN = "#0a6b50", MINT = "#17a27c", LILAC = "#e3b8fb", TAU = Math.PI * 2;
-export const font = (c, px, w = 900) => { c.font = `${w} ${px}px "Archivo", sans-serif`; if ("fontStretch" in c) c.fontStretch = w > 800 ? "expanded" : "normal"; };
+export const font = (c, px, w = 900) => { c.font = w > 800 ? `900 ${px}px "Archivo", sans-serif` : `${w} ${px}px "Bricolage Grotesque", sans-serif`; if ("fontStretch" in c) c.fontStretch = w > 800 ? "expanded" : "normal"; };
 const mix = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t), rnd = (a, b) => a + Math.random() * (b - a);
 
 /* Ember: letters that burn once they've been read */
