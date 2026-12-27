@@ -5,13 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>The Vault • Deepak Pandey</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0b0b0d">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="theme-color" content="#15181c">
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
   <!-- Only open the vault after the trial is solved (stash-trial.html sets this flag) -->
-  <script>try { if (localStorage.getItem("captain_stash_unlocked") !== "true") location.replace("stash-trial.html"); } catch (e) { }</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <script>try { if (localStorage.getItem("vault_unlocked") !== "true") location.replace("stash-trial.html"); } catch (e) { }</script>
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/page-transition.css">
   <link rel="stylesheet" href="css/secret.css">
   <script>
@@ -28,8 +26,8 @@
   <div class="sp-lines" aria-hidden="true"></div>
 
   <header class="sp-top">
-    <a href="index.html" class="sp-back">← Portfolio</a>
-    <button type="button" class="sp-replay" id="replayBtn">Replay trial ↻</button>
+    <a href="index.html" class="sp-back">Back to the site</a>
+    <button type="button" class="sp-replay" id="replayBtn">Replay trial</button>
   </header>
 
   <main class="sp-main">
@@ -41,7 +39,7 @@
 
     <div class="vault-grid">
       <article class="vault-card" style="--d:0">
-        <span class="sp-chip">01 · A note</span>
+        <span class="sp-chip">A note</span>
         <h2>Hey, curious one.</h2>
         <p>
           Most people never scroll this far, let alone solve riddles to get here. If you're the kind of person who
@@ -51,29 +49,29 @@
       </article>
 
       <article class="vault-card" style="--d:1">
-        <span class="sp-chip">02 · Passcode</span>
+        <span class="sp-chip">Passcode</span>
         <h2>Skip the queue.</h2>
         <p>Mention this code when you get in touch and I'll know you solved the trial.</p>
         <div class="vault-code">
-          <code id="secretPasscode">SYNAPSE-CALYX-GRAND-LINE-2026</code>
+          <code id="secretPasscode">SYNAPSE-CALYX-FOUR-SCREWS-2026</code>
           <button type="button" id="copyCodeBtn">Copy</button>
         </div>
-        <a class="sp-link" href="index.html#contact">Go to contact ➜</a>
+        <a class="sp-link" href="index.html#contact">Go to contact</a>
       </article>
 
       <article class="vault-card vault-cert-card" style="--d:2">
-        <span class="sp-chip">03 · Certificate</span>
+        <span class="sp-chip">Certificate</span>
         <h2>Proof you were here.</h2>
         <label class="vault-name">
           <span>Name on the certificate</span>
           <input type="text" id="certName" maxlength="40" placeholder="Your name" autocomplete="name">
         </label>
         <div class="cert" id="cert">
-          <span class="cert-stamp" aria-hidden="true">解</span>
+          <span class="cert-stamp" aria-hidden="true">✓</span>
           <p class="cert-kicker">Certificate of curiosity</p>
           <p class="cert-name" id="certNameOut">Your name</p>
           <p class="cert-line">solved all four riddles and opened the vault on <span id="certDate"></span>.</p>
-          <p class="cert-sig">Deepak Pandey · zerefnochills.vercel.app</p>
+          <p class="cert-sig">Deepak Pandey, zerefnochills.vercel.app</p>
         </div>
         <button type="button" class="sp-cta small" id="printCertBtn">Print / save as PDF</button>
       </article>
@@ -99,7 +97,7 @@
       document.getElementById('printCertBtn').addEventListener('click', function () { window.print(); });
 
       document.getElementById('replayBtn').addEventListener('click', function () {
-        try { localStorage.removeItem('captain_stash_unlocked'); } catch (e) { }
+        try { localStorage.removeItem('vault_unlocked'); } catch (e) { }
         if (window.PageTransition) window.PageTransition.navigate('stash-trial.html');
         else location.href = 'stash-trial.html';
       });

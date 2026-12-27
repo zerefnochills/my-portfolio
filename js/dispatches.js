@@ -12,11 +12,11 @@
    ========================================================== */
 const DISPATCHES = [
   {
-    date: "2026-12-17",
-    title: "Portfolio redesign is live",
-    text: "Rebuilt this site in a manga-ink style: new journey panels, a redesigned Doodle Studio and a fresh secret trial.",
-    link: "doodle.html",
-    linkLabel: "Try the Doodle Studio"
+    date: "2026-12-27",
+    title: "New site, built as a gadget",
+    text: "My portfolio is now a 3D pocket computer you can take apart. There's a helper called Zeref and a few things to play with too.",
+    link: "#play",
+    linkLabel: "Go and play"
   }
 ];
 
@@ -66,12 +66,12 @@ const DISPATCHES = [
             <h3>${esc(d.title)}</h3>
             ${d.image ? `<img src="${esc(d.image)}" alt="" loading="lazy">` : ""}
             <p>${esc(d.text)}</p>
-            ${d.link ? `<a href="${esc(d.link)}"${/^https?:/.test(d.link) ? ' target="_blank" rel="noopener"' : ""}>${esc(d.linkLabel || "Open")} ➜</a>` : ""}
+            ${d.link ? `<a href="${esc(d.link)}"${/^https?:/.test(d.link) ? ' target="_blank" rel="noopener"' : ""}>${esc(d.linkLabel || "Open")}</a>` : ""}
           </li>`).join("")}
       </ol>
     </aside>`;
 
-  document.body.appendChild(btn);
+  (document.getElementById("dispatchSlot") || document.body).appendChild(btn);
   document.body.appendChild(wrap);
   const panel = wrap.querySelector(".dispatch-panel");
 
@@ -92,6 +92,6 @@ const DISPATCHES = [
   }
 
   btn.addEventListener("click", open);
-  wrap.addEventListener("click", e => { if (e.target.closest("[data-close]")) close(); });
+  wrap.addEventListener("click", e => { if (e.target.closest('[data-close], a[href^="#"]')) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !wrap.hidden) close(); });
 })();

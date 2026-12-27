@@ -1,16 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description"
-    content="A hand-crafted developer and designer portfolio sketched in ink and paper with interactive doodles, live projects, and playful animations.">
-  <meta name="theme-color" content="#fcf3c6">
-  <!-- OpenGraph / Social Metadata -->
-  <meta property="og:title" content="Deepak Pandey – Founder @ Synapse Calyx | Portfolio">
-  <meta property="og:description"
-    content="A hand-crafted developer and designer portfolio sketched in ink and paper with sound effects and digital sketchbook studio.">
+  <title>Deepak Pandey, tech student and founder of Synapse Calyx</title>
+  <meta name="description" content="Deepak Pandey is a tech student and the founder of Synapse Calyx. Take his 3D pocket computer apart to see his projects, skills and journey.">
+  <meta name="theme-color" content="#15181c">
+  <meta property="og:title" content="Deepak Pandey, tech student and founder of Synapse Calyx">
+  <meta property="og:description" content="Take this pocket computer apart to see my projects, skills and journey.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zerefnochills.vercel.app/">
   <meta property="og:image" content="https://zerefnochills.vercel.app/images/og-preview.jpg">
@@ -19,999 +16,217 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://zerefnochills.vercel.app/images/og-preview.jpg">
   <link rel="canonical" href="https://zerefnochills.vercel.app/">
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png">
-  <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <title>Deepak Pandey – Founder @ Synapse Calyx | Portfolio & Digital Sketchbook</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Chewy&family=Spicy+Rice&family=Patrick+Hand&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <!-- Official Devicon Tech Stack Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/page-transition.css">
-  <link rel="stylesheet" href="css/manga.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E3%83%87%E3%82%A3%E3%83%BC%E3%83%91%E3%83%83%E3%82%AF&display=swap">
-  <!-- Vercel Web Analytics -->
   <script>
+    document.documentElement.classList.add('js');
+    try { if (sessionStorage.getItem('page_transition_state')) document.documentElement.classList.add('page-is-transitioning'); } catch (e) { }
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script>
-    (function () {
-      if (sessionStorage.getItem('page_transition_state')) {
-        document.documentElement.classList.add('page-is-transitioning');
-      }
-      var ua = navigator.userAgent || navigator.vendor || window.opera || '';
-      if (/Android/i.test(ua)) {
-        document.documentElement.classList.add('is-android');
-      }
-    })();
-  </script>
-<script>document.documentElement.setAttribute("data-theme","parchment");try{localStorage.removeItem("portfolio_theme")}catch(e){}</script></head>
-
+</head>
 <body>
+  <div class="page-curtain-transition" id="pageCurtainTransition" aria-hidden="true"></div>
+  <a class="skip" href="#work">Skip to projects</a>
 
-  <!-- CINEMATIC SHUTTER CURTAIN TRANSITION -->
-  <div class="page-curtain-transition" id="pageCurtainTransition" aria-hidden="true">
-    <div class="page-curtain-panel" id="pageCurtainPanel">
-      <div class="page-curtain-content">
-        <div class="page-curtain-badge" id="pageCurtainBadge">
-          <div class="page-curtain-icon" id="pageCurtainIcon"></div>
-          <div class="page-curtain-title" id="pageCurtainTitle"></div>
-          <div class="page-curtain-sub" id="pageCurtainSub"></div>
-          <div class="page-curtain-track">
-            <div class="page-curtain-bar"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SVG Turbulence Filter for Hand-Drawn Wobble -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="wobble">
-      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="4" />
-      <feDisplacementMap in="SourceGraphic" scale="2.5" />
-    </filter>
-  </svg>
-
-  <!-- LOADER: manga title page -->
-  <div id="loader" role="status" aria-label="Loading portfolio">
-    <div class="mg-loader-lines" aria-hidden="true"></div>
-    <div class="mg-loader-card">
-      <div class="mg-loader-top">
-        <span class="mg-loader-kicker">VOL.01 · THE PORTFOLIO</span>
-        <button class="hat-wrapper mg-seal" id="hatClicker" type="button" title="Stamp the seal" aria-label="Stamp the seal">DP</button>
-      </div>
-      <div class="mg-loader-name" aria-hidden="true">DEEPAK<br><span>PANDEY</span></div>
-      <div class="mg-bubble">
-        <div class="quote" id="q">“As long as I live, there are infinite chances.”</div>
-        <div class="by" id="by">— Monkey D. Luffy</div>
-      </div>
-      <div class="mg-loader-foot">
-        <svg class="mg-loader-bar" id="bar" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
-          <path class="mg-bar-base" d="M4 13C70 7 150 17 316 11" />
-          <path class="mg-bar-ink" pathLength="1" d="M4 13C70 7 150 17 316 11" />
-        </svg>
-        <div class="pct" id="pct">0%</div>
-      </div>
-      <button class="skip-loader-btn" id="skipLoaderBtn" type="button" aria-label="Skip intro">
-        <span>Skip ➜</span>
-      </button>
-    </div>
-  </div>
-
-  <main>
-    <!-- NAVIGATION -->
-    <header class="site-header">
-      <nav class="nav-island">
-        <div class="nav-brand-row">
-          <a class="brand" href="#top" title="Back to top">
-            <span class="brand-enso" aria-hidden="true">
-              <svg viewBox="0 0 64 64" width="36" height="36">
-                <path d="M47 14 C36 6 16 9 11 27 C6 45 22 58 38 55 C52 52 58 38 54 26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
-                <path d="M54 26 C53 22 51 19 49 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-                <text x="32" y="43" text-anchor="middle" font-family="Spicy Rice, sans-serif" font-size="27" fill="#dc2626">D</text>
-                <circle cx="52" cy="12" r="2.2" fill="currentColor" />
-                <circle cx="57" cy="17" r="1.3" fill="currentColor" />
-              </svg>
-            </span>
-            <div class="brand-text-col">
-              <span class="logo logo-ja" id="siteLogoName" lang="ja" aria-label="Deepak">ディーパック</span>
-              <span class="logo-romaji" aria-hidden="true">DEEPAK</span>
-            </div>
-            <span class="logo-stamp">portfolio</span>
-          </a>
-        </div>
-
-        <!-- Tactile Dock Navigation Pills -->
-        <ul class="nav-links-dock" id="navLinksDock">
-          <li><a class="nav-link active" href="#top" data-section="top"><span>home</span></a></li>
-          <li><a class="nav-link" href="#work" data-section="work"><span>work</span></a></li>
-          <li><a class="nav-link" href="#journey" data-section="journey"><span>journey</span></a></li>
-          <li><a class="nav-link" href="#skills" data-section="skills"><span>skills</span></a></li>
-          <li><a class="nav-link" href="#contact" data-section="contact"><span>contact</span></a></li>
-        </ul>
-
-      </nav>
-    </header>
-
-    <!-- HERO SECTION -->
-    <header class="hero" id="top">
-      <!-- Hero Content Row: Balanced Columns -->
-      <div class="hero-content-row">
-        <div class="hero-left-col">
-          <h1 id="heroName"><span class="name-first">Deepak</span> <span class="name-last">Pandey</span></h1>
-          <svg class="doodle draw" style="width:min(420px,85%);height:8px;display:block;margin:2px 0 16px"
-            viewBox="0 0 380 8" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M2 4 L378 4" stroke="var(--ink, #18181b)" stroke-width="3" stroke-linecap="round" />
-          </svg>
-          <p class="hero-tagline ink" id="heroTagline" aria-label="Founder &amp; Software Craftsman &middot; Crafting scalable web platforms, digital systems, and creative code.">
-            <span class="typewriter-text" id="typewriterText">Founder &amp; Software Craftsman &middot; Crafting scalable web platforms, digital systems, and creative code.</span><span class="typewriter-cursor" aria-hidden="true">|</span>
-          </p>
-
-          <div class="hero-actions ink">
-            <a class="hero-btn primary" href="#work">
-              <span>Explore Works</span>
-              <svg class="doodle" viewBox="0 0 24 24" width="20" height="20">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-            <a class="hero-btn" href="#contact">
-              <span>Say Hello</span>
-              <svg class="doodle" viewBox="0 0 24 24" width="20" height="20">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-            </a>
-          </div>
-
-        </div>
-
-      <!-- Clean Straight Hero Portrait Frame -->
-      <div class="hero-portrait-frame ink" id="heroPortrait" role="region"
-        aria-label="Deepak Pandey Portrait">
-        <img id="heroPortraitImg" src="images/deepak-wanted.jpg"
-          alt="Deepak Pandey Portrait" class="hero-portrait-img" />
-      </div>
-    </div>
-
-    <!-- Compact Hero Bottom Bar: Stats Row & Animated Scroll Hint -->
-    <div class="hero-bottom-bar" role="region" aria-label="Quick Highlights &amp; Navigation">
-      <div class="hero-stats-row">
-        <span class="hero-stat-pill"><strong class="stat-num">3+ yrs</strong> experience</span>
-        <span class="hero-stat-sep" aria-hidden="true">&middot;</span>
-        <span class="hero-stat-pill"><strong class="stat-num">10+</strong> projects</span>
-        <span class="hero-stat-sep" aria-hidden="true">&middot;</span>
-        <span class="hero-stat-pill"><strong class="stat-num">2</strong> products shipped</span>
-      </div>
-      <a class="hero-scroll-hint" href="#work" title="Scroll down to explore works" aria-label="Scroll down to explore works">
-        <span class="scroll-hint-label">scroll down</span>
-        <svg class="doodle scroll-hint-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <path d="M12 4v16m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
-    </div>
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Deepak Pandey, back to top">Deepak Pandey</a>
+    <nav aria-label="Main">
+      <a href="#work" data-sec="work">Work</a>
+      <a href="#skills" data-sec="skills">Skills</a>
+      <a href="#journey" data-sec="journey">Journey</a>
+      <a href="#play" data-sec="play">Play</a>
+      <a href="#contact" data-sec="contact">Contact</a>
+    </nav>
   </header>
 
-    <!-- ABOUT SECTION: CAPTAIN'S LOGBOOK & MANIFESTO -->
-    <section class="about-container" id="about">
-      <!-- Manga ink tape: two crossing bands (replaces the running-guy ticker) -->
-      <div class="ink-tape-cross" aria-label="Core stack and focus areas">
-        <div class="ink-tape ink-tape-back" aria-hidden="true">
-          <div class="ink-tape-track ink-tape-reverse">
-            <div class="ink-tape-group">
-              <span class="ink-word outline">FULL-STACK</span><span class="ink-sfx">ドン!</span>
-              <span class="ink-word outline">FOUNDER</span><span class="ink-sfx">ゴゴゴ</span>
-              <span class="ink-word outline">CREATIVE CODE</span><span class="ink-sfx">ドン!</span>
-              <span class="ink-word outline">DESIGN × ENGINEERING</span><span class="ink-sfx">ゴゴゴ</span>
-            </div>
-            <div class="ink-tape-group">
-              <span class="ink-word outline">FULL-STACK</span><span class="ink-sfx">ドン!</span>
-              <span class="ink-word outline">FOUNDER</span><span class="ink-sfx">ゴゴゴ</span>
-              <span class="ink-word outline">CREATIVE CODE</span><span class="ink-sfx">ドン!</span>
-              <span class="ink-word outline">DESIGN × ENGINEERING</span><span class="ink-sfx">ゴゴゴ</span>
-            </div>
-          </div>
-        </div>
-        <div class="skills-ticker-tape ink-tape ink-tape-front">
-          <div class="ink-tape-track">
-            <div class="ink-tape-group">
-              <span class="ink-word">TypeScript</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">React</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Next.js</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Python</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Node.js</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">PostgreSQL</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Docker</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">AWS</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">FastAPI</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Redis</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Figma</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">Blender</span><span class="ink-burst" aria-hidden="true"></span>
-              <span class="ink-word">PyTorch</span><span class="ink-burst" aria-hidden="true"></span>
-            </div>
-            <div class="ink-tape-group" aria-hidden="true">
-              <span class="ink-word">TypeScript</span><span class="ink-burst"></span>
-              <span class="ink-word">React</span><span class="ink-burst"></span>
-              <span class="ink-word">Next.js</span><span class="ink-burst"></span>
-              <span class="ink-word">Python</span><span class="ink-burst"></span>
-              <span class="ink-word">Node.js</span><span class="ink-burst"></span>
-              <span class="ink-word">PostgreSQL</span><span class="ink-burst"></span>
-              <span class="ink-word">Docker</span><span class="ink-burst"></span>
-              <span class="ink-word">AWS</span><span class="ink-burst"></span>
-              <span class="ink-word">FastAPI</span><span class="ink-burst"></span>
-              <span class="ink-word">Redis</span><span class="ink-burst"></span>
-              <span class="ink-word">Figma</span><span class="ink-burst"></span>
-              <span class="ink-word">Blender</span><span class="ink-burst"></span>
-              <span class="ink-word">PyTorch</span><span class="ink-burst"></span>
-            </div>
-          </div>
-        </div>
-      </div>
+  <div class="room" aria-hidden="true"></div>
+  <!-- The 3D computer lives in this one canvas, above the coloured sheets and below the text -->
+  <canvas id="three" aria-hidden="true"></canvas>
+  <div class="signal" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="callouts" id="callouts">
+    <a class="callout" href="#work" data-part="screen" data-at="-1.6,2.4,0.3" data-dx="-70" data-dy="-96"><i></i>Screen: my projects</a>
+    <a class="callout" href="#skills" data-part="keys" data-at="-1.2,-2.2,0.4" data-dx="-60" data-dy="92"><i></i>Keys: my skills</a>
+    <a class="callout" href="#journey" data-part="board" data-at="1.4,-2.3,0" data-dx="30" data-dy="106"><i></i>Board: my journey</a>
+    <a class="callout" href="#contact" data-part="back" data-at="2.2,3.9,0.1" data-dx="-84" data-dy="-34"><i></i>Antenna: contact</a>
+  </div>
+  <div class="pad" id="pad" aria-hidden="true"></div>
 
-      <div style="text-align:center;margin-bottom:20px;">
-        <div class="hof-meta-tag">01 / ABOUT</div>
-        <h2 class="section-title write">about me</h2>
-        <svg class="doodle draw" style="width:min(320px,75%);height:14px;display:block;margin:8px auto"
-          viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M4 10C70 2 140 14 200 8S280 4 316 9" />
-        </svg>
+  <main>
+    <section class="hero" id="top">
+      <h1 aria-label="Deepak Pandey"><span aria-hidden="true" data-line>Deepak</span><span aria-hidden="true" data-line>Pandey</span></h1>
+      <div class="hero-foot copy">
+        <p class="lead">Tech student and founder of Synapse&nbsp;Calyx. I build websites and apps, and I care about how they feel to use.</p>
+        <p class="row"><a class="key hot" href="#about">Take it apart</a><a class="key" href="#play">Play with it</a></p>
       </div>
-
-      <div class="about-card">
-        <p class="about-lead">I build websites and digital products, and I care about making them feel good to use.</p>
-        <div class="about-body">
-          <p>
-            I'm <strong>Deepak Pandey</strong>, founder of <strong>Synapse Calyx</strong>, a small studio that builds
-            websites and apps for clients. I also run hackathons and workshops with <strong>Cluster Community</strong>
-            at Galgotias University, and before that I was Tech Lead at <strong>Ralph Co.</strong>
-          </p>
-          <p>
-            Most of my work starts as a sketch in a notebook. I like clear design, fast pages and the small details
-            that make a product feel finished.
-          </p>
-        </div>
-        <ul class="about-facts">
-          <li><span>Now</span>Founder, Synapse Calyx</li>
-          <li><span>Community</span>Cluster Community, GU</li>
-          <li><span>Before</span>Tech Lead, Ralph Co.</li>
-          <li><span>Open to</span>Internships &amp; collaborations</li>
-        </ul>
-      </div>
+      <div class="hero-mark" data-pose="hero"></div>
     </section>
 
-    <!-- WORK SECTION -->
-    <section id="work">
-      <div style="text-align:center;margin-bottom:8px;"><div class="hof-meta-tag">02 / WORK</div></div>
-      <h2 class="section-title write">things I’ve made</h2>
-      <p class="section-subtitle ink">A few projects. Tap any card for details.</p>
-
-      <!-- Project Cards Grid -->
-      <div class="project-grid" id="projectGrid">
-        <!-- Card 1 -->
-        <article class="card ink" data-category="fullstack" data-project-id="inkflow" tabindex="0" role="button"
-          aria-haspopup="dialog">
-          <div class="card-top">
-            <span class="card-badge featured">Featured ★</span>
-            <span class="tags">Web app</span>
-          </div>
-          <h3>InkFlow Journal</h3>
-          <p>A notes app where you can type and sketch by hand on the same page. It works offline and keeps everything private on your device.</p>
-          <div class="card-footer">
-            <span class="tags">Notes & sketching app</span>
-            <span class="card-inspect-hint">see details →</span>
-          </div>
-        </article>
-
-        <!-- Card 2 -->
-        <article class="card ink" data-category="frontend" data-project-id="voyagemap" tabindex="0" role="button"
-          aria-haspopup="dialog">
-          <div class="card-top">
-            <span class="card-badge">Interactive</span>
-            <span class="tags">Web app</span>
-          </div>
-          <h3>VoyageMap Explorer</h3>
-          <p>An interactive map that draws journeys as hand-drawn trails, so you can follow a story or a trip stop by stop.</p>
-          <div class="card-footer">
-            <span class="tags">Interactive map</span>
-            <span class="card-inspect-hint">see details →</span>
-          </div>
-        </article>
-
-        <!-- Card 3 -->
-        <article class="card ink" data-category="fullstack" data-project-id="paperpulse" tabindex="0" role="button"
-          aria-haspopup="dialog">
-          <div class="card-top">
-            <span class="card-badge">Real-time</span>
-            <span class="tags">Web app</span>
-          </div>
-          <h3>PaperPulse Sync</h3>
-          <p>A shared whiteboard where several people can draw together live, and nothing gets lost if someone's internet drops.</p>
-          <div class="card-footer">
-            <span class="tags">Live collaboration</span>
-            <span class="card-inspect-hint">see details →</span>
-          </div>
-        </article>
-
-        <!-- Card 4 -->
-        <article class="card ink" data-category="tools" data-project-id="shikisynth" tabindex="0" role="button"
-          aria-haspopup="dialog">
-          <div class="card-top">
-            <span class="card-badge">Experiment</span>
-            <span class="tags">Browser toy</span>
-          </div>
-          <h3>ShikiSynth Audio</h3>
-          <p>A drawing toy that turns your pen strokes into music: faster, bigger or curvier strokes change the sound.</p>
-          <div class="card-footer">
-            <span class="tags">Sound experiment</span>
-            <span class="card-inspect-hint">see details →</span>
-          </div>
-        </article>
-      </div>
-
-      <!-- Playground: link to the Doodle Studio -->
-      <a class="playground-card" href="doodle.html" id="sketchbookRibbonBtn">
-        <span class="playground-kicker">Playground</span>
-        <span class="playground-title">Doodle Studio</span>
-        <span class="playground-text">A drawing app built into this site: brushes, ink palettes, stamps and PNG export. Works on phones too.</span>
-        <span class="playground-cta">Open the studio ➜</span>
-      </a>
+    <section class="sheet about" id="about">
+      <article class="copy step" data-pose="about" data-mood="wow">
+        <h2>What's inside</h2>
+        <p class="lead">I'm Deepak. Most of my work starts as a sketch in a notebook.</p>
+        <p>I founded <strong>Synapse Calyx</strong>, a small studio that builds websites and apps for clients. I also run hackathons and workshops with <strong>Cluster Community</strong> at Galgotias University, and before that I was Tech Lead at <strong>Ralph Co.</strong></p>
+        <div class="about-row">
+          <figure class="id-card" id="idCard"><img src="images/deepak-wanted.jpg" width="960" height="1024" alt="Portrait of Deepak Pandey"></figure>
+          <ul class="facts"><li><b>3+ years</b> of experience</li><li><b>10+</b> projects</li><li><b>2</b> products shipped</li><li>Open to <b>internships</b> and collaborations</li></ul>
+        </div>
+      </article>
     </section>
 
-    <!-- SKETCHBOOK MODAL (Case Study Viewer) -->
-    <div class="modal-overlay" id="sketchModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
-      <div class="modal-sketchbook">
-        <button class="modal-close-btn" id="modalCloseBtn" type="button"
-          aria-label="Close case study dialog">&times;</button>
-        <div class="card-badge" id="modalBadge" style="display:inline-block;margin-bottom:8px">Case Study</div>
-        <h3 class="modal-title" id="modalHeading">Project Title</h3>
-        <div class="modal-tags" id="modalTags"></div>
-        <p class="modal-desc" id="modalDescription">Detailed description...</p>
-
-        <div class="modal-highlight-box">
-          <h4>What it does</h4>
-          <ul id="modalHighlights"></ul>
-        </div>
-
-        <div class="modal-actions">
-          <a class="hero-btn primary" id="modalLiveLink" href="#" target="_blank" rel="noopener">
-            <span>Live Demo</span>
-            <svg class="doodle" viewBox="0 0 24 24" width="18" height="18">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-            </svg>
-          </a>
-          <a class="hero-btn" id="modalGithubLink" href="#" target="_blank" rel="noopener">
-            <span>Source Code</span>
-            <svg class="doodle" viewBox="0 0 24 24" width="18" height="18">
-              <path
-                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- DIVIDER -->
-    <svg class="doodle draw" style="width:100%;height:14px;display:block;margin:36px 0" viewBox="0 0 600 14"
-      preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2 7C60 14 110 0 170 7S260 13 320 6 420 0 480 8 560 12 598 6" />
-    </svg>
-
-    <!-- JOURNEY SECTION: MANGA PAGE (4 PANELS) -->
-    <section id="journey" class="journey-manga-section">
-      <div class="journey-header-block">
-        <div class="hof-meta-tag">03 / EXPERIENCE</div>
-        <h2 class="section-title write">my journey</h2>
-        <svg class="doodle draw" style="width:min(320px,75%);height:14px;display:block;margin:8px auto"
-          viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M4 10C70 2 140 14 200 8S280 4 316 9" />
-        </svg>
-        <p class="section-subtitle ink">
-          Four chapters so far, from engineering leadership and community building to founding Synapse Calyx.
-        </p>
-      </div>
-
-      <div class="manga-page">
-        <article class="manga-panel panel-1" id="milestone-1">
-          <span class="panel-num" aria-hidden="true">01</span>
-          <div class="panel-meta"><span class="panel-chip">Ch.01 · Foundations</span><span class="panel-years">2024 – 2025</span></div>
-          <h3 class="panel-role">Tech Lead</h3>
-          <p class="panel-org">Ralph Co.</p>
-          <p class="panel-caption">Ran engineering sprints, set code-review and test standards, and mentored full-stack engineers to ship production releases on time.</p>
-          <details class="panel-more">
-            <summary>Read chapter</summary>
-            <ul>
-              <li>Directed agile sprints across multi-disciplinary developers with 100% on-time milestone delivery.</li>
-              <li>Architected modular full-stack web apps with high test coverage and zero-downtime CI/CD.</li>
-              <li>Mentored junior and mid-level engineers on clean architecture, React state management and Node APIs.</li>
-            </ul>
-            <div class="panel-tags"><span>Technical Leadership</span><span>Sprint Planning</span><span>Full-Stack Architecture</span><span>React / Node.js</span><span>CI/CD</span></div>
-          </details>
-        </article>
-
-        <article class="manga-panel panel-2" id="milestone-2">
-          <span class="panel-num" aria-hidden="true">02</span>
-          <div class="panel-meta"><span class="panel-chip">Ch.02 · Crew</span><span class="panel-years">2025 – Now</span></div>
-          <h3 class="panel-role">Event Organiser</h3>
-          <p class="panel-org">Cluster Community | GU</p>
-          <p class="panel-caption">Hackathons, workshops and codefests for student builders at Galgotias University.</p>
-          <details class="panel-more">
-            <summary>Read chapter</summary>
-            <ul>
-              <li>Ran university-wide hackathons and build sprints with hundreds of student developers.</li>
-              <li>Led hands-on workshops on modern web tooling, Git and open source.</li>
-              <li>Connected student builders with tech mentors and opportunities.</li>
-            </ul>
-            <div class="panel-tags"><span>Community</span><span>Hackathons</span><span>Workshops</span><span>Public Speaking</span></div>
-          </details>
-        </article>
-
-        <article class="manga-panel panel-3" id="milestone-3">
-          <span class="panel-num" aria-hidden="true">03</span>
-          <span class="panel-sfx" aria-hidden="true">ドン!</span>
-          <div class="panel-meta"><span class="panel-chip red">Ch.03 · Flagship</span><span class="panel-years">2025 – 2026</span></div>
-          <h3 class="panel-role">Founder &amp; Principal</h3>
-          <p class="panel-org">Synapse Calyx</p>
-          <p class="panel-caption">A studio shipping bespoke web platforms, client architectures and digital products.</p>
-          <details class="panel-more">
-            <summary>Read chapter</summary>
-            <ul>
-              <li>Builds and launches full-stack platforms engineered for speed and uptime.</li>
-              <li>Partners with founders to turn rough ideas into products that convert.</li>
-              <li>Hand-crafted CSS, tactile micro-interactions and zero-bloat code.</li>
-            </ul>
-            <div class="panel-tags"><span>Venture Building</span><span>System Architecture</span><span>Next.js / TypeScript</span><span>Cloud</span></div>
-          </details>
-        </article>
-
-        <article class="manga-panel panel-4" id="milestone-4">
-          <span class="panel-num" aria-hidden="true">04</span>
-          <div class="panel-meta"><span class="panel-chip">Ch.04 · Next</span><span class="panel-years">2026 →</span></div>
-          <h3 class="panel-role">The Horizon</h3>
-          <p class="panel-org">AI agents &amp; global ventures</p>
-          <p class="panel-caption">Growing Synapse Calyx into an international studio, building autonomous agent systems and open-source tools.</p>
-          <details class="panel-more">
-            <summary>Read chapter</summary>
-            <ul>
-              <li>Autonomous agent workflows and edge-native AI applications.</li>
-              <li>Global engineering partnerships and venture incubation.</li>
-              <li>Hand-crafted developer tools with tactile feedback.</li>
-            </ul>
-            <div class="panel-tags"><span>AI Agents</span><span>Open Source</span><span>Global Ventures</span></div>
-          </details>
-          <span class="panel-tbc" aria-hidden="true">To be continued ➜</span>
-        </article>
-      </div>
+    <section class="sheet work" id="work">
+      <div class="copy intro"><h2>Things I've made</h2></div>
+      <article class="copy step tall" id="p-inkflow" data-pose="work-0" data-screen="inkflow">
+        <h3>InkFlow Journal</h3>
+        <p class="lead">A notes app where you can type and sketch by hand on the same page. It works offline and keeps everything private on your device.</p>
+        <ul class="dots"><li>Handwriting and sketches look smooth and natural, like real ink.</li><li>Works without internet and syncs when you're back online.</li><li>Export any note as a clean PDF.</li></ul>
+        <p class="tags">React, TypeScript, Node.js, SQLite, Canvas API, PWA</p>
+        <p class="try">Write on the screen with your cursor.</p>
+        <p class="row"><a class="key hot" data-link="" target="_blank" rel="noopener" hidden>Open the live demo</a><a class="key" data-link="" target="_blank" rel="noopener" hidden>Read the source</a></p>
+      </article>
+      <article class="copy step tall" id="p-voyagemap" data-pose="work-1" data-screen="voyagemap">
+        <h3>VoyageMap Explorer</h3>
+        <p class="lead">An interactive map that draws journeys as hand-drawn trails, so you can follow a story or a trip stop by stop.</p>
+        <ul class="dots"><li>Generates hand-drawn style islands and coastlines.</li><li>A timeline slider plays the journey forward and backward.</li><li>Stays smooth even with thousands of points on screen.</li></ul>
+        <p class="tags">TypeScript, SVG animations, Canvas API, CSS Grid, GeoJSON</p>
+        <p class="try">Click the screen to add a stop to the trip.</p>
+        <p class="row"><a class="key hot" data-link="" target="_blank" rel="noopener" hidden>Open the live demo</a><a class="key" data-link="" target="_blank" rel="noopener" hidden>Read the source</a></p>
+      </article>
+      <article class="copy step tall" id="p-paperpulse" data-pose="work-2" data-screen="paperpulse">
+        <h3>PaperPulse Sync</h3>
+        <p class="lead">A shared whiteboard where several people can draw together live, and nothing gets lost if someone's internet drops.</p>
+        <ul class="dots"><li>Everyone sees each other's drawing instantly.</li><li>When two people edit at the same moment, both changes are kept.</li><li>Zoom and move around an endless canvas without slowdowns.</li></ul>
+        <p class="tags">WebSockets, Go, Redis, Yjs / CRDT, Canvas physics</p>
+        <p class="try">Move onto the screen to join the drawing.</p>
+        <p class="row"><a class="key hot" data-link="" target="_blank" rel="noopener" hidden>Open the live demo</a><a class="key" data-link="" target="_blank" rel="noopener" hidden>Read the source</a></p>
+      </article>
+      <article class="copy step tall" id="p-shikisynth" data-pose="work-3" data-screen="shikisynth">
+        <h3>ShikiSynth Audio</h3>
+        <p class="lead">A drawing toy that turns your pen strokes into music: faster, bigger or curvier strokes change the sound.</p>
+        <ul class="dots"><li>Turns the speed and direction of your drawing into notes.</li><li>Curved strokes make the sound softer or brighter.</li><li>Runs in any browser with nothing to install.</li></ul>
+        <p class="tags">Web Audio API, Vanilla JavaScript, Custom oscillators, Canvas</p>
+        <p class="try">Move across the screen to bend the wave.</p>
+        <p class="row"><a class="key hot" data-link="" target="_blank" rel="noopener" hidden>Open the live demo</a><a class="key" data-link="" target="_blank" rel="noopener" hidden>Read the source</a></p>
+      </article>
     </section>
 
-
-    <!-- SKILLS SECTION (Categorized Icon Showcase) -->
-    <section id="skills" class="skills-showcase-section">
-      <div class="skills-header-wrap">
-        <div class="hof-meta-tag">04 / SKILLS</div>
-        <h2 class="section-title write">what I use</h2>
-        <svg class="doodle draw" style="width:min(340px,80%);height:14px;display:block;margin:10px auto"
-          viewBox="0 0 340 14" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M4 10C70 2 150 14 220 8S300 4 336 9" />
-        </svg>
-        <p class="section-subtitle ink" style="text-align:center;max-width:720px;margin:0 auto 36px">
-          The tools I use most, grouped by what they're for.
-        </p>
-      </div>
-
-      <!-- Categorized Interactive Squircles Deck (Inspired by Image 2) -->
-      <div class="skills-categories-deck">
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">🧠</span>
-              <span class="cat-title">Core Languages & Foundations</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="JavaScript" title="JavaScript">
-              <i class="devicon-javascript-plain colored"></i>
-              <span class="tech-tooltip">JavaScript</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="TypeScript" title="TypeScript">
-              <i class="devicon-typescript-plain colored"></i>
-              <span class="tech-tooltip">TypeScript</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Python" title="Python">
-              <i class="devicon-python-plain colored"></i>
-              <span class="tech-tooltip">Python</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Java" title="Java">
-              <i class="devicon-java-plain colored"></i>
-              <span class="tech-tooltip">Java</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="PHP" title="PHP">
-              <i class="devicon-php-plain colored"></i>
-              <span class="tech-tooltip">PHP</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="HTML5" title="HTML5">
-              <i class="devicon-html5-plain colored"></i>
-              <span class="tech-tooltip">HTML5</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="CSS3" title="CSS3">
-              <i class="devicon-css3-plain colored"></i>
-              <span class="tech-tooltip">CSS3</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Bash / Shell" title="Bash / Shell">
-              <i class="devicon-bash-plain colored"></i>
-              <span class="tech-tooltip">Bash / Shell</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Markdown" title="Markdown">
-              <i class="devicon-markdown-original"></i>
-              <span class="tech-tooltip">Markdown</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="LaTeX" title="LaTeX">
-              <i class="devicon-latex-original"></i>
-              <span class="tech-tooltip">LaTeX</span>
-            </div>
-
-          </div>
-        </div>
-
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">⚙️</span>
-              <span class="cat-title">Frontend & UI Engineering</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="React" title="React">
-              <i class="devicon-react-original colored"></i>
-              <span class="tech-tooltip">React</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Next.js" title="Next.js">
-              <i class="devicon-nextjs-plain"></i>
-              <span class="tech-tooltip">Next.js</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Redux" title="Redux">
-              <i class="devicon-redux-original colored"></i>
-              <span class="tech-tooltip">Redux</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Flutter" title="Flutter">
-              <i class="devicon-flutter-plain colored"></i>
-              <span class="tech-tooltip">Flutter</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Tailwind CSS" title="Tailwind CSS">
-              <i class="devicon-tailwindcss-plain colored"></i>
-              <span class="tech-tooltip">Tailwind CSS</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Sass / SCSS" title="Sass / SCSS">
-              <i class="devicon-sass-original colored"></i>
-              <span class="tech-tooltip">Sass / SCSS</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Three.js" title="Three.js">
-              <i class="devicon-threejs-original"></i>
-              <span class="tech-tooltip">Three.js</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Vite" title="Vite">
-              <i class="devicon-vitejs-plain colored"></i>
-              <span class="tech-tooltip">Vite</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Figma" title="Figma">
-              <i class="devicon-figma-plain colored"></i>
-              <span class="tech-tooltip">Figma</span>
-            </div>
-
-          </div>
-        </div>
-
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">🛠️</span>
-              <span class="cat-title">Backend, APIs & Databases</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Node.js" title="Node.js">
-              <i class="devicon-nodejs-plain colored"></i>
-              <span class="tech-tooltip">Node.js</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Express" title="Express">
-              <i class="devicon-express-original"></i>
-              <span class="tech-tooltip">Express</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="FastAPI" title="FastAPI">
-              <i class="devicon-fastapi-plain colored"></i>
-              <span class="tech-tooltip">FastAPI</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Prisma" title="Prisma">
-              <i class="devicon-prisma-original"></i>
-              <span class="tech-tooltip">Prisma</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="PostgreSQL" title="PostgreSQL">
-              <i class="devicon-postgresql-plain colored"></i>
-              <span class="tech-tooltip">PostgreSQL</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="MySQL" title="MySQL">
-              <i class="devicon-mysql-plain colored"></i>
-              <span class="tech-tooltip">MySQL</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="MongoDB" title="MongoDB">
-              <i class="devicon-mongodb-plain colored"></i>
-              <span class="tech-tooltip">MongoDB</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="SQLite" title="SQLite">
-              <i class="devicon-sqlite-plain colored"></i>
-              <span class="tech-tooltip">SQLite</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Redis" title="Redis">
-              <i class="devicon-redis-plain colored"></i>
-              <span class="tech-tooltip">Redis</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Supabase" title="Supabase">
-              <i class="devicon-supabase-plain colored"></i>
-              <span class="tech-tooltip">Supabase</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Nginx" title="Nginx">
-              <i class="devicon-nginx-original colored"></i>
-              <span class="tech-tooltip">Nginx</span>
-            </div>
-
-          </div>
-        </div>
-
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">☁️</span>
-              <span class="cat-title">Cloud, DevOps & CI/CD</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Docker" title="Docker">
-              <i class="devicon-docker-plain colored"></i>
-              <span class="tech-tooltip">Docker</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="AWS" title="AWS">
-              <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
-              <span class="tech-tooltip">AWS</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Google Cloud" title="Google Cloud">
-              <i class="devicon-googlecloud-plain colored"></i>
-              <span class="tech-tooltip">Google Cloud</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Vercel" title="Vercel">
-              <i class="devicon-vercel-original"></i>
-              <span class="tech-tooltip">Vercel</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Firebase" title="Firebase">
-              <i class="devicon-firebase-plain colored"></i>
-              <span class="tech-tooltip">Firebase</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="GitHub Actions" title="GitHub Actions">
-              <i class="devicon-githubactions-plain colored"></i>
-              <span class="tech-tooltip">GitHub Actions</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="npm" title="npm">
-              <i class="devicon-npm-original-wordmark colored"></i>
-              <span class="tech-tooltip">npm</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Linux" title="Linux">
-              <i class="devicon-linux-plain"></i>
-              <span class="tech-tooltip">Linux</span>
-            </div>
-
-          </div>
-        </div>
-
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">🧰</span>
-              <span class="cat-title">Tools, IDEs & Platforms</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Git" title="Git">
-              <i class="devicon-git-plain colored"></i>
-              <span class="tech-tooltip">Git</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="GitHub" title="GitHub">
-              <i class="devicon-github-original"></i>
-              <span class="tech-tooltip">GitHub</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="VS Code" title="VS Code">
-              <i class="devicon-vscode-plain colored"></i>
-              <span class="tech-tooltip">VS Code</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Postman" title="Postman">
-              <i class="devicon-postman-plain colored"></i>
-              <span class="tech-tooltip">Postman</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Ubuntu" title="Ubuntu">
-              <i class="devicon-ubuntu-plain colored"></i>
-              <span class="tech-tooltip">Ubuntu</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Debian" title="Debian">
-              <i class="devicon-debian-plain colored"></i>
-              <span class="tech-tooltip">Debian</span>
-            </div>
-
-          </div>
-        </div>
-
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">🎨</span>
-              <span class="cat-title">Design, Animation & 3D</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Figma UI/UX" title="Figma UI/UX">
-              <i class="devicon-figma-plain colored"></i>
-              <span class="tech-tooltip">Figma UI/UX</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Blender 3D" title="Blender 3D">
-              <i class="devicon-blender-original colored"></i>
-              <span class="tech-tooltip">Blender 3D</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Unity" title="Unity">
-              <i class="devicon-unity-original"></i>
-              <span class="tech-tooltip">Unity</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Photoshop" title="Photoshop">
-              <i class="devicon-photoshop-plain colored"></i>
-              <span class="tech-tooltip">Photoshop</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Premiere Pro" title="Premiere Pro">
-              <i class="devicon-premierepro-plain colored"></i>
-              <span class="tech-tooltip">Premiere Pro</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="After Effects" title="After Effects">
-              <i class="devicon-aftereffects-plain colored"></i>
-              <span class="tech-tooltip">After Effects</span>
-            </div>
-
-          </div>
-        </div>
-
-
-        <div class="skill-category-block">
-          <div class="category-header-row">
-            <span class="category-badge-pill">
-              <span class="cat-emoji">🤖</span>
-              <span class="cat-title">AI, Hardware & Embedded</span>
-            </span>
-          </div>
-          <div class="tech-tiles-row">
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="PyTorch" title="PyTorch">
-              <i class="devicon-pytorch-original colored"></i>
-              <span class="tech-tooltip">PyTorch</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Arduino" title="Arduino">
-              <i class="devicon-arduino-plain colored"></i>
-              <span class="tech-tooltip">Arduino</span>
-            </div>
-
-            <div class="tech-icon-tile" tabindex="0" role="img" aria-label="Raspberry Pi" title="Raspberry Pi">
-              <i class="devicon-raspberrypi-line colored"></i>
-              <span class="tech-tooltip">Raspberry Pi</span>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
+    <section class="sheet skills" id="skills">
+      <article class="copy step" data-pose="skills" data-screen="skill" data-group="-2">
+        <h2>What I use</h2>
+        <p class="lead">Every key is a tool I work with. Hover one to see its name.</p>
+        <p class="hint">Or press a letter on your own keyboard, and the matching keys jump.</p>
+      </article>
+      <article class="copy step" data-pose="skills" data-screen="skill" data-group="0">
+        <h3>Core languages and foundations</h3>
+        <ul class="chips"><li data-skill="JavaScript">JavaScript</li><li data-skill="TypeScript">TypeScript</li><li data-skill="Python">Python</li><li data-skill="Java">Java</li><li data-skill="PHP">PHP</li><li data-skill="HTML5">HTML5</li><li data-skill="CSS3">CSS3</li><li data-skill="Bash / Shell">Bash / Shell</li><li data-skill="Markdown">Markdown</li><li data-skill="LaTeX">LaTeX</li></ul>
+      </article>
+      <article class="copy step" data-pose="skills" data-screen="skill" data-group="1">
+        <h3>Frontend and UI engineering</h3>
+        <ul class="chips"><li data-skill="React">React</li><li data-skill="Next.js">Next.js</li><li data-skill="Redux">Redux</li><li data-skill="Flutter">Flutter</li><li data-skill="Tailwind CSS">Tailwind CSS</li><li data-skill="Sass / SCSS">Sass / SCSS</li><li data-skill="Three.js">Three.js</li><li data-skill="Vite">Vite</li><li data-skill="Figma">Figma</li></ul>
+      </article>
+      <article class="copy step" data-pose="skills" data-screen="skill" data-group="2">
+        <h3>Backend, APIs and databases</h3>
+        <ul class="chips"><li data-skill="Node.js">Node.js</li><li data-skill="Express">Express</li><li data-skill="FastAPI">FastAPI</li><li data-skill="Prisma">Prisma</li><li data-skill="PostgreSQL">PostgreSQL</li><li data-skill="MySQL">MySQL</li><li data-skill="MongoDB">MongoDB</li><li data-skill="SQLite">SQLite</li><li data-skill="Redis">Redis</li><li data-skill="Supabase">Supabase</li><li data-skill="Nginx">Nginx</li></ul>
+      </article>
+      <article class="copy step" data-pose="skills" data-screen="skill" data-group="3">
+        <h3>Tools, IDEs and platforms</h3>
+        <ul class="chips"><li data-skill="Git">Git</li><li data-skill="GitHub">GitHub</li><li data-skill="VS Code">VS Code</li><li data-skill="Postman">Postman</li><li data-skill="Ubuntu">Ubuntu</li><li data-skill="Debian">Debian</li><li data-skill="Blender 3D">Blender 3D</li><li data-skill="Unity">Unity</li><li data-skill="Photoshop">Photoshop</li><li data-skill="Premiere Pro">Premiere Pro</li><li data-skill="After Effects">After Effects</li></ul>
+      </article>
+      <article class="copy step" data-pose="skills" data-screen="skill" data-group="4">
+        <h3>Cloud, DevOps and CI/CD</h3>
+        <ul class="chips"><li data-skill="Docker">Docker</li><li data-skill="AWS">AWS</li><li data-skill="Google Cloud">Google Cloud</li><li data-skill="Vercel">Vercel</li><li data-skill="Firebase">Firebase</li><li data-skill="GitHub Actions">GitHub Actions</li><li data-skill="npm">npm</li><li data-skill="Linux">Linux</li></ul>
+      </article>
+      <article class="copy step" data-pose="skills" data-screen="skill" data-group="5">
+        <h3>AI, hardware and embedded</h3>
+        <ul class="chips"><li data-skill="PyTorch">PyTorch</li><li data-skill="Arduino">Arduino</li><li data-skill="Raspberry Pi">Raspberry Pi</li></ul>
+      </article>
     </section>
 
-    <!-- DIVIDER -->
-    <svg class="doodle draw" style="width:100%;height:14px;display:block;margin:32px 0" viewBox="0 0 600 14"
-      preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2 8C50 0 100 14 150 7S250 1 300 8 400 14 450 7 550 1 598 8" />
-    </svg>
-
-
-    <!-- CONTACT / LET'S BUILD SECTION -->
-    <section class="contact-container" id="contact">
-      <div class="contact-kurian-wrap">
-        <div class="contact-meta-header">
-          <div class="contact-meta-num">05 / CONTACT</div>
-          <h2 class="contact-headline write">LET'S TALK</h2>
-          <p class="contact-sub-motto ink">OPEN TO INTERNSHIPS, FREELANCE WORK AND COLLABORATIONS</p>
-        </div>
-
-        <div class="contact-kurian-grid">
-          <!-- Left Column: Speech bubble, Email copy box, Sticky notes -->
-          <div class="contact-left-col">
-            <div class="speech-bubble-row">
-              <div class="speech-avatar">
-                <img src="images/deepak-wanted.jpg" alt="" width="44" height="44" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
-              </div>
-              <div class="speech-bubble ink">
-                Have a project, a role or an idea in mind? Send me a message. I usually reply within a couple of days.
-              </div>
-            </div>
-
-            <div class="contact-email-section ink">
-              <span class="contact-field-label">EMAIL</span>
-              <div class="email-copy-box">
-                <span class="email-text-val" id="contactEmailDisplay">tech.deepakk@outlook.com</span>
-                <button class="copy-email-btn" id="copyEmailBtn" type="button" title="Copy email address to clipboard">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <span id="copyBtnLabel">Copy</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="sticky-notes-cluster">
-              <a class="contact-sticky-note blue" id="contactLinkedInLink" href="https://www.linkedin.com/in/deepak-pandey-459080369" target="_blank"
-                rel="noopener" title="Visit LinkedIn">
-                <svg class="sticky-note-icon" viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.66 1.66 0 0 0-1.66 1.66c0 .92.74 1.66 1.66 1.66 1 0 1.66-.74 1.66-1.66 0-.92-.7-1.66-1.66-1.66Z" />
-                </svg>
-                <span class="sticky-note-title">LinkedIn ↗</span>
-              </a>
-
-              <a class="contact-sticky-note yellow" id="contactGithubLink" href="https://github.com/zerefnochills" target="_blank"
-                rel="noopener" title="Visit GitHub">
-                <svg class="sticky-note-icon" viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
-                </svg>
-                <span class="sticky-note-title">GitHub ↗</span>
-              </a>
-
-              <a class="contact-sticky-note" id="contactXLink" href="https://x.com/zerefgotchills" target="_blank"
-                rel="noopener" title="Visit X">
-                <svg class="sticky-note-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.17-8.2L2 3h6.34l4.37 5.78L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.57l11.1 14.43Z" />
-                </svg>
-                <span class="sticky-note-title">X ↗</span>
-              </a>
-
-              <a class="contact-sticky-note" id="contactBehanceLink" href="https://www.behance.net/zerefwhatever" target="_blank"
-                rel="noopener" title="Visit Behance">
-                <svg class="sticky-note-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M8.2 11.3c.9-.4 1.6-1.2 1.6-2.4C9.8 6.7 8.2 6 6.3 6H1v12h5.5c2.1 0 4-1 4-3.4 0-1.5-.9-2.8-2.3-3.3ZM3.4 8h2.5c.9 0 1.6.3 1.6 1.2 0 .9-.7 1.3-1.5 1.3H3.4V8Zm2.8 8H3.4v-3.3h2.8c1.1 0 1.8.5 1.8 1.7 0 1.2-.8 1.6-1.8 1.6ZM18.6 9.1c-2.7 0-4.5 2-4.5 4.6 0 2.7 1.7 4.6 4.5 4.6 2.1 0 3.5-1 4.1-3h-2.2c-.2.7-1 1.1-1.8 1.1-1.3 0-2.1-.8-2.1-2.2h6.3c.2-2.8-1.3-5.1-4.3-5.1Zm-2 3.6c.1-1.1.8-1.8 1.9-1.8s1.7.7 1.8 1.8h-3.7ZM15.6 6.8h5.6v1.4h-5.6V6.8Z" />
-                </svg>
-                <span class="sticky-note-title">Behance ↗</span>
-              </a>
-
-            </div>
-          </div>
-
-          <!-- Right Column: SEND A TRANSMISSION Card -->
-          <div class="transmission-card ink">
-            <div class="transmission-card-title">SEND A MESSAGE</div>
-            <form class="trans-form" id="transmissionForm">
-              <div class="trans-grid-2">
-                <div class="trans-field">
-                  <label for="transName">Name</label>
-                  <input type="text" id="transName" placeholder="Who are you?" required autocomplete="name">
-                </div>
-                <div class="trans-field">
-                  <label for="transEmail">Email</label>
-                  <input type="email" id="transEmail" placeholder="you@company.com" required autocomplete="email">
-                </div>
-              </div>
-
-              <div class="trans-field">
-                <label for="transProblem">Message</label>
-                <textarea id="transProblem" placeholder="What would you like to work on?"
-                  required></textarea>
-              </div>
-
-              <button type="submit" class="transmit-btn" id="transSubmitBtn">
-                <span>SEND</span>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="22" y1="2" x2="11" y2="13"></line>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-              </button>
-
-              <div class="trans-feedback" id="transFeedback"></div>
-            </form>
-          </div>
-        </div>
-      </div>
+    <section class="sheet journey" id="journey">
+      <div class="copy intro"><h2>My journey</h2><p class="lead">Follow the light from chip to chip.</p></div>
+      <article class="copy step" id="job-ralph" data-pose="job-0">
+        <p class="years">2024 to 2025</p>
+        <h3>Tech Lead</h3>
+        <p class="lead">Ralph Co.</p>
+        <p>Ran engineering sprints, set code-review and test standards, and mentored full-stack engineers to ship production releases on time.</p>
+        <ul class="dots"><li>Directed agile sprints with 100% on-time milestone delivery.</li><li>Architected modular full-stack web apps with high test coverage and zero-downtime CI/CD.</li><li>Mentored junior and mid-level engineers on clean architecture, React and Node APIs.</li></ul>
+      </article>
+      <article class="copy step" id="job-cluster" data-pose="job-1">
+        <p class="years">2025 to now</p>
+        <h3>Event Organiser</h3>
+        <p class="lead">Cluster Community, Galgotias University</p>
+        <p>Hackathons, workshops and codefests for student builders.</p>
+        <ul class="dots"><li>Ran university-wide hackathons and build sprints with hundreds of student developers.</li><li>Led hands-on workshops on modern web tooling, Git and open source.</li><li>Connected student builders with tech mentors and opportunities.</li></ul>
+      </article>
+      <article class="copy step" id="job-synapse" data-pose="job-2">
+        <p class="years">2025 to 2026</p>
+        <h3>Founder and Principal</h3>
+        <p class="lead">Synapse Calyx</p>
+        <p>A studio shipping bespoke web platforms, client architectures and digital products.</p>
+        <ul class="dots"><li>Builds and launches full-stack platforms engineered for speed and uptime.</li><li>Partners with founders to turn rough ideas into products that convert.</li><li>Hand-crafted CSS, tactile micro-interactions and zero-bloat code.</li></ul>
+      </article>
+      <article class="copy step" id="job-next" data-pose="job-3">
+        <p class="years">2026 onwards</p>
+        <h3>What comes next</h3>
+        <p class="lead">AI agents and global ventures</p>
+        <p>Growing Synapse Calyx into an international studio, building autonomous agent systems and open-source tools.</p>
+        <ul class="dots"><li>Autonomous agent workflows and edge-native AI applications.</li><li>Global engineering partnerships and venture incubation.</li><li>Hand-crafted developer tools with tactile feedback.</li></ul>
+      </article>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-      <div class="footer-brand">Deepak <span>Pandey</span></div>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="https://github.com/zerefnochills" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/deepak-pandey-459080369" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://x.com/zerefgotchills" target="_blank" rel="noopener">X</a>
-        <a href="https://www.behance.net/zerefwhatever" target="_blank" rel="noopener">Behance</a>
-        <a href="mailto:tech.deepakk@outlook.com" id="footerEmailLink">Email</a>
-        <a href="doodle.html" id="footerDoodleLink">Doodle Studio</a>
-        <a href="stash-trial.html" class="footer-secret" title="Solve 4 riddles">Secret trial ✦</a>
-      </nav>
-      <p class="footer-copy">© 2026 Deepak Pandey · Founder, Synapse Calyx</p>
-    </footer>
+    <section class="sheet play" id="play">
+      <article class="copy step" data-pose="play" data-screen="play">
+        <h2>Have some fun</h2>
+        <p class="lead">The screen is yours. Pick something to do.</p>
+        <div class="row tabs" role="group" aria-label="Choose an activity"><button type="button" class="key" data-play="doodle">Doodle</button><button type="button" class="key" data-play="bugs">Squash bugs</button><button type="button" class="key" data-play="beats">Make a beat</button></div>
+        <div class="tools" data-tools="doodle">
+          <div class="swatches" id="swatches" role="group" aria-label="Pen colour"></div>
+          <label class="slider">Pen size<input type="range" id="penSize" min="2" max="40" value="6"></label>
+          <p class="row"><button type="button" class="key small" id="dUndo">Undo</button><button type="button" class="key small" id="dClear">Clear</button><button type="button" class="key small hot" id="dSave">Save picture</button></p>
+          <p>Want more brushes and stamps? <a href="doodle.html" id="sketchbookRibbonBtn">Open the full Doodle Studio</a></p>
+        </div>
+        <div class="tools" data-tools="bugs" hidden><p>Bugs got into the build. Tap as many as you can in 30 seconds.</p><p class="row"><button type="button" class="key hot" id="bugStart">Start</button></p><p id="bugScore" role="status"></p></div>
+        <div class="tools" data-tools="beats" hidden><p>Each row is a sound. Tap squares on the screen to switch them on.</p><p class="row"><button type="button" class="key hot" id="beatPlay">Play</button><button type="button" class="key" id="beatMix">Surprise me</button></p></div>
+      </article>
+    </section>
 
+    <section class="sheet contact" id="contact">
+      <article class="copy step" data-pose="contact" data-mood="happy">
+        <h2>Say hello</h2>
+        <p class="lead">Have a project, a role or an idea in mind? I usually reply within a couple of days.</p>
+        <p class="mail"><a href="mailto:tech.deepakk@outlook.com" id="emailLink">tech.deepakk@outlook.com</a><button type="button" class="key small" id="copyEmail">Copy</button></p>
+        <form id="contactForm" novalidate>
+          <label>Name<input type="text" id="cName" autocomplete="name" required></label>
+          <label>Email<input type="email" id="cEmail" autocomplete="email" required></label>
+          <label class="wide">Message<textarea id="cMessage" rows="3" required></textarea></label>
+          <div class="wide send"><button class="key hot" type="submit">Write the email</button><p id="formNote" role="status">This opens your email app with the message filled in.</p></div>
+        </form>
+      </article>
+      <footer class="copy foot" id="footer">
+        <nav aria-label="Elsewhere"><a href="https://github.com/zerefnochills" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/deepak-pandey-459080369" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/zerefgotchills" target="_blank" rel="noopener">X</a><a href="https://www.behance.net/zerefwhatever" target="_blank" rel="noopener">Behance</a><a href="doodle.html">Doodle Studio</a><a href="stash-trial.html">Secret trial</a><span id="dispatchSlot"></span></nav>
+        <p>© 2026 Deepak Pandey</p>
+      </footer>
+    </section>
   </main>
 
-  <!-- FLOATING BACK TO TOP BUTTON -->
-  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top of page" title="Back to top">
-    <svg class="doodle" viewBox="0 0 24 24" width="22" height="22">
-      <path d="M12 19V5M5 12l7-7 7 7" />
-    </svg>
-  </button>
+  <!-- Zeref, the helper -->
+  <aside class="zeref" id="zeref" aria-label="Zeref, the site helper">
+    <p class="zeref-hint" id="zerefHint" hidden>Looking for something? Ask me.</p>
+    <div class="zeref-panel" id="zerefPanel" role="dialog" aria-label="Chat with Zeref" inert>
+      <header><strong>Zeref</strong><button type="button" id="zerefClose" aria-label="Close chat">Close</button></header>
+      <div class="zeref-log" id="zerefLog" role="log" aria-live="polite"></div>
+      <div class="zeref-next" id="zerefNext"></div>
+      <form id="zerefForm"><input type="text" id="zerefInput" aria-label="Ask Zeref" placeholder="Ask about Deepak" autocomplete="off" maxlength="160"><button type="submit" class="key small hot">Ask</button></form>
+    </div>
+    <button type="button" class="zeref-btn" id="zerefBtn" aria-expanded="false" aria-controls="zerefPanel" aria-label="Ask Zeref, the site helper"><canvas id="zerefOrb" width="96" height="96"></canvas></button>
+  </aside>
 
-  <script src="js/main.js"></script>
-  <script src="js/polish.js"></script>
+  <script src="js/site.js"></script>
   <script src="js/page-transition.js"></script>
   <script src="js/dispatches.js"></script>
-  <script src="js/motion.js"></script>
 </body>
-
 </html>

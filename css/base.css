@@ -1,0 +1,17 @@
+/* base.css: font, colours and buttons shared by every page */
+@font-face { font-family: "Archivo"; src: url("../fonts/Archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  --bg: #15181c; --panel: #1e2227; --line: rgba(222, 228, 235, .16); --text-1: #eceef0; --text-2: #aeb4bc; --ink: #101215; --lamp: #ffb469;
+  --face: "Archivo", "Helvetica Neue", sans-serif; --ease: cubic-bezier(.2, .8, .2, 1);
+}
+.key {
+  --mx: 50%; --my: -40px; position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px;
+  border: 1px solid var(--line); border-radius: 9px; background: rgba(255, 255, 255, .055); color: var(--text-1); font: 500 1rem/1.2 var(--face); text-decoration: none; cursor: pointer; transition: border-color .25s, transform .2s var(--ease), background .25s;
+}
+.key::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(110px circle at var(--mx) var(--my), rgba(255, 180, 105, .38), transparent 70%); opacity: 0; transition: opacity .3s; }
+.key:hover { border-color: rgba(255, 180, 105, .65); } .key:hover::before { opacity: 1; } .key:active { transform: scale(.975); }
+.key.hot, .key[aria-pressed="true"] { background: var(--text-1); border-color: var(--text-1); color: var(--ink); } .key.hot::before { background: radial-gradient(120px circle at var(--mx) var(--my), rgba(255, 180, 105, .85), transparent 72%); }
+.key.small { min-height: 44px; padding: 8px 16px; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+::selection { background: var(--lamp); color: var(--ink); }

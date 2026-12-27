@@ -2,6 +2,7 @@
 .gitignore
 .kiro/
 tests/
+src/
 README.md
 node_modules/
 test_results.json
