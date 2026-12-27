@@ -3,6 +3,7 @@ import { POSTERS } from "./posters.js";
 import { GROUPS } from "./skills.js";
 import { play, PALETTE, doodle, startBugs, toggleBeat, shuffleBeat, drawPlay } from "./play.js";
 import { startBot } from "./bot.js";
+import { startBoard } from "./now.js";
 
 const $ = id => document.getElementById(id), $$ = (s, r = document) => [...r.querySelectorAll(s)], html = document.documentElement;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, smooth = (v, a = 0, b = 1) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -24,9 +25,10 @@ function drawArt(a, dt, t) {
   if (a.el.dataset.art === "shikisynth") Object.assign(s, tall ? { ax: 10, aw: a.w - 20, ay: a.h * .6, ah: a.h * .4 } : { ax: a.w * .46, aw: a.w * .52, ay: a.h * .18, ah: a.h * .82 });
   a.c.setTransform(a.d, 0, 0, a.d, 0, 0); a.c.clearRect(0, 0, a.w, a.h); a.draw(a.c, s); s.tap = false;
 }
-let wp = 0;
+const ticks = $$("#ticks button"); ticks.forEach((b, i) => { b.onclick = () => api.go(posters[i].id); });
+let wp = 0, shownTick = -1;
 function drawWork(vh, dt, t) {
-  const goal = clamp(-work.getBoundingClientRect().top / (vh * STEP), 0, posters.length - 1); wp = calm ? Math.round(goal) : Math.abs(goal - wp) < .0004 ? goal : mix(wp, goal, .2); active = Math.round(wp);
+  const goal = clamp(-work.getBoundingClientRect().top / (vh * STEP), 0, posters.length - 1); wp = calm ? Math.round(goal) : Math.abs(goal - wp) < .0004 ? goal : mix(wp, goal, .2); active = Math.round(wp); if (active !== shownTick) { shownTick = active; ticks.forEach((b, i) => b.setAttribute("aria-current", i === active)); }
   posters.forEach((el, i) => { const k = i ? smooth(wp - (i - 1), .3, .97) : 1, covered = i < 3 && smooth(wp - i, .3, .97) >= 1; el.style.visibility = k <= 0 || covered ? "hidden" : "visible"; if (i) el.style.clipPath = k >= 1 ? "none" : wipes[i](k); el.inert = i !== active; if (k > 0 && !covered) { el.style.setProperty("--in", i ? smooth(k, .3, 1).toFixed(3) : 1); drawArt(art[i], dt, t); } });
 }
 
@@ -63,6 +65,7 @@ $$("[data-skill]").forEach(e => { e.addEventListener("pointerenter", () => { if 
 /* ==========================================================
    4. Play board
    ========================================================== */
+startBoard($("flapBoard"));
 const board = $("board"), bc = board.getContext("2d"), bs = { x: 0, y: 0, down: false, hover: false };
 const bset = e => { const r = board.getBoundingClientRect(); bs.x = (e.clientX - r.left) / r.width * 960; bs.y = (e.clientY - r.top) / r.height * 512; };
 board.addEventListener("pointerdown", e => { bset(e); bs.down = bs.hover = true; board.setPointerCapture(e.pointerId); e.preventDefault(); drawPlay(bc, { ...bs, t: clock, dt: 0 }); });
@@ -89,6 +92,12 @@ form.addEventListener("submit", e => {
   const n = $("cName").value.trim(); setTimeout(() => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Message from " + n + " (via portfolio)")}&body=${encodeURIComponent($("cMessage").value.trim() + "\n\n--\nFrom: " + n + " <" + $("cEmail").value.trim() + ">")}`; }, calm ? 0 : 700);
 });
 
+// Headings slide up out of their own line, once
+if (!calm && "IntersectionObserver" in window) {
+  $$(".about h2, .skills h2, .now h2, .play h2, .contact h2").forEach(h => { h.innerHTML = h.textContent.split(" ").map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(" "); h.classList.add("rise"); new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { h.classList.add("in"); o.disconnect(); } }, { threshold: .3 }).observe(h); });
+  $$("[data-count]").forEach(b => { const end = +b.dataset.count, tail = b.textContent.replace(/\d+/, ""); new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); const t0 = performance.now(); (function tick(t) { const k = clamp((t - t0) / 900); b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + (k === 1 ? tail : ""); if (k < 1) requestAnimationFrame(tick); })(t0); }, { threshold: .6 }).observe(b); });
+}
+
 /* ==========================================================
    6. Moving around. Anchors inside pinned scenes are points along the scroll
    ========================================================== */
@@ -106,10 +115,10 @@ addEventListener("scroll", markNav, { passive: true }); markNav();
 /* ==========================================================
    7. One loop for everything, drawing only what is on screen
    ========================================================== */
-let clock = 0, last = performance.now(); const seen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+const burst = $("burst"); let clock = 0, last = performance.now(); const seen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 function frame(t) {
   requestAnimationFrame(frame); if (document.hidden) { last = t; return; } const raw = t - last, dt = Math.min(.05, raw / 1000); last = t; clock += dt; const vh = innerHeight;
-  if (seen(work)) drawWork(vh, calm ? 0 : dt, clock); if (seen(journey)) drawLift(vh); if (seen(board)) drawPlay(bc, { ...bs, t: clock, dt });
+  if (seen(work)) drawWork(vh, calm ? 0 : dt, clock); if (seen(journey)) drawLift(vh); if (!calm && seen(burst)) burst.style.transform = `rotate(${(burst.parentElement.getBoundingClientRect().top * .06 + clock * 4).toFixed(2)}deg)`; if (seen(board)) drawPlay(bc, { ...bs, t: clock, dt });
   if (stage) { stage.frame(dt, raw, clock); if (name.visible) { const m = name.messy ? "Put it back" : "Shake it"; if (rebuild.textContent !== m) rebuild.textContent = m; } }
 }
 function boot() { sizeArt(); start3d(); pick(0); requestAnimationFrame(frame); }

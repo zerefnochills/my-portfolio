@@ -28,7 +28,7 @@ const ANSWERS = [
   { id: "studio", w: ["doodle studio", "drawing app", "full studio"], say: "Opening the full Doodle Studio, with brushes, stamps and layers of paper.", href: "doodle.html" },
   { id: "doodle", w: ["doodle", "draw", "sketch", "paint"], say: "The page is yours. Draw on it, then save the picture.", go: "play", play: "doodle", next: ["Squash bugs", "Make a beat", "Open the full studio"] },
   { id: "play", w: ["play", "fun", "bored", "toy", "let me play"], say: "You can doodle, squash bugs or make a beat.", go: "play", next: ["Doodle", "Squash bugs", "Make a beat"] },
-  { id: "secret", w: ["secret", "hidden", "easter", "riddle", "vault"], say: "You found out about that? Four riddles guard a vault. The door is in the footer.", go: "footer", next: ["Make a mess"] },
+  { id: "now", w: ["now", "right now", "currently", "latest", "news", "update", "updates", "time", "github activity", "working on"], say: "This board shows what Deepak is up to, his local time and his latest push to GitHub.", go: "now", next: ["Is he available?", "Let me play"] },
   { id: "spin", w: ["spin", "dance", "do a trick", "trick", "flip"], go: "top", say: "Stand back.", act: a => setTimeout(a.shake, 900), next: ["See projects", "Let me play"] },
   { id: "bot", w: ["who are you", "your name", "zeref", "are you ai", "are you real", "chatgpt", "robot", "bot"], say: "I'm Zeref, the helper here. I'm not a big AI, just a small helper that knows this site well.", next: ["Who is Deepak?", "Make a mess"] },
   { id: "about", w: ["who is", "about", "deepak", "tell me", "him"], say: "Deepak Pandey is a tech student and the founder of Synapse Calyx. He builds websites and apps and cares about the small details.", go: "about", next: ["See projects", "See skills", "Is he available?"] },
@@ -52,7 +52,7 @@ export function reply(raw) {
 }
 
 export function startBot(api) {
-  const box = $("zeref"), btn = $("zerefBtn"), log = $("zerefLog"), form = $("zerefForm"), input = $("zerefInput"), sugg = $("zerefNext"), hint = $("zerefHint"); let question = "", greeted = false;
+  const box = $("zeref"), btn = $("zerefBtn"), log = $("zerefLog"), form = $("zerefForm"), input = $("zerefInput"), sugg = $("zerefNext"); let question = "", greeted = false;
   const bubble = (t, me) => { const p = document.createElement("p"); p.className = me ? "me" : "bot"; p.textContent = t; log.append(p); log.scrollTop = 1e6; return p; };
   const type = t => { const p = bubble(calm ? t : ""); if (calm) return; const live = [...t]; let i = 0; const full = document.createElement("span"); (function tick() { i += 2; p.textContent = live.slice(0, i).join(""); log.scrollTop = 1e6; if (i < live.length) setTimeout(tick, 16); })(); };
   const chips = L => sugg.replaceChildren(...L.map(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => ask(t); return b; }));
@@ -62,9 +62,8 @@ export function startBot(api) {
     const a = reply(t); if (a.ask) question = a.ask; type(a.say); chips(a.next || []);
     if (a.play) api.play(a.play); if (a.go) api.go(a.go); if (a.skill) api.skill(a.skill); if (a.act) a.act(api); if (a.href) setTimeout(() => window.PageTransition ? PageTransition.navigate(a.href) : location.href = a.href, 900);
   }
-  function open(on) { box.classList.toggle("open", on); btn.setAttribute("aria-expanded", on); $("zerefPanel").inert = !on; if (hint) hint.hidden = true; if (on) { if (!greeted) { greeted = true; type(ANSWERS.find(a => a.id === "hi").say); chips(["See projects", "See skills", "Is he available?", "Let me play"]); } if (matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true }); } }
+  function open(on) { box.classList.toggle("open", on); btn.setAttribute("aria-expanded", on); $("zerefPanel").inert = !on; if (on) { if (!greeted) { greeted = true; type(ANSWERS.find(a => a.id === "hi").say); chips(["See projects", "See skills", "Is he available?", "Let me play"]); } if (matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true }); } }
   btn.onclick = () => open(!box.classList.contains("open")); $("zerefClose").onclick = () => { open(false); btn.focus(); };
   box.addEventListener("keydown", e => { if (e.key === "Escape") { open(false); btn.focus(); } });
   form.addEventListener("submit", e => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ""; ask(t); });
-  let shown = null; try { shown = sessionStorage.getItem("zeref_hint"); } catch (e) { } if (!shown) setTimeout(() => { if (!greeted && scrollY < innerHeight * .5) { hint.hidden = false; try { sessionStorage.setItem("zeref_hint", "1"); } catch (e) { } setTimeout(() => { hint.hidden = true; }, 7000); } }, 5000);
 }

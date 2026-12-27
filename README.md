@@ -10,6 +10,7 @@ A bold, flat, playable portfolio. Every section is its own scene.
 | Work | Four full-screen posters, each a small toy. Each wipes in with a different shape. |
 | Skills | 52 blocks in a pile. Choose a group and its blocks line up. |
 | Journey | A lift ride: one floor per role, dawn on the roof. Things in the rooms react to clicks. |
+| Right now | A flap board: local time, current work, what he is open to, and the latest GitHub push (live). |
 | Play | Doodle, squash bugs, or make a beat. |
 | Contact | A paper plane follows the cursor and flies off when the form is sent. |
 
@@ -26,13 +27,12 @@ src/                  source for the home page script
   posters.js          the four project posters
   play.js             doodle, bug game, beat maker
   bot.js              Zeref
+  now.js              the Right now board
   skills.js           skills and their icons
   glyphs.js           letter outlines for the 3D name
   main.js             scrolling and everything else
 js/site.js            built from src/, do not edit by hand
-js/dispatches.js      the Dispatches feed
 doodle.html           Doodle Studio
-stash-trial.html      secret trial, leads to treasure-chest.html
 tests/e2e/            browser tests
 ```
 
@@ -41,6 +41,8 @@ tests/e2e/            browser tests
 **Text and project links** are in `index.html`. Put a URL in a project's `data-link=""` and its button appears.
 
 **Zeref's answers** are the `ANSWERS` list in `src/bot.js`. Each entry has the words it listens for, what it says, and where it goes.
+
+**The Right now board** is the `ROWS` list in `src/now.js`. The GitHub row updates by itself.
 
 **Skills** are in `src/skills.js`.
 

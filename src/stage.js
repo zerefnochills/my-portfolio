@@ -27,7 +27,7 @@ export function createStage(canvas) {
 function makeBox(host, wall, fov = 20) {
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, 1, .1, 200), world = new CANNON.World({ gravity: new CANNON.Vec3(0, -16, 0) });
   world.allowSleep = true; world.solver.iterations = 14; world.defaultContactMaterial.friction = .5; world.defaultContactMaterial.restitution = .16;
-  const sun = new THREE.DirectionalLight("#fff", 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 1; sun.shadow.bias = -.001; scene.add(sun, sun.target);
+  const sun = new THREE.DirectionalLight("#fff", 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 1; sun.shadow.bias = -.001; sun.shadow.autoUpdate = false; scene.add(sun, sun.target);
   const shade = new THREE.ShadowMaterial({ color: wall, opacity: 1 }), back = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), shade), floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), shade); back.receiveShadow = floor.receiveShadow = true; floor.rotation.x = -Math.PI / 2; scene.add(back, floor);
   const plane = (n, p) => { const b = new CANNON.Body({ mass: 0, shape: new CANNON.Plane() }); b.quaternion.setFromVectors(new CANNON.Vec3(0, 0, 1), new CANNON.Vec3(...n)); b.position.set(...p); world.addBody(b); return b; };
   const walls = { ground: plane([0, 1, 0], [0, 0, 0]), left: plane([1, 0, 0], [-9, 0, 0]), right: plane([-1, 0, 0], [9, 0, 0]), back: plane([0, 0, 1], [0, 0, -1]), front: plane([0, 0, -1], [0, 0, 1]) };
@@ -52,7 +52,9 @@ function makeBox(host, wall, fov = 20) {
   host.addEventListener("pointerup", drop); host.addEventListener("pointercancel", drop); host.addEventListener("pointerleave", () => { o.ptr = null; if (!o.held && o.over) { o.over = null; o.onover && o.onover(null); } });
   o.simulate = dt => {
     if (o.held) { const b = o.held.item.body, t = o.held.to, dx = t[0] + o.held.off[0] - b.position.x, dy = t[1] + o.held.off[1] - b.position.y; o.held.moved += Math.hypot(dx, dy) * .1; b.wakeUp(); b.velocity.set(clamp(dx * 13, -26, 26), clamp(dy * 13, -26, 26), -b.position.z * 8); b.angularVelocity.scale(.88, b.angularVelocity); }
-    world.step(1 / 60, dt, 3); for (const i of o.items) { i.mesh.position.copy(i.body.interpolatedPosition); i.mesh.quaternion.copy(i.body.interpolatedQuaternion); }
+    // shadows and physics only cost anything while something moves
+    const busy = o.held || o.dropping || world.hasActiveBodies || o.items.some(i => i.slot); if (busy || !o.still) sun.shadow.needsUpdate = true; o.still = !busy; if (busy) world.step(1 / 60, dt, 3);
+    for (const i of o.items) { i.mesh.position.copy(i.body.interpolatedPosition); i.mesh.quaternion.copy(i.body.interpolatedQuaternion); i.lift = mix(i.lift || 0, i === o.over && !o.held ? .3 : 0, .16); i.mesh.position.z += i.lift; }
     const p = o.ptr || [0, 0]; cam.position.x += (o.home.x + p[0] * o.w * .055 - cam.position.x) * .06; cam.position.y += (o.home.y + p[1] * o.h * .03 - cam.position.y) * .06; cam.lookAt(cam.position.x * .35, o.home.y, 0);
   };
   return o;
@@ -70,17 +72,17 @@ export function nameScene(host) {
   const o = makeBox(host, "#d98e00"), D = .5, mat = new THREE.MeshBasicMaterial({ vertexColors: true }), word = "DEEPAKPANDEY"; o.touchGrab = true;
   const geo = {}; for (const ch in GLYPHS) {
     const p = new THREE.ShapePath(); for (const [t, ...a] of GLYPHS[ch].d) t === "M" ? p.moveTo(...a) : t === "L" ? p.lineTo(...a) : t === "Q" ? p.quadraticCurveTo(...a) : t === "C" ? p.bezierCurveTo(...a) : 0;
-    const g = new THREE.ExtrudeGeometry(p.toShapes(false), { depth: D, bevelEnabled: false, curveSegments: 14 }); g.translate(-GLYPHS[ch].w / 2, -.5, -D / 2); geo[ch] = paintFaces(g, C.ink, C.pink, C.red, "#8f1f0a");
+    const g = new THREE.ExtrudeGeometry(p.toShapes(false), { depth: D, bevelEnabled: false, curveSegments: 14 }); g.translate(-GLYPHS[ch].w / 2, -.5, -D / 2); geo[ch] = [paintFaces(g.clone(), C.ink, C.pink, C.red, "#8f1f0a"), paintFaces(g, C.red, C.pink, C.ink, C.ink)];
   }
-  for (const ch of word) { const mesh = new THREE.Mesh(geo[ch], mat); mesh.castShadow = true; o.scene.add(mesh); const w = GLYPHS[ch].w, body = new CANNON.Body({ mass: w * 2, shape: new CANNON.Box(new CANNON.Vec3(w / 2, .5, D / 2)), linearDamping: .04, angularDamping: .16, sleepSpeedLimit: .25, sleepTimeLimit: .5 }); o.world.addBody(body); o.items.push({ mesh, body, w }); }
+  for (const [k, ch] of [...word].entries()) { const mesh = new THREE.Mesh(geo[ch][k < 6 ? 0 : 1], mat); mesh.castShadow = true; o.scene.add(mesh); const w = GLYPHS[ch].w, body = new CANNON.Body({ mass: w * 2, shape: new CANNON.Box(new CANNON.Vec3(w / 2, .5, D / 2)), linearDamping: .04, angularDamping: .16, sleepSpeedLimit: .25, sleepTimeLimit: .5 }); o.world.addBody(body); o.items.push({ mesh, body, w }); }
   let rows = [], t0 = -1;
   function plan() { // two rows of six, or four rows of three on tall screens
-    const n = host.clientWidth / host.clientHeight < .8 ? 3 : 6, gap = .09; rows = []; for (let i = 0; i < 12; i += n) { const it = o.items.slice(i, i + n); rows.push({ it, w: it.reduce((a, b) => a + b.w, 0) + gap * (n - 1) }); }
+    const n = host.clientWidth / host.clientHeight < .8 ? 3 : 6, gap = .13; rows = []; for (let i = 0; i < 12; i += n) { const it = o.items.slice(i, i + n); rows.push({ it, w: it.reduce((a, b) => a + b.w, 0) + gap * (n - 1) }); }
     const W = Math.max(...rows.map(r => r.w)); rows.forEach((r, k) => { let x = -r.w / 2; const y = (rows.length - 1 - k) + .5; r.it.forEach((it, j) => { it.home = [x + it.w / 2, y]; x += it.w + gap; it.delay = (rows.length - 1 - k) * .28 + j * .06; }); }); return W;
   }
   o.build = () => { o.touched = false; t0 = o.time || 0; o.dropping = true; o.items.forEach(i => { i.body.type = CANNON.Body.KINEMATIC; i.body.velocity.setZero(); i.body.angularVelocity.setZero(); i.spin = (Math.random() - .5) * 1.4; i.from = [i.body.position.x, i.body.position.y, i.body.quaternion.clone()]; }); };
   let first = true, last = "";
-  o.layout = () => { const key = host.clientWidth + "x" + host.clientHeight; if (key === last) return; last = key; const W = plan(); o.fit(W / .9, 1.9, 0, rows.length / (rows.length > 2 ? .56 : .6)); if (first) o.items.forEach(i => i.body.position.set(i.home[0], o.h + 3 + i.home[1], 0)); first = false; o.build(); };
+  o.layout = () => { const key = host.clientWidth + "x" + host.clientHeight; if (key === last) return; last = key; const W = plan(); o.fit(W / .92, 1.7, 0, rows.length / (rows.length > 2 ? .56 : .64)); if (first) o.items.forEach(i => i.body.position.set(i.home[0], o.h + 3 + i.home[1], 0)); first = false; o.build(); };
   o.step = (dt, t) => {
     o.time = t; if (t0 < 0) t0 = t;
     if (o.dropping) { let done = true; for (const i of o.items) { const k = clamp((t - t0 - i.delay) / .62), e = k * k * (2.2 - 1.2 * k), b = i.body; if (k < 1) done = false; b.position.set(mix(i.from[0], i.home[0], e), mix(i.from[1], i.home[1], e), 0); const q = new CANNON.Quaternion(); q.setFromEuler(0, 0, i.spin * (1 - e) * (i.from[1] > o.h ? 1 : 0)); if (i.from[1] <= o.h) i.from[2].slerp(q, e, q); b.quaternion.copy(q); b.interpolatedPosition.copy(b.position); b.interpolatedQuaternion.copy(b.quaternion); }
@@ -106,8 +108,8 @@ export function blockScene(host) {
   o.layout = () => { const k = host.clientWidth + "x" + host.clientHeight; if (k === last) return; last = k; o.fit(host.clientWidth / host.clientHeight < .8 ? 7.6 : 17, 2.6); if (poured) scatter(); };
   o.pick = g => { if (!poured) { o.group = g; return; } // the chosen group floats out and lines up; the rest stay in the pile
     o.group = g; const L = o.items.filter(i => i.skill.group === g), cols = Math.max(1, Math.min(L.length, Math.floor((o.w - 1) / 1.35))), rows = Math.ceil(L.length / cols), under = o.clear ? o.clear() : 0, mid = o.h * (1 - (under + 26) / host.clientHeight) - ((rows - 1) / 2 * 1.35 + .75);
-    o.items.forEach(i => { i.slot = null; i.body.wakeUp(); if (i.body.type !== CANNON.Body.DYNAMIC) { i.body.type = CANNON.Body.DYNAMIC; i.body.collisionResponse = true; } });
-    L.forEach((i, k) => { const r = Math.floor(k / cols), n = r === rows - 1 ? L.length - r * cols : cols; i.slot = [(k % cols - (n - 1) / 2) * 1.35, mid + ((rows - 1) / 2 - r) * 1.35, 1.2, k * .035]; i.start = o.time || 0; i.body.type = CANNON.Body.KINEMATIC; i.body.collisionResponse = false; i.body.velocity.setZero(); i.body.angularVelocity.setZero(); });
+    o.items.forEach(i => { i.slot = null; i.mesh.castShadow = true; i.body.wakeUp(); if (i.body.type !== CANNON.Body.DYNAMIC) { i.body.type = CANNON.Body.DYNAMIC; i.body.collisionResponse = true; } });
+    L.forEach((i, k) => { const r = Math.floor(k / cols), n = r === rows - 1 ? L.length - r * cols : cols; i.slot = [(k % cols - (n - 1) / 2) * 1.35, mid + ((rows - 1) / 2 - r) * 1.35, 1.2, k * .035]; i.start = o.time || 0; i.body.type = CANNON.Body.KINEMATIC; i.body.collisionResponse = false; i.mesh.castShadow = false; i.body.velocity.setZero(); i.body.angularVelocity.setZero(); });
   };
   const flat = new CANNON.Quaternion(), tq = new CANNON.Quaternion();
   o.step = (dt, t) => {

@@ -10,9 +10,7 @@
 
   const ROUTE_CONFIG = {
     'doodle.html': { title: 'Doodle Studio', sub: 'grab a pen' },
-    'index.html': { title: 'Deepak Pandey', sub: 'back to the portfolio' },
-    'stash-trial.html': { title: 'The Trial', sub: 'four riddles, one vault' },
-    'treasure-chest.html': { title: 'Unlocked', sub: 'you earned this' }
+    'index.html': { title: 'Deepak Pandey', sub: 'back to the portfolio' }
   };
 
   let curtainEl = null;
@@ -127,18 +125,6 @@
         e.stopPropagation();
         navigate('doodle.html');
         return;
-      }
-
-      // Handle Secret Stash widget / button click explicitly
-      const stashBtn = e.target.closest('#treasureChestBtn, .subtle-stash-link');
-      if (stashBtn) {
-        const href = stashBtn.getAttribute('href') || 'stash-trial.html';
-        if (href.endsWith('.html')) {
-          e.preventDefault();
-          e.stopPropagation();
-          navigate(href);
-          return;
-        }
       }
 
       // Handle studio back button explicitly
