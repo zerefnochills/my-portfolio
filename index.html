@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Deepak Pandey, tech student and founder of Synapse Calyx</title>
-  <meta name="description" content="Deepak Pandey is a tech student and the founder of Synapse Calyx. Take his 3D pocket computer apart to see his projects, skills and journey.">
-  <meta name="theme-color" content="#15181c">
+  <meta name="description" content="Deepak Pandey is a tech student and the founder of Synapse Calyx. A playable portfolio: throw the letters, draw on the posters, ride the lift.">
+  <meta name="theme-color" content="#ffb20f">
   <meta property="og:title" content="Deepak Pandey, tech student and founder of Synapse Calyx">
-  <meta property="og:description" content="Take this pocket computer apart to see my projects, skills and journey.">
+  <meta property="og:description" content="A playable portfolio: throw the letters, draw on the posters, ride the lift.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zerefnochills.vercel.app/">
   <meta property="og:image" content="https://zerefnochills.vercel.app/images/og-preview.jpg">
@@ -23,7 +23,6 @@
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/page-transition.css">
   <script>
-    document.documentElement.classList.add('js');
     try { if (sessionStorage.getItem('page_transition_state')) document.documentElement.classList.add('page-is-transitioning'); } catch (e) { }
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
@@ -32,199 +31,165 @@
 <body>
   <div class="page-curtain-transition" id="pageCurtainTransition" aria-hidden="true"></div>
   <a class="skip" href="#work">Skip to projects</a>
-
-  <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="Deepak Pandey, back to top">Deepak Pandey</a>
-    <nav aria-label="Main">
-      <a href="#work" data-sec="work">Work</a>
-      <a href="#skills" data-sec="skills">Skills</a>
-      <a href="#journey" data-sec="journey">Journey</a>
-      <a href="#play" data-sec="play">Play</a>
-      <a href="#contact" data-sec="contact">Contact</a>
-    </nav>
-  </header>
-
-  <div class="room" aria-hidden="true"></div>
-  <!-- The 3D computer lives in this one canvas, above the coloured sheets and below the text -->
   <canvas id="three" aria-hidden="true"></canvas>
-  <div class="signal" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="callouts" id="callouts">
-    <a class="callout" href="#work" data-part="screen" data-at="-1.6,2.4,0.3" data-dx="-70" data-dy="-96"><i></i>Screen: my projects</a>
-    <a class="callout" href="#skills" data-part="keys" data-at="-1.2,-2.2,0.4" data-dx="-60" data-dy="92"><i></i>Keys: my skills</a>
-    <a class="callout" href="#journey" data-part="board" data-at="1.4,-2.3,0" data-dx="30" data-dy="106"><i></i>Board: my journey</a>
-    <a class="callout" href="#contact" data-part="back" data-at="2.2,3.9,0.1" data-dx="-84" data-dy="-34"><i></i>Antenna: contact</a>
-  </div>
-  <div class="pad" id="pad" aria-hidden="true"></div>
 
   <main>
     <section class="hero" id="top">
-      <h1 aria-label="Deepak Pandey"><span aria-hidden="true" data-line>Deepak</span><span aria-hidden="true" data-line>Pandey</span></h1>
-      <div class="hero-foot copy">
+      <div class="host" id="nameHost"></div>
+      <div class="hero-copy">
         <p class="lead">Tech student and founder of Synapse&nbsp;Calyx. I build websites and apps, and I care about how they feel to use.</p>
-        <p class="row"><a class="key hot" href="#about">Take it apart</a><a class="key" href="#play">Play with it</a></p>
+        <p class="row"><a class="btn dark" href="#work">See my work</a><button type="button" class="btn" id="rebuild">Shake it</button></p>
       </div>
-      <div class="hero-mark" data-pose="hero"></div>
+      <h1><span>Deepak</span> <span>Pandey</span></h1>
     </section>
 
-    <section class="sheet about" id="about">
-      <article class="copy step" data-pose="about" data-mood="wow">
-        <h2>What's inside</h2>
-        <p class="lead">I'm Deepak. Most of my work starts as a sketch in a notebook.</p>
-        <p>I founded <strong>Synapse Calyx</strong>, a small studio that builds websites and apps for clients. I also run hackathons and workshops with <strong>Cluster Community</strong> at Galgotias University, and before that I was Tech Lead at <strong>Ralph Co.</strong></p>
-        <div class="about-row">
-          <figure class="id-card" id="idCard"><img src="images/deepak-wanted.jpg" width="960" height="1024" alt="Portrait of Deepak Pandey"></figure>
-          <ul class="facts"><li><b>3+ years</b> of experience</li><li><b>10+</b> projects</li><li><b>2</b> products shipped</li><li>Open to <b>internships</b> and collaborations</li></ul>
+    <section class="work" id="work" aria-label="Work">
+      <div class="pin">
+        <article class="poster inkflow" id="p-inkflow" data-art="inkflow">
+          <canvas aria-hidden="true"></canvas>
+          <div class="poster-copy">
+            <h3>InkFlow</h3>
+            <p class="lead">A notes app where you can type and sketch by hand on the same page. It works offline and keeps everything private on your device.</p>
+            <ul><li>Handwriting that looks like real ink</li><li>Syncs when you're back online</li><li>Exports any note as a PDF</li></ul>
+            <p class="with">Made with React, TypeScript, Node.js, SQLite, Canvas API, PWA.</p>
+            <p class="row"><a class="btn dark" data-link="" target="_blank" rel="noopener" hidden>Open the live demo</a><a class="btn" data-link="" target="_blank" rel="noopener" hidden>Read the source</a></p>
+          </div>
+          <p class="try">Draw on the poster.</p>
+        </article>
+        <article class="poster voyagemap" id="p-voyagemap" data-art="voyagemap">
+          <canvas aria-hidden="true"></canvas>
+          <div class="poster-copy">
+            <h3>VoyageMap</h3>
+            <p class="lead">An interactive map that draws journeys as hand-drawn trails, so you can follow a story or a trip stop by stop.</p>
+            <ul><li>Hand-drawn islands and coastlines</li><li>A timeline you can play both ways</li><li>Smooth with thousands of points</li></ul>
+            <p class="with">Made with TypeScript, SVG animations, Canvas API, CSS Grid, GeoJSON.</p>
+            <p class="row"><a class="btn dark" data-link="" target="_blank" rel="noopener" hidden>Open the live demo</a><a class="btn" data-link="" target="_blank" rel="noopener" hidden>Read the source</a></p>
+          </div>
+          <p class="try">Tap the water to add a stop.</p>
+        </article>
+        <article class="poster paperpulse" id="p-paperpulse" data-art="paperpulse">
+          <canvas aria-hidden="true"></canvas>
+          <div class="poster-copy">
+            <h3>PaperPulse</h3>
+            <p class="lead">A shared whiteboard where several people can draw together live, and nothing gets lost if someone's internet drops.</p>
+            <ul><li>Everyone sees every line instantly</li><li>Edits at the same moment are both kept</li><li>An endless canvas without slowdowns</li></ul>
+            <p class="with">Made with WebSockets, Go, Redis, Yjs / CRDT, Canvas physics.</p>
+            <p class="row"><a class="btn dark" data-link="" target="_blank" rel="noopener" hidden>Open the live demo</a><a class="btn" data-link="" target="_blank" rel="noopener" hidden>Read the source</a></p>
+          </div>
+          <p class="try">Move in and join them.</p>
+        </article>
+        <article class="poster shikisynth" id="p-shikisynth" data-art="shikisynth">
+          <canvas aria-hidden="true"></canvas>
+          <div class="poster-copy">
+            <h3>ShikiSynth</h3>
+            <p class="lead">A drawing toy that turns your pen strokes into music: faster, bigger or curvier strokes change the sound.</p>
+            <ul><li>Speed and direction become notes</li><li>Curves make the sound softer or brighter</li><li>Runs in any browser, nothing to install</li></ul>
+            <p class="with">Made with Web Audio API, Vanilla JavaScript, Custom oscillators, Canvas.</p>
+            <p class="row"><a class="btn dark" data-link="" target="_blank" rel="noopener" hidden>Open the live demo</a><a class="btn" data-link="" target="_blank" rel="noopener" hidden>Read the source</a></p>
+          </div>
+          <p class="try">Run along the bars.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-copy">
+        <h2>Hi, I'm Deepak</h2>
+        <p class="lead">Most of my work starts as a sketch in a notebook.</p>
+        <p>I founded Synapse Calyx, a small studio that builds websites and apps for clients. I also run hackathons and workshops with Cluster Community at Galgotias University, and before that I was Tech Lead at Ralph Co.</p>
+        <p>I like clear design, fast pages and the small details that make a product feel finished.</p>
+      </div>
+      <figure class="me" id="me"><img src="images/deepak-wanted.jpg" width="960" height="1024" alt="Portrait of Deepak Pandey"></figure>
+      <ul class="nums"><li><b>3+</b> years of experience</li><li><b>10+</b> projects</li><li><b>2</b> products shipped</li></ul>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="host" id="blockHost"></div>
+      <p class="big-name" id="bigName" aria-hidden="true"></p>
+      <div class="skills-copy">
+        <h2>My toolbox</h2>
+        <div class="row" role="group" aria-label="Choose a group of skills"><button type="button" class="btn" data-group="0">Languages</button><button type="button" class="btn" data-group="1">Frontend</button><button type="button" class="btn" data-group="2">Backend</button><button type="button" class="btn" data-group="3">Tools</button><button type="button" class="btn" data-group="4">Cloud</button><button type="button" class="btn" data-group="5">AI and hardware</button></div>
+        <div class="lists">
+        <div data-list="0"><h3>Core languages and foundations</h3><ul><li data-skill="JavaScript">JavaScript</li><li data-skill="TypeScript">TypeScript</li><li data-skill="Python">Python</li><li data-skill="Java">Java</li><li data-skill="PHP">PHP</li><li data-skill="HTML5">HTML5</li><li data-skill="CSS3">CSS3</li><li data-skill="Bash / Shell">Bash / Shell</li><li data-skill="Markdown">Markdown</li><li data-skill="LaTeX">LaTeX</li></ul></div>
+        <div data-list="1" hidden><h3>Frontend and UI engineering</h3><ul><li data-skill="React">React</li><li data-skill="Next.js">Next.js</li><li data-skill="Redux">Redux</li><li data-skill="Flutter">Flutter</li><li data-skill="Tailwind CSS">Tailwind CSS</li><li data-skill="Sass / SCSS">Sass / SCSS</li><li data-skill="Three.js">Three.js</li><li data-skill="Vite">Vite</li><li data-skill="Figma">Figma</li></ul></div>
+        <div data-list="2" hidden><h3>Backend, APIs and databases</h3><ul><li data-skill="Node.js">Node.js</li><li data-skill="Express">Express</li><li data-skill="FastAPI">FastAPI</li><li data-skill="Prisma">Prisma</li><li data-skill="PostgreSQL">PostgreSQL</li><li data-skill="MySQL">MySQL</li><li data-skill="MongoDB">MongoDB</li><li data-skill="SQLite">SQLite</li><li data-skill="Redis">Redis</li><li data-skill="Supabase">Supabase</li><li data-skill="Nginx">Nginx</li></ul></div>
+        <div data-list="3" hidden><h3>Tools, IDEs and platforms</h3><ul><li data-skill="Git">Git</li><li data-skill="GitHub">GitHub</li><li data-skill="VS Code">VS Code</li><li data-skill="Postman">Postman</li><li data-skill="Ubuntu">Ubuntu</li><li data-skill="Debian">Debian</li><li data-skill="Blender 3D">Blender 3D</li><li data-skill="Unity">Unity</li><li data-skill="Photoshop">Photoshop</li><li data-skill="Premiere Pro">Premiere Pro</li><li data-skill="After Effects">After Effects</li></ul></div>
+        <div data-list="4" hidden><h3>Cloud, DevOps and CI/CD</h3><ul><li data-skill="Docker">Docker</li><li data-skill="AWS">AWS</li><li data-skill="Google Cloud">Google Cloud</li><li data-skill="Vercel">Vercel</li><li data-skill="Firebase">Firebase</li><li data-skill="GitHub Actions">GitHub Actions</li><li data-skill="npm">npm</li><li data-skill="Linux">Linux</li></ul></div>
+        <div data-list="5" hidden><h3>AI, hardware and embedded</h3><ul><li data-skill="PyTorch">PyTorch</li><li data-skill="Arduino">Arduino</li><li data-skill="Raspberry Pi">Raspberry Pi</li></ul></div>
         </div>
-      </article>
+      </div>
     </section>
 
-    <section class="sheet work" id="work">
-      <div class="copy intro"><h2>Things I've made</h2></div>
-      <article class="copy step tall" id="p-inkflow" data-pose="work-0" data-screen="inkflow">
-        <h3>InkFlow Journal</h3>
-        <p class="lead">A notes app where you can type and sketch by hand on the same page. It works offline and keeps everything private on your device.</p>
-        <ul class="dots"><li>Handwriting and sketches look smooth and natural, like real ink.</li><li>Works without internet and syncs when you're back online.</li><li>Export any note as a clean PDF.</li></ul>
-        <p class="tags">React, TypeScript, Node.js, SQLite, Canvas API, PWA</p>
-        <p class="try">Write on the screen with your cursor.</p>
-        <p class="row"><a class="key hot" data-link="" target="_blank" rel="noopener" hidden>Open the live demo</a><a class="key" data-link="" target="_blank" rel="noopener" hidden>Read the source</a></p>
-      </article>
-      <article class="copy step tall" id="p-voyagemap" data-pose="work-1" data-screen="voyagemap">
-        <h3>VoyageMap Explorer</h3>
-        <p class="lead">An interactive map that draws journeys as hand-drawn trails, so you can follow a story or a trip stop by stop.</p>
-        <ul class="dots"><li>Generates hand-drawn style islands and coastlines.</li><li>A timeline slider plays the journey forward and backward.</li><li>Stays smooth even with thousands of points on screen.</li></ul>
-        <p class="tags">TypeScript, SVG animations, Canvas API, CSS Grid, GeoJSON</p>
-        <p class="try">Click the screen to add a stop to the trip.</p>
-        <p class="row"><a class="key hot" data-link="" target="_blank" rel="noopener" hidden>Open the live demo</a><a class="key" data-link="" target="_blank" rel="noopener" hidden>Read the source</a></p>
-      </article>
-      <article class="copy step tall" id="p-paperpulse" data-pose="work-2" data-screen="paperpulse">
-        <h3>PaperPulse Sync</h3>
-        <p class="lead">A shared whiteboard where several people can draw together live, and nothing gets lost if someone's internet drops.</p>
-        <ul class="dots"><li>Everyone sees each other's drawing instantly.</li><li>When two people edit at the same moment, both changes are kept.</li><li>Zoom and move around an endless canvas without slowdowns.</li></ul>
-        <p class="tags">WebSockets, Go, Redis, Yjs / CRDT, Canvas physics</p>
-        <p class="try">Move onto the screen to join the drawing.</p>
-        <p class="row"><a class="key hot" data-link="" target="_blank" rel="noopener" hidden>Open the live demo</a><a class="key" data-link="" target="_blank" rel="noopener" hidden>Read the source</a></p>
-      </article>
-      <article class="copy step tall" id="p-shikisynth" data-pose="work-3" data-screen="shikisynth">
-        <h3>ShikiSynth Audio</h3>
-        <p class="lead">A drawing toy that turns your pen strokes into music: faster, bigger or curvier strokes change the sound.</p>
-        <ul class="dots"><li>Turns the speed and direction of your drawing into notes.</li><li>Curved strokes make the sound softer or brighter.</li><li>Runs in any browser with nothing to install.</li></ul>
-        <p class="tags">Web Audio API, Vanilla JavaScript, Custom oscillators, Canvas</p>
-        <p class="try">Move across the screen to bend the wave.</p>
-        <p class="row"><a class="key hot" data-link="" target="_blank" rel="noopener" hidden>Open the live demo</a><a class="key" data-link="" target="_blank" rel="noopener" hidden>Read the source</a></p>
-      </article>
-    </section>
-
-    <section class="sheet skills" id="skills">
-      <article class="copy step" data-pose="skills" data-screen="skill" data-group="-2">
-        <h2>What I use</h2>
-        <p class="lead">Every key is a tool I work with. Hover one to see its name.</p>
-        <p class="hint">Or press a letter on your own keyboard, and the matching keys jump.</p>
-      </article>
-      <article class="copy step" data-pose="skills" data-screen="skill" data-group="0">
-        <h3>Core languages and foundations</h3>
-        <ul class="chips"><li data-skill="JavaScript">JavaScript</li><li data-skill="TypeScript">TypeScript</li><li data-skill="Python">Python</li><li data-skill="Java">Java</li><li data-skill="PHP">PHP</li><li data-skill="HTML5">HTML5</li><li data-skill="CSS3">CSS3</li><li data-skill="Bash / Shell">Bash / Shell</li><li data-skill="Markdown">Markdown</li><li data-skill="LaTeX">LaTeX</li></ul>
-      </article>
-      <article class="copy step" data-pose="skills" data-screen="skill" data-group="1">
-        <h3>Frontend and UI engineering</h3>
-        <ul class="chips"><li data-skill="React">React</li><li data-skill="Next.js">Next.js</li><li data-skill="Redux">Redux</li><li data-skill="Flutter">Flutter</li><li data-skill="Tailwind CSS">Tailwind CSS</li><li data-skill="Sass / SCSS">Sass / SCSS</li><li data-skill="Three.js">Three.js</li><li data-skill="Vite">Vite</li><li data-skill="Figma">Figma</li></ul>
-      </article>
-      <article class="copy step" data-pose="skills" data-screen="skill" data-group="2">
-        <h3>Backend, APIs and databases</h3>
-        <ul class="chips"><li data-skill="Node.js">Node.js</li><li data-skill="Express">Express</li><li data-skill="FastAPI">FastAPI</li><li data-skill="Prisma">Prisma</li><li data-skill="PostgreSQL">PostgreSQL</li><li data-skill="MySQL">MySQL</li><li data-skill="MongoDB">MongoDB</li><li data-skill="SQLite">SQLite</li><li data-skill="Redis">Redis</li><li data-skill="Supabase">Supabase</li><li data-skill="Nginx">Nginx</li></ul>
-      </article>
-      <article class="copy step" data-pose="skills" data-screen="skill" data-group="3">
-        <h3>Tools, IDEs and platforms</h3>
-        <ul class="chips"><li data-skill="Git">Git</li><li data-skill="GitHub">GitHub</li><li data-skill="VS Code">VS Code</li><li data-skill="Postman">Postman</li><li data-skill="Ubuntu">Ubuntu</li><li data-skill="Debian">Debian</li><li data-skill="Blender 3D">Blender 3D</li><li data-skill="Unity">Unity</li><li data-skill="Photoshop">Photoshop</li><li data-skill="Premiere Pro">Premiere Pro</li><li data-skill="After Effects">After Effects</li></ul>
-      </article>
-      <article class="copy step" data-pose="skills" data-screen="skill" data-group="4">
-        <h3>Cloud, DevOps and CI/CD</h3>
-        <ul class="chips"><li data-skill="Docker">Docker</li><li data-skill="AWS">AWS</li><li data-skill="Google Cloud">Google Cloud</li><li data-skill="Vercel">Vercel</li><li data-skill="Firebase">Firebase</li><li data-skill="GitHub Actions">GitHub Actions</li><li data-skill="npm">npm</li><li data-skill="Linux">Linux</li></ul>
-      </article>
-      <article class="copy step" data-pose="skills" data-screen="skill" data-group="5">
-        <h3>AI, hardware and embedded</h3>
-        <ul class="chips"><li data-skill="PyTorch">PyTorch</li><li data-skill="Arduino">Arduino</li><li data-skill="Raspberry Pi">Raspberry Pi</li></ul>
-      </article>
-    </section>
-
-    <section class="sheet journey" id="journey">
-      <div class="copy intro"><h2>My journey</h2><p class="lead">Follow the light from chip to chip.</p></div>
-      <article class="copy step" id="job-ralph" data-pose="job-0">
-        <p class="years">2024 to 2025</p>
-        <h3>Tech Lead</h3>
-        <p class="lead">Ralph Co.</p>
-        <p>Ran engineering sprints, set code-review and test standards, and mentored full-stack engineers to ship production releases on time.</p>
-        <ul class="dots"><li>Directed agile sprints with 100% on-time milestone delivery.</li><li>Architected modular full-stack web apps with high test coverage and zero-downtime CI/CD.</li><li>Mentored junior and mid-level engineers on clean architecture, React and Node APIs.</li></ul>
-      </article>
-      <article class="copy step" id="job-cluster" data-pose="job-1">
-        <p class="years">2025 to now</p>
-        <h3>Event Organiser</h3>
-        <p class="lead">Cluster Community, Galgotias University</p>
-        <p>Hackathons, workshops and codefests for student builders.</p>
-        <ul class="dots"><li>Ran university-wide hackathons and build sprints with hundreds of student developers.</li><li>Led hands-on workshops on modern web tooling, Git and open source.</li><li>Connected student builders with tech mentors and opportunities.</li></ul>
-      </article>
-      <article class="copy step" id="job-synapse" data-pose="job-2">
-        <p class="years">2025 to 2026</p>
-        <h3>Founder and Principal</h3>
-        <p class="lead">Synapse Calyx</p>
-        <p>A studio shipping bespoke web platforms, client architectures and digital products.</p>
-        <ul class="dots"><li>Builds and launches full-stack platforms engineered for speed and uptime.</li><li>Partners with founders to turn rough ideas into products that convert.</li><li>Hand-crafted CSS, tactile micro-interactions and zero-bloat code.</li></ul>
-      </article>
-      <article class="copy step" id="job-next" data-pose="job-3">
-        <p class="years">2026 onwards</p>
-        <h3>What comes next</h3>
-        <p class="lead">AI agents and global ventures</p>
-        <p>Growing Synapse Calyx into an international studio, building autonomous agent systems and open-source tools.</p>
-        <ul class="dots"><li>Autonomous agent workflows and edge-native AI applications.</li><li>Global engineering partnerships and venture incubation.</li><li>Hand-crafted developer tools with tactile feedback.</li></ul>
-      </article>
-    </section>
-
-    <section class="sheet play" id="play">
-      <article class="copy step" data-pose="play" data-screen="play">
-        <h2>Have some fun</h2>
-        <p class="lead">The screen is yours. Pick something to do.</p>
-        <div class="row tabs" role="group" aria-label="Choose an activity"><button type="button" class="key" data-play="doodle">Doodle</button><button type="button" class="key" data-play="bugs">Squash bugs</button><button type="button" class="key" data-play="beats">Make a beat</button></div>
-        <div class="tools" data-tools="doodle">
-          <div class="swatches" id="swatches" role="group" aria-label="Pen colour"></div>
-          <label class="slider">Pen size<input type="range" id="penSize" min="2" max="40" value="6"></label>
-          <p class="row"><button type="button" class="key small" id="dUndo">Undo</button><button type="button" class="key small" id="dClear">Clear</button><button type="button" class="key small hot" id="dSave">Save picture</button></p>
-          <p>Want more brushes and stamps? <a href="doodle.html" id="sketchbookRibbonBtn">Open the full Doodle Studio</a></p>
+    <section class="journey" id="journey" aria-label="Journey">
+      <div class="pin">
+        <div class="sky" aria-hidden="true"></div>
+        <div class="tower" id="tower">
+          <article class="floor ralph" id="job-ralph" data-floor="0">
+            <div class="floor-copy"><p class="years">2024 to 2025</p><h3>Tech Lead</h3><p class="lead">Ralph Co.</p><p>Ran engineering sprints, set code-review and test standards, and mentored full-stack engineers to ship on time.</p><ul><li>100% on-time milestone delivery</li><li>Modular web apps, high test coverage, zero-downtime CI/CD</li><li>Mentored engineers on React, Node and clean architecture</li></ul></div>
+            <div class="floor-art"><svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="215" y="66" width="460" height="230" fill="#fff6e3"/><path d="M365 66v230M525 66v230" stroke="#17120d" stroke-width="6"/><g class="wob"><rect x="250" y="110" width="58" height="58" fill="#ffb20f" transform="rotate(-4 279 139)"/><rect x="330" y="100" width="58" height="58" fill="#ff93c4" transform="rotate(3 359 129)"/><rect x="410" y="116" width="58" height="58" fill="#ffb20f" transform="rotate(-2 439 145)"/><rect x="250" y="190" width="58" height="58" fill="#f0431f" transform="rotate(5 279 219)"/><rect x="410" y="196" width="58" height="58" fill="#ff93c4" transform="rotate(-5 439 225)"/><rect x="500" y="104" width="58" height="58" fill="#17a27c" transform="rotate(2 529 133)"/><rect x="500" y="186" width="58" height="58" fill="#ffb20f" transform="rotate(6 529 215)"/><rect x="580" y="112" width="58" height="58" fill="#f0431f" transform="rotate(-3 609 141)"/></g>
+<rect x="70" y="440" width="680" height="26" fill="#17120d"/><path d="M110 466v174M710 466v174" stroke="#17120d" stroke-width="22"/>
+<g data-poke class="mon"><rect x="150" y="316" width="190" height="112" fill="#17120d"/><rect x="162" y="328" width="166" height="88" fill="#17a27c"/><path d="M178 350h70M178 370h110M178 390h46" stroke="#fff6e3" stroke-width="9"/><path d="M235 428h20v14h-20z" fill="#17120d"/></g>
+<g data-poke class="mon"><rect x="390" y="316" width="190" height="112" fill="#17120d"/><rect x="402" y="328" width="166" height="88" fill="#ff93c4"/><path d="M420 402v-26h24v26zM456 402v-46h24v46zM492 402v-34h24v34zM528 402v-60h24v60z" fill="#17120d"/><path d="M475 428h20v14h-20z" fill="#17120d"/></g>
+<path d="M640 388h58v36a16 16 0 0 1-16 16h-26a16 16 0 0 1-16-16z" fill="#f0431f"/><path d="M698 396h16v24h-16" fill="none" stroke="#f0431f" stroke-width="9"/><g class="steam" stroke="#fff6e3" stroke-width="8" fill="none" stroke-linecap="round"><path d="M656 374c-10-14 10-20 0-36M682 374c-10-14 10-20 0-36"/></g></svg></div>
+          </article>
+          <article class="floor cluster" id="job-cluster" data-floor="1">
+            <div class="floor-copy"><p class="years">2025 to now</p><h3>Event Organiser</h3><p class="lead">Cluster Community, Galgotias University</p><p>Hackathons, workshops and codefests for student builders.</p><ul><li>Hackathons with hundreds of student developers</li><li>Workshops on modern web tooling, Git and open source</li><li>Connected builders with mentors and opportunities</li></ul></div>
+            <div class="floor-art"><svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M0 60Q400 30 800 60" stroke="#17120d" stroke-width="6" fill="none"/><path d="M40 57.5l50 0-25 48z" fill="#f0431f"/><path d="M102 60.5l50 0-25 48z" fill="#ffb20f"/><path d="M164 63.5l50 0-25 48z" fill="#17a27c"/><path d="M226 66.5l50 0-25 48z" fill="#fff6e3"/><path d="M288 69.5l50 0-25 48z" fill="#f0431f"/><path d="M350 72.5l50 0-25 48z" fill="#ffb20f"/><path d="M412 72.5l50 0-25 48z" fill="#17a27c"/><path d="M474 69.5l50 0-25 48z" fill="#fff6e3"/><path d="M536 66.5l50 0-25 48z" fill="#f0431f"/><path d="M598 63.5l50 0-25 48z" fill="#ffb20f"/><path d="M660 60.5l50 0-25 48z" fill="#17a27c"/><path d="M722 57.5l50 0-25 48z" fill="#fff6e3"/><rect x="250" y="130" width="300" height="100" fill="#17120d"/><text x="400" y="196" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="52" style="font-stretch:125%" fill="#ffb20f" class="clock">36:00</text><g data-poke class="seat" transform="translate(130 300) scale(1)"><path d="M-46 78c0-44 18-62 46-62s46 18 46 62z" fill="#ffb20f"/><circle cy="-10" r="28" fill="#8a5230"/><path d="M-30-14a30 30 0 0 1 60 0c-10-8-22-10-30-10s-20 2-30 10z" fill="#17120d"/><path d="M-58 78h116l10 14H-68z" fill="#17120d"/><path d="M-42 30h84v48h-84z" fill="#2b2118"/><circle cy="54" r="7" fill="#ffb20f" class="lamp"/></g><g data-poke class="seat" transform="translate(310 300) scale(1)"><path d="M-46 78c0-44 18-62 46-62s46 18 46 62z" fill="#fff6e3"/><circle cy="-10" r="28" fill="#c98a5a"/><path d="M-30-14a30 30 0 0 1 60 0c-10-8-22-10-30-10s-20 2-30 10z" fill="#17120d"/><path d="M-58 78h116l10 14H-68z" fill="#17120d"/><path d="M-42 30h84v48h-84z" fill="#2b2118"/><circle cy="54" r="7" fill="#ffb20f" class="lamp"/></g><g data-poke class="seat" transform="translate(490 300) scale(1)"><path d="M-46 78c0-44 18-62 46-62s46 18 46 62z" fill="#17a27c"/><circle cy="-10" r="28" fill="#a5673f"/><path d="M-30-14a30 30 0 0 1 60 0c-10-8-22-10-30-10s-20 2-30 10z" fill="#17120d"/><path d="M-58 78h116l10 14H-68z" fill="#17120d"/><path d="M-42 30h84v48h-84z" fill="#2b2118"/><circle cy="54" r="7" fill="#ffb20f" class="lamp"/></g><g data-poke class="seat" transform="translate(670 300) scale(1)"><path d="M-46 78c0-44 18-62 46-62s46 18 46 62z" fill="#ff93c4"/><circle cy="-10" r="28" fill="#6e3f26"/><path d="M-30-14a30 30 0 0 1 60 0c-10-8-22-10-30-10s-20 2-30 10z" fill="#17120d"/><path d="M-58 78h116l10 14H-68z" fill="#17120d"/><path d="M-42 30h84v48h-84z" fill="#2b2118"/><circle cy="54" r="7" fill="#ffb20f" class="lamp"/></g><g data-poke class="seat" transform="translate(60 470) scale(1.2)"><path d="M-46 78c0-44 18-62 46-62s46 18 46 62z" fill="#f0431f"/><circle cy="-10" r="28" fill="#a5673f"/><path d="M-30-14a30 30 0 0 1 60 0c-10-8-22-10-30-10s-20 2-30 10z" fill="#17120d"/><path d="M-58 78h116l10 14H-68z" fill="#17120d"/><path d="M-42 30h84v48h-84z" fill="#2b2118"/><circle cy="54" r="7" fill="#ffb20f" class="lamp"/></g><g data-poke class="seat" transform="translate(230 470) scale(1.2)"><path d="M-46 78c0-44 18-62 46-62s46 18 46 62z" fill="#17a27c"/><circle cy="-10" r="28" fill="#6e3f26"/><path d="M-30-14a30 30 0 0 1 60 0c-10-8-22-10-30-10s-20 2-30 10z" fill="#17120d"/><path d="M-58 78h116l10 14H-68z" fill="#17120d"/><path d="M-42 30h84v48h-84z" fill="#2b2118"/><circle cy="54" r="7" fill="#ffb20f" class="lamp"/></g><g data-poke class="seat" transform="translate(400 470) scale(1.2)"><path d="M-46 78c0-44 18-62 46-62s46 18 46 62z" fill="#ffb20f"/><circle cy="-10" r="28" fill="#c98a5a"/><path d="M-30-14a30 30 0 0 1 60 0c-10-8-22-10-30-10s-20 2-30 10z" fill="#17120d"/><path d="M-58 78h116l10 14H-68z" fill="#17120d"/><path d="M-42 30h84v48h-84z" fill="#2b2118"/><circle cy="54" r="7" fill="#ffb20f" class="lamp"/></g><g data-poke class="seat" transform="translate(570 470) scale(1.2)"><path d="M-46 78c0-44 18-62 46-62s46 18 46 62z" fill="#fff6e3"/><circle cy="-10" r="28" fill="#8a5230"/><path d="M-30-14a30 30 0 0 1 60 0c-10-8-22-10-30-10s-20 2-30 10z" fill="#17120d"/><path d="M-58 78h116l10 14H-68z" fill="#17120d"/><path d="M-42 30h84v48h-84z" fill="#2b2118"/><circle cy="54" r="7" fill="#ffb20f" class="lamp"/></g><g data-poke class="seat" transform="translate(740 470) scale(1.2)"><path d="M-46 78c0-44 18-62 46-62s46 18 46 62z" fill="#f0431f"/><circle cy="-10" r="28" fill="#c98a5a"/><path d="M-30-14a30 30 0 0 1 60 0c-10-8-22-10-30-10s-20 2-30 10z" fill="#17120d"/><path d="M-58 78h116l10 14H-68z" fill="#17120d"/><path d="M-42 30h84v48h-84z" fill="#2b2118"/><circle cy="54" r="7" fill="#ffb20f" class="lamp"/></g><rect y="582" width="800" height="58" fill="#17120d"/></svg></div>
+          </article>
+          <article class="floor synapse" id="job-synapse" data-floor="2">
+            <div class="floor-copy"><p class="years">2025 to 2026</p><h3>Founder</h3><p class="lead">Synapse Calyx</p><p>A studio shipping bespoke web platforms, client architectures and digital products.</p><ul><li>Full-stack platforms built for speed and uptime</li><li>Turns rough ideas into products that convert</li><li>Hand-crafted CSS and zero-bloat code</li></ul></div>
+            <div class="floor-art"><svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="420" cy="250" r="215" fill="#ffc95a"/><path d="M420 560C420 470 400 420 420 330" stroke="#0a6b50" stroke-width="22" fill="none"/><g data-poke class="bloom" transform="translate(420 330)"><ellipse cx="0" cy="-74" rx="34" ry="78" fill="#0a6b50" transform="rotate(-100)"/><ellipse cx="0" cy="-74" rx="34" ry="78" fill="#17a27c" transform="rotate(-60)"/><ellipse cx="0" cy="-74" rx="34" ry="78" fill="#0a6b50" transform="rotate(100)"/><ellipse cx="0" cy="-74" rx="34" ry="78" fill="#17a27c" transform="rotate(60)"/><ellipse cx="0" cy="-96" rx="36" ry="92" fill="#f0431f" transform="rotate(-44)" class="pet" style="--a:-44deg"/><ellipse cx="0" cy="-96" rx="36" ry="92" fill="#f0431f" transform="rotate(44)" class="pet" style="--a:44deg"/><ellipse cx="0" cy="-96" rx="36" ry="92" fill="#ff93c4" transform="rotate(-22)" class="pet" style="--a:-22deg"/><ellipse cx="0" cy="-96" rx="36" ry="92" fill="#ff93c4" transform="rotate(22)" class="pet" style="--a:22deg"/><ellipse cx="0" cy="-96" rx="36" ry="92" fill="#ffb20f" transform="rotate(0)" class="pet" style="--a:0deg"/></g><path d="M330 520h180l-24 110H354z" fill="#17120d"/><rect x="316" y="500" width="208" height="34" fill="#17120d"/>
+<g data-poke class="lampy"><path d="M640 630V330l-90-70" stroke="#17120d" stroke-width="16" fill="none"/><path d="M590 236l-70-10-22 84 78 24z" fill="#f0431f"/><path class="beam" d="M498 310l78 24-60 300H300z" fill="#fff6e3" opacity=".55"/><rect x="580" y="616" width="130" height="24" fill="#17120d"/></g>
+<g transform="translate(90 330)"><rect width="190" height="140" fill="#fff6e3" transform="rotate(-5)"/><path d="M26 96c26-70 50 20 76-30s40-20 58-36" stroke="#f0431f" stroke-width="12" fill="none" stroke-linecap="round" transform="rotate(-5)"/></g></svg></div>
+          </article>
+          <article class="floor next" id="job-next" data-floor="3">
+            <div class="floor-copy"><p class="years">2026 onwards</p><h3>What comes next</h3><p class="lead">AI agents and global ventures</p><p>Growing Synapse Calyx into an international studio, building autonomous agent systems and open-source tools.</p><ul><li>Agent workflows and AI apps at the edge</li><li>Global engineering partnerships</li><li>Developer tools that feel good to use</li></ul></div>
+            <div class="floor-art"><svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="sunrise"><circle cx="400" cy="440" r="250" fill="#ffc95a"/><circle cx="400" cy="440" r="180" fill="#ffb20f"/><circle cx="400" cy="440" r="112" fill="#fff6e3"/></g><path d="M0 640V520h90V640z" fill="#17120d"/><path d="M80 640V470h70V640z" fill="#17120d"/><path d="M160 640V540h110V640z" fill="#17120d"/><path d="M560 640V500h80V640z" fill="#17120d"/><path d="M640 640V440h70V640z" fill="#17120d"/><path d="M700 640V530h100V640z" fill="#17120d"/><rect x="20" y="540" width="12" height="16" fill="#ffb20f"/><rect x="48" y="560" width="12" height="16" fill="#ffb20f"/><rect x="98" y="500" width="12" height="16" fill="#ffb20f"/><rect x="122" y="530" width="12" height="16" fill="#ffb20f"/><rect x="98" y="560" width="12" height="16" fill="#ffb20f"/><rect x="190" y="560" width="12" height="16" fill="#ffb20f"/><rect x="230" y="580" width="12" height="16" fill="#ffb20f"/><rect x="580" y="530" width="12" height="16" fill="#ffb20f"/><rect x="608" y="560" width="12" height="16" fill="#ffb20f"/><rect x="656" y="470" width="12" height="16" fill="#ffb20f"/><rect x="682" y="500" width="12" height="16" fill="#ffb20f"/><rect x="656" y="540" width="12" height="16" fill="#ffb20f"/><rect x="730" y="560" width="12" height="16" fill="#ffb20f"/><rect x="766" y="580" width="12" height="16" fill="#ffb20f"/><rect y="600" width="800" height="40" fill="#17120d"/><g data-poke class="scope"><path d="M330 604l70-150 70 150M400 454v150" stroke="#17120d" stroke-width="16" fill="none"/><g class="tube"><path d="M270 470l220-110 30 58-220 110z" fill="#f0431f"/><path d="M490 354l62-30 40 78-62 30z" fill="#17120d"/><path d="M262 474l-24 12 22 44 24-12z" fill="#17120d"/></g></g></svg></div>
+          </article>
         </div>
-        <div class="tools" data-tools="bugs" hidden><p>Bugs got into the build. Tap as many as you can in 30 seconds.</p><p class="row"><button type="button" class="key hot" id="bugStart">Start</button></p><p id="bugScore" role="status"></p></div>
-        <div class="tools" data-tools="beats" hidden><p>Each row is a sound. Tap squares on the screen to switch them on.</p><p class="row"><button type="button" class="key hot" id="beatPlay">Play</button><button type="button" class="key" id="beatMix">Surprise me</button></p></div>
-      </article>
+        <div class="shaft" aria-hidden="true"><i class="cable"></i><div class="car" id="car"><span class="dial" id="dial">1</span><i class="door l"></i><i class="door r"></i></div></div>
+        <div class="panel" id="panel" role="group" aria-label="Lift buttons"><button type="button" aria-label="Floor 1, Ralph Co.">1</button><button type="button" aria-label="Floor 2, Cluster Community">2</button><button type="button" aria-label="Floor 3, Synapse Calyx">3</button><button type="button" aria-label="Roof, what comes next">R</button></div>
+      </div>
     </section>
 
-    <section class="sheet contact" id="contact">
-      <article class="copy step" data-pose="contact" data-mood="happy">
-        <h2>Say hello</h2>
-        <p class="lead">Have a project, a role or an idea in mind? I usually reply within a couple of days.</p>
-        <p class="mail"><a href="mailto:tech.deepakk@outlook.com" id="emailLink">tech.deepakk@outlook.com</a><button type="button" class="key small" id="copyEmail">Copy</button></p>
-        <form id="contactForm" novalidate>
-          <label>Name<input type="text" id="cName" autocomplete="name" required></label>
-          <label>Email<input type="email" id="cEmail" autocomplete="email" required></label>
-          <label class="wide">Message<textarea id="cMessage" rows="3" required></textarea></label>
-          <div class="wide send"><button class="key hot" type="submit">Write the email</button><p id="formNote" role="status">This opens your email app with the message filled in.</p></div>
-        </form>
-      </article>
-      <footer class="copy foot" id="footer">
-        <nav aria-label="Elsewhere"><a href="https://github.com/zerefnochills" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/deepak-pandey-459080369" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/zerefgotchills" target="_blank" rel="noopener">X</a><a href="https://www.behance.net/zerefwhatever" target="_blank" rel="noopener">Behance</a><a href="doodle.html">Doodle Studio</a><a href="stash-trial.html">Secret trial</a><span id="dispatchSlot"></span></nav>
-        <p>© 2026 Deepak Pandey</p>
-      </footer>
+    <section class="play" id="play">
+      <div class="play-head"><h2>Go on, play</h2><div class="row" role="group" aria-label="Choose an activity"><button type="button" class="btn" data-play="doodle">Doodle</button><button type="button" class="btn" data-play="bugs">Squash bugs</button><button type="button" class="btn" data-play="beats">Make a beat</button></div></div>
+      <canvas id="board" width="960" height="512" role="img" aria-label="Play board"></canvas>
+      <div class="tools" data-tools="doodle"><div class="swatches" id="swatches" role="group" aria-label="Pen colour"></div><label class="slider">Pen size<input type="range" id="penSize" min="4" max="70" value="14"></label><p class="row"><button type="button" class="btn" id="dUndo">Undo</button><button type="button" class="btn" id="dClear">Clear</button><button type="button" class="btn dark" id="dSave">Save picture</button></p><p>Want more brushes? <a href="doodle.html" id="sketchbookRibbonBtn">Open the Doodle Studio</a></p></div>
+      <div class="tools" data-tools="bugs" hidden><button type="button" class="btn dark" id="bugStart">Start</button><p>Bugs got into the build. Tap as many as you can in 30 seconds.</p><p id="bugScore" role="status"></p></div>
+      <div class="tools" data-tools="beats" hidden><button type="button" class="btn dark" id="beatPlay">Play</button><button type="button" class="btn" id="beatMix">Surprise me</button><p>Each row is a sound. Tap squares to switch them on.</p></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="host" id="planeHost"></div>
+      <h2>Say hi</h2>
+      <div class="contact-copy">
+        <p class="lead">Have a project, a role or an idea in mind? I'm open to internships and collaborations, and I usually reply within a couple of days.</p>
+        <p class="mail"><a href="mailto:tech.deepakk@outlook.com" id="emailLink">tech.deepakk@outlook.com</a><button type="button" class="btn" id="copyEmail">Copy</button></p>
+        <ul class="social"><li><a href="https://github.com/zerefnochills" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/deepak-pandey-459080369" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://x.com/zerefgotchills" target="_blank" rel="noopener">X</a></li><li><a href="https://www.behance.net/zerefwhatever" target="_blank" rel="noopener">Behance</a></li></ul>
+      </div>
+      <form id="contactForm" novalidate>
+        <label>Name<input type="text" id="cName" autocomplete="name" required></label>
+        <label>Email<input type="email" id="cEmail" autocomplete="email" required></label>
+        <label>Message<textarea id="cMessage" rows="4" required></textarea></label>
+        <button class="btn dark" type="submit">Write the email</button>
+        <p id="formNote" role="status">This opens your email app with the message filled in.</p>
+      </form>
+      <footer id="footer"><p>© 2026 Deepak Pandey</p><nav aria-label="More"><a href="doodle.html">Doodle Studio</a><a href="stash-trial.html">Secret trial</a><span id="dispatchSlot"></span></nav></footer>
     </section>
   </main>
 
-  <!-- Zeref, the helper -->
+  <header class="nav" id="nav"><nav aria-label="Main"><a href="#work" data-sec="work">Work</a><a href="#skills" data-sec="skills">Skills</a><a href="#journey" data-sec="journey">Journey</a><a href="#play" data-sec="play">Play</a><a href="#contact" data-sec="contact">Contact</a></nav></header>
   <aside class="zeref" id="zeref" aria-label="Zeref, the site helper">
-    <p class="zeref-hint" id="zerefHint" hidden>Looking for something? Ask me.</p>
+    <p class="zeref-hint" id="zerefHint" hidden>Looking for something?</p>
     <div class="zeref-panel" id="zerefPanel" role="dialog" aria-label="Chat with Zeref" inert>
-      <header><strong>Zeref</strong><button type="button" id="zerefClose" aria-label="Close chat">Close</button></header>
+      <header><strong>Zeref</strong><button type="button" id="zerefClose">Close</button></header>
       <div class="zeref-log" id="zerefLog" role="log" aria-live="polite"></div>
       <div class="zeref-next" id="zerefNext"></div>
-      <form id="zerefForm"><input type="text" id="zerefInput" aria-label="Ask Zeref" placeholder="Ask about Deepak" autocomplete="off" maxlength="160"><button type="submit" class="key small hot">Ask</button></form>
+      <form id="zerefForm"><input type="text" id="zerefInput" aria-label="Ask Zeref" placeholder="Ask about Deepak" autocomplete="off" maxlength="160"><button type="submit" class="btn">Ask</button></form>
     </div>
-    <button type="button" class="zeref-btn" id="zerefBtn" aria-expanded="false" aria-controls="zerefPanel" aria-label="Ask Zeref, the site helper"><canvas id="zerefOrb" width="96" height="96"></canvas></button>
+    <button type="button" class="zeref-btn" id="zerefBtn" aria-expanded="false" aria-controls="zerefPanel">Ask Zeref</button>
   </aside>
-
   <script src="js/site.js"></script>
   <script src="js/page-transition.js"></script>
   <script src="js/dispatches.js"></script>

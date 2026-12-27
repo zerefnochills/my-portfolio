@@ -2,34 +2,33 @@
 
 https://zerefnochills.vercel.app
 
-A 3D pocket computer, "Model 01", that comes apart as you scroll. Each part is a section of the site. The model has no 3D file: every surface, key and circuit is built in code with Three.js.
+A bold, flat, playable portfolio. Every section is its own scene.
 
 | Section | What happens |
 | --- | --- |
-| Hero | The computer turns with the pointer. Drag to spin it. Letters in the name widen under the cursor. |
-| What's inside | It separates into layers, with labels that link to each section. |
-| Work | The screen runs a small live demo of each project and reacts to the pointer. |
-| Skills | 52 keys, one per tool. Hover a key, or press a letter on a real keyboard. |
-| Journey | A light runs along the circuit board from job to job. |
-| Play | Draw on the 3D screen, squash bugs, or make a beat. |
-| Contact | It closes again and shows the visitor's message as they type. |
+| Hero | The name is a stack of 3D letters. Grab them, throw them, put them back. |
+| Work | Four full-screen posters, each a small toy. Each wipes in with a different shape. |
+| Skills | 52 blocks in a pile. Choose a group and its blocks line up. |
+| Journey | A lift ride: one floor per role, dawn on the roof. Things in the rooms react to clicks. |
+| Play | Doodle, squash bugs, or make a beat. |
+| Contact | A paper plane follows the cursor and flies off when the form is sent. |
 
-**Zeref** is the helper in the corner. It answers questions about Deepak and moves the page or the computer to match. It is rule based and runs in the browser: no AI service, no key, no cost.
+**Zeref** is the helper at the end of the bottom bar. It is rule based and runs in the browser: no AI service, no key, no cost.
 
 ## Files
 
 ```
-index.html            page content
+index.html            page content and the lift drawings
 css/base.css          font, colours, buttons (shared by every page)
 css/site.css          home page
 src/                  source for the home page script
-  device.js           the 3D model
-  studio.js           lights and reflections
-  screens.js          what the screen shows
+  stage.js            3D scenes: letters, blocks, paper plane
+  posters.js          the four project posters
   play.js             doodle, bug game, beat maker
   bot.js              Zeref
   skills.js           skills and their icons
-  main.js             scrolling, pointer, everything else
+  glyphs.js           letter outlines for the 3D name
+  main.js             scrolling and everything else
 js/site.js            built from src/, do not edit by hand
 js/dispatches.js      the Dispatches feed
 doodle.html           Doodle Studio
@@ -67,4 +66,4 @@ npm test
 
 Tests need Chrome installed. Vercel needs no build step: `js/site.js` is committed.
 
-Skill icons are from Devicon (MIT). Three.js is MIT.
+Skill icons are from Devicon (MIT). Three.js and cannon-es are MIT. Archivo is OFL.

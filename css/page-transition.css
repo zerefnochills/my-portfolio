@@ -23,18 +23,17 @@ html.page-is-transitioning .page-curtain-transition {
   left: -15%;
   width: 130%;
   height: 40%;
-  transform: translateX(-120%) skewY(-3deg);
+  transform: translateX(-120%) skewY(-6deg);
   will-change: transform;
 }
 
-.pt-slab-1 { top: -8%; height: 60%; background: #1e2227; }
+.pt-slab-1 { top: -6%; background: #f0431f; }
 .pt-slab-2 {
-  top: 33.4%;
-  height: 3px;
-  background: #ffb469;
-  transform: translateX(120%) skewY(-3deg);
+  top: 30%;
+  background: #ff93c4;
+  transform: translateX(120%) skewY(-6deg);
 }
-.pt-slab-3 { top: 48%; height: 60%; background: #121418; }
+.pt-slab-3 { top: 66%; background: #17120d; }
 
 .pt-center {
   position: absolute;
@@ -50,12 +49,13 @@ html.page-is-transitioning .page-curtain-transition {
 
 .pt-title {
   font-family: "Archivo", sans-serif;
-  font-weight: 500;
+  font-weight: 900;
+  font-stretch: 125%;
   font-size: clamp(2.6rem, 9vw, 7rem);
   line-height: 0.95;
   letter-spacing: 0.02em;
-  color: #eceef0;
-  letter-spacing: -0.03em;
+  color: #17120d;
+  letter-spacing: -0.045em;
   padding: 0 0.2em 0.1em;
   transform: none;
 }
@@ -64,7 +64,7 @@ html.page-is-transitioning .page-curtain-transition {
   font-family: "Archivo", sans-serif;
   font-size: clamp(1.05rem, 2vw, 1.4rem);
   font-weight: 700;
-  color: #fff;
+  color: #17120d;
   padding: 6px 12px;
   transform: none;
 }
@@ -79,12 +79,12 @@ html.page-is-transitioning .page-curtain-transition {
   animation: ptStamp 0.32s 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) forwards;
 }
 
-@keyframes ptSlashIn { to { transform: translateX(0) skewY(-3deg); } }
+@keyframes ptSlashIn { to { transform: translateX(0) skewY(-6deg); } }
 @keyframes ptStamp { to { opacity: 1; transform: none; } }
 
 /* Arriving: start covered, then slabs slide off in the opposite direction */
 html.page-is-transitioning .pt-slab,
-.page-curtain-transition.is-entering .pt-slab { transform: translateX(0) skewY(-3deg); }
+.page-curtain-transition.is-entering .pt-slab { transform: translateX(0) skewY(-6deg); }
 html.page-is-transitioning .pt-center,
 .page-curtain-transition.is-entering .pt-center { opacity: 1; transform: none; }
 
@@ -96,8 +96,8 @@ html.page-is-transitioning .pt-center,
 .page-curtain-transition.reveal-out .pt-slab-3 { animation: ptSlashOutR 0.48s 0.18s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
 
 @keyframes ptFade { to { opacity: 0; transform: scale(0.96); } }
-@keyframes ptSlashOutR { from { transform: translateX(0) skewY(-3deg); } to { transform: translateX(120%) skewY(-3deg); } }
-@keyframes ptSlashOutL { from { transform: translateX(0) skewY(-3deg); } to { transform: translateX(-120%) skewY(-3deg); } }
+@keyframes ptSlashOutR { from { transform: translateX(0) skewY(-6deg); } to { transform: translateX(120%) skewY(-6deg); } }
+@keyframes ptSlashOutL { from { transform: translateX(0) skewY(-6deg); } to { transform: translateX(-120%) skewY(-6deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   .page-curtain-transition .pt-slab,
@@ -105,4 +105,4 @@ html.page-is-transitioning .pt-center,
 }
 
 
-::selection { background: #ffb469; color: #101215; text-shadow: none; }
+::selection { background: #ff93c4; color: #101215; text-shadow: none; }

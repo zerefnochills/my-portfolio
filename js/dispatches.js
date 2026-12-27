@@ -13,8 +13,8 @@
 const DISPATCHES = [
   {
     date: "2026-12-27",
-    title: "New site, built as a gadget",
-    text: "My portfolio is now a 3D pocket computer you can take apart. There's a helper called Zeref and a few things to play with too.",
+    title: "New site, made to be played with",
+    text: "Throw the letters of my name, draw on the project posters and ride the lift through my journey. Zeref can show you round.",
     link: "#play",
     linkLabel: "Go and play"
   }

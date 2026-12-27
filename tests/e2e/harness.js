@@ -30,7 +30,7 @@ class AssertionReporter {
     this.results = [];
     this.tiers = {
       1: { name: 'Layout on every screen size', assertions: 0, passed: 0, failed: 0 },
-      2: { name: '3D scenes, Zeref and play', assertions: 0, passed: 0, failed: 0 },
+      2: { name: 'Scenes, Zeref and play', assertions: 0, passed: 0, failed: 0 },
       3: { name: 'Other pages, links and files', assertions: 0, passed: 0, failed: 0 }
     };
   }

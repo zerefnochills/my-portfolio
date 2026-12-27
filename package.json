@@ -1,7 +1,7 @@
 {
   "name": "deepak-pandey-portfolio",
-  "version": "4.0.0",
-  "description": "3D portfolio for Deepak Pandey: a pocket computer you take apart",
+  "version": "5.0.0",
+  "description": "A bold, playable portfolio for Deepak Pandey",
   "main": "index.html",
   "scripts": {
     "bundle": "esbuild src/main.js --bundle --minify --target=es2020 --outfile=js/site.js --legal-comments=eof",
@@ -23,7 +23,9 @@
   "author": "Deepak Pandey",
   "license": "MIT",
   "devDependencies": {
+    "cannon-es": "^0.20.0",
     "esbuild": "^0.28.2",
+    "opentype.js": "^2.0.2",
     "three": "^0.188.0"
   }
 }

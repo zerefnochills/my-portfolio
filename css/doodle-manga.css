@@ -8,13 +8,13 @@
 
 html:not([data-theme]),
 [data-theme="parchment"] {
-  --paper: #23282e;
-  --paper-card: #f1f1ef;
+  --paper: #35a5a0;
+  --paper-card: #fff6e3;
 }
 
 .ds {
-  --ds-ink: #15181c;
-  --ds-red: #b5651d;
+  --ds-ink: #17120d;
+  --ds-red: #f0431f;
   --ds-line: rgba(20, 20, 20, 0.14);
   --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
   background: var(--paper);
@@ -656,13 +656,14 @@ html:not([data-theme]),
 
 /* Drawing room colours shared with the home page */
 .ds .studio-header.ds-top { background: var(--ds-ink); border-bottom-color: var(--ds-ink); }
-.ds .studio-title { font-size: 1.3rem; font-weight: 500; color: #fff; }
+.ds .studio-title { font-size: 1.5rem; font-weight: 900; font-stretch: 125%; letter-spacing: -.04em; color: #fff6e3; }
 .ds .studio-title span { color: #fff; }
 .ds .ds-back { color: #fff; }
 .ds .ds-back:hover { background: rgba(255, 255, 255, 0.14); }
-.ds .tool-btn.primary { background: #ffb469; }
-.ds .tool-btn.primary:hover:not(:disabled) { background: #ffb469; }
-.ds .tool-btn.primary, .ds .tool-btn.primary svg { color: #101215; }
-.ds { --ds-tile: #e2e2df; }
+.ds .tool-btn.primary { background: #ffb20f; }
+.ds .tool-btn.primary:hover:not(:disabled) { background: #ffb20f; }
+.ds .tool-btn.primary, .ds .tool-btn.primary svg { color: #17120d; }
+.ds { --ds-tile: #ffdf9f; }
 .ds .tool-btn, .ds .ds-rail, .ds .ds-tool { box-shadow: none; }
-.ds .tool-btn { border-width: 1px; } .ds .tool-btn:hover:not(:disabled) { transform: none; box-shadow: none; } .ds .tool-btn.primary { box-shadow: none; border-color: #ffb469; }
+.ds .tool-btn { border-width: 1px; } .ds .tool-btn:hover:not(:disabled) { transform: none; box-shadow: none; } .ds .tool-btn.primary { box-shadow: none; border-color: #ffb20f; }
+.ds .ds-rail, .ds .ds-tool, .ds .tool-btn, .ds .ds-panel { border-radius: 0; box-shadow: none; }
