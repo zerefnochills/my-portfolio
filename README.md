@@ -7,7 +7,7 @@ A bold, flat, playable portfolio. Every section is its own scene.
 | Section | What happens |
 | --- | --- |
 | Hero | The name is a stack of 3D letters. Grab them, throw them, put them back. |
-| Work | Four full-screen posters, each a small toy. Each wipes in with a different shape. |
+| Work | Five full-screen posters for real projects, each a small toy about what the project does. The rest are listed below them. Each wipes in with a different shape. |
 | Skills | 52 blocks in a pile. Choose a group and its blocks line up. |
 | Journey | A lift ride: one floor per role, dawn on the roof. Things in the rooms react to clicks. |
 | Right now | A flap board: local time, current work, what he is open to, and the latest GitHub push (live). |
@@ -24,7 +24,7 @@ css/base.css          font, colours, buttons (shared by every page)
 css/site.css          home page
 src/                  source for the home page script
   stage.js            3D scenes: letters, blocks, paper plane
-  posters.js          the four project posters
+  posters.js          the five project posters
   play.js             doodle, bug game, beat maker
   bot.js              Zeref
   now.js              the Right now board
@@ -38,7 +38,7 @@ tests/e2e/            browser tests
 
 ## Changing things
 
-**Text and project links** are in `index.html`. Put a URL in a project's `data-link=""` and its button appears.
+**Text, projects and links** are in `index.html`.
 
 **Zeref's answers** are the `ANSWERS` list in `src/bot.js`. Each entry has the words it listens for, what it says, and where it goes.
 

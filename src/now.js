@@ -2,10 +2,10 @@
    A row can hold several messages; they take turns. */
 const GITHUB = "zerefnochills", SIZE = 14;
 const ROWS = [
-  { id: "time", label: "My time in India", say: () => [new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" }).format(new Date())] },
-  { id: "work", label: "Working on", say: () => ["Synapse Calyx"] },
-  { id: "open", label: "Open to", say: () => ["Internships", "Collaborations", "Freelance work"] },
-  { id: "push", label: "Last code pushed", say: () => push }
+  { id: "time", label: "My clock in Delhi", say: () => [new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" }).format(new Date())] },
+  { id: "work", label: "Busy with", say: () => ["Synapse Calyx", "EMB-001"] },
+  { id: "open", label: "Happy to hear about", say: () => ["Internships", "Collaborations", "Freelance work"] },
+  { id: "push", label: "Last pushed code", say: () => push }
 ];
 let push = ["See my GitHub"];
 

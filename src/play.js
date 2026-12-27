@@ -52,7 +52,7 @@ function drawBugs(c, s) {
   splats = splats.filter(p => s.t - p.t < .8); splats.forEach(p => { const k = (s.t - p.t) / .8, e = 1 - Math.pow(1 - k, 3); c.globalAlpha = 1 - k; c.fillStyle = p.col; p.p.forEach(([a, d]) => c.fillRect(p.x + Math.cos(a) * d * e, p.y + Math.sin(a) * d * e, 9, 9)); font(c, 500, 24); c.fillText("fixed", p.x + 22, p.y - 14 - k * 24); c.globalAlpha = 1; });
   bugs.forEach(b => bug(c, b, s.t)); c.fillStyle = BG;
   if (play.running) { font(c, 500, 40); c.fillText(String(play.score), 30, 56); c.textAlign = "right"; c.fillStyle = play.left < 6 ? "#fff6e3" : BG; c.fillText(Math.ceil(play.left) + "s", W - 30, 56); c.textAlign = "left"; }
-  else { c.fillStyle = BG; c.fillRect(0, 116, W, 280); c.fillStyle = AMBER; font(c, 500, 74); c.fillText(play.score ? `${play.score} bugs fixed` : "Squash the bugs", 60, 252); c.fillStyle = SOFT; font(c, 400, 30); c.fillText(play.best ? `Your best is ${play.best}. Tap to play.` : "You get 30 seconds. Tap to start.", 62, 312); if (tap) startBugs(); }
+  else { c.fillStyle = BG; c.fillRect(0, 116, W, 280); c.fillStyle = AMBER; font(c, 500, 74); c.fillText(play.score ? `${play.score} bugs fixed` : "Squash the bugs", 60, 252); c.fillStyle = SOFT; font(c, 400, 30); c.fillText(play.best ? `Best so far: ${play.best}. Tap to go again.` : "30 seconds. Tap to start.", 62, 312); if (tap) startBugs(); }
   if (s.hover) { c.strokeStyle = BG; c.lineWidth = 5; const q = s.down ? 15 : 22; c.beginPath(); c.arc(s.x, s.y, q, 0, 7); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { c.moveTo(s.x + a * (q - 6), s.y + b * (q - 6)); c.lineTo(s.x + a * (q + 9), s.y + b * (q + 9)); } c.stroke(); }
 }
 

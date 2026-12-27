@@ -2,7 +2,7 @@
 // Generated once from images/tech. To add a skill, add an entry with any single-colour SVG.
 export const GROUPS = [
  {
-  "title": "Core languages and foundations",
+  "title": "Languages I write",
   "skills": [
    {
     "name": "JavaScript",
@@ -47,7 +47,7 @@ export const GROUPS = [
   ]
  },
  {
-  "title": "Frontend and UI engineering",
+  "title": "For the parts you see",
   "skills": [
    {
     "name": "React",
@@ -88,7 +88,7 @@ export const GROUPS = [
   ]
  },
  {
-  "title": "Backend, APIs and databases",
+  "title": "For the parts you don't",
   "skills": [
    {
     "name": "Node.js",
@@ -137,7 +137,7 @@ export const GROUPS = [
   ]
  },
  {
-  "title": "Tools, IDEs and platforms",
+  "title": "Always open on my laptop",
   "skills": [
    {
     "name": "Git",
@@ -186,7 +186,7 @@ export const GROUPS = [
   ]
  },
  {
-  "title": "Cloud, DevOps and CI/CD",
+  "title": "Where it all runs",
   "skills": [
    {
     "name": "Docker",
@@ -223,7 +223,7 @@ export const GROUPS = [
   ]
  },
  {
-  "title": "AI, hardware and embedded",
+  "title": "AI and little machines",
   "skills": [
    {
     "name": "PyTorch",
