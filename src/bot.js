@@ -30,6 +30,7 @@ const ANSWERS = [
   { id: "studio", w: ["doodle studio", "drawing app", "full studio"], say: "Taking you to the Doodle Studio. It has more brushes than you need.", href: "doodle.html" },
   { id: "doodle", w: ["doodle", "draw", "sketch", "paint"], say: "Blank page, all yours. You can save it when you're done.", go: "play", play: "doodle", next: ["Squash bugs", "Make a beat", "Open the full studio"] },
   { id: "play", w: ["play", "fun", "bored", "toy", "let me play"], say: "Doodle, squash some bugs or make a beat. Your call.", go: "play", next: ["Doodle", "Squash bugs", "Make a beat"] },
+  { id: "wall", w: ["wall", "photo", "photos", "picture", "pictures", "pics", "gallery", "achievement", "achievements", "wins", "award", "awards"], say: "These are his photos: wins, events and everything in between. You can throw them around.", go: "wall", next: ["See his journey", "Let me play"] },
   { id: "now", w: ["now", "right now", "currently", "latest", "news", "update", "updates", "time", "github activity", "working on"], say: "This is what he's up to today. The last row comes straight from his GitHub.", go: "now", next: ["Is he available?", "Let me play"] },
   { id: "spin", w: ["spin", "dance", "do a trick", "trick", "flip"], go: "top", say: "Stand back.", act: a => setTimeout(a.shake, 900), next: ["See projects", "Let me play"] },
   { id: "bot", w: ["who are you", "your name", "zeref", "are you ai", "are you real", "chatgpt", "robot", "bot"], say: "I'm Zeref. I'm not a fancy AI, just a small script that knows its way around this site.", next: ["Who is Deepak?", "Make a mess"] },
@@ -61,7 +62,7 @@ export function startBot(api) {
   function ask(t) {
     bubble(t, true);
     if (t === "Ask Deepak this") { $("cMessage").value = question; $("cMessage").dispatchEvent(new Event("input", { bubbles: true })); type("I've put your question in the message box. Add your name and email, and off it goes."); api.go("contact"); chips(["See projects", "Let me play"]); return; }
-    const a = reply(t); if (a.ask) question = a.ask; type(a.say); chips(a.next || []);
+    let a = reply(t); if (a.id === "wall" && $("wall").hidden) a = { say: "Nothing on the wall yet. He'll be hanging up some photos soon.", next: ["See his journey", "See projects"] }; if (a.ask) question = a.ask; type(a.say); chips(a.next || []);
     if (a.play) api.play(a.play); if (a.go) api.go(a.go); if (a.skill) api.skill(a.skill); if (a.act) a.act(api); if (a.href) setTimeout(() => window.PageTransition ? PageTransition.navigate(a.href) : location.href = a.href, 900);
   }
   function open(on) { box.classList.toggle("open", on); btn.setAttribute("aria-expanded", on); $("zerefPanel").inert = !on; if (on) { if (!greeted) { greeted = true; type(ANSWERS.find(a => a.id === "hi").say); chips(["See projects", "See skills", "Is he available?", "Let me play"]); } if (matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true }); } }

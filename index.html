@@ -21,6 +21,7 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/wall.css">
   <link rel="stylesheet" href="css/page-transition.css">
   <script>
     try { if (sessionStorage.getItem('page_transition_state')) document.documentElement.classList.add('page-is-transitioning'); } catch (e) { }
@@ -178,6 +179,11 @@
         <div class="shaft" aria-hidden="true"><i class="cable"></i><div class="car" id="car"><span class="dial" id="dial">1</span><i class="door l"></i><i class="door r"></i></div></div>
         <div class="panel" id="panel" role="group" aria-label="Lift buttons"><button type="button" aria-label="Floor 1, Ralph Co.">1</button><button type="button" aria-label="Floor 2, Cluster Community">2</button><button type="button" aria-label="Floor 3, Synapse Calyx">3</button><button type="button" aria-label="Roof, what comes next">R</button></div>
       </div>
+    </section>
+
+    <section class="wall" id="wall" hidden>
+      <div class="wall-head"><h2>On the wall</h2><p class="row"><button type="button" class="btn" data-tidy>Tidy up</button><a class="btn dark" href="wall.html" data-all>See the whole wall</a></p></div>
+      <div class="wall-room"></div>
     </section>
 
     <section class="now" id="now">

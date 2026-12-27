@@ -10,6 +10,7 @@
 
   const ROUTE_CONFIG = {
     'doodle.html': { title: 'Doodle Studio', sub: 'grab a pen' },
+    'wall.html': { title: 'The wall', sub: 'wins, events and life' },
     'index.html': { title: 'Deepak Pandey', sub: 'back to the start' }
   };
 

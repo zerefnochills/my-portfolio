@@ -4,7 +4,7 @@
   "description": "A bold, playable portfolio for Deepak Pandey",
   "main": "index.html",
   "scripts": {
-    "bundle": "esbuild src/main.js --bundle --minify --target=es2020 --outfile=js/site.js --legal-comments=eof",
+    "bundle": "esbuild site=src/main.js wall=src/wall-page.js post=src/post.js --bundle --minify --target=es2020 --outdir=js --legal-comments=eof",
     "watch": "npm run bundle -- --watch",
     "test": "node tests/e2e/runner.js",
     "test:tier1": "node tests/e2e/runner.js --tier=1",

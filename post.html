@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Post to the wall</title>
+  <meta name="description" content="For Deepak only.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/wall.css">
+</head>
+<body class="plain-page post-page">
+  <main>
+    <a class="btn dark" href="index.html">Back to the site</a>
+    <h1>Hang something up</h1>
+    <form id="lock">
+      <p>This page is just for you, Deepak. Paste your GitHub key once and you can post from this device.</p>
+      <h2>Getting a key</h2>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's new token page</a> and give it any name.</li>
+        <li>Under Repository access, choose <b>Only select repositories</b> and pick <b>my-portfolio</b>.</li>
+        <li>Under Permissions, add <b>Contents</b> and set it to <b>Read and write</b>. Leave everything else alone.</li>
+        <li>Generate it, copy it and paste it here.</li>
+      </ol>
+      <label>Your key<input type="password" id="key" autocomplete="off" spellcheck="false"></label>
+      <label class="tick"><input type="checkbox" id="keep">Remember it on this device. Only do this on your own phone or laptop.</label>
+      <button class="btn dark" type="submit">Let me in</button>
+    </form>
+    <p id="status" role="status"></p>
+    <div id="desk" hidden>
+      <section>
+        <label id="drop">Tap to pick photos, or drop them here<input type="file" id="pick" accept="image/jpeg,image/png,image/webp" multiple></label>
+        <div id="drafts"></div>
+      </section>
+      <p><button type="button" class="btn dark" id="send" hidden>Post it</button></p>
+      <p>Photos are shrunk on your device first. Hidden details like where you took them are removed.</p>
+      <section id="hung" hidden><h2>Already up</h2><ul id="hungList"></ul></section>
+      <button type="button" class="btn" id="out">Sign out on this device</button>
+    </div>
+  </main>
+  <script src="js/post.js"></script>
+</body>
+</html>

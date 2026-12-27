@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The wall, by Deepak Pandey</title>
+  <meta name="description" content="Photos of wins, events and everything in between.">
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/wall.css">
+  <link rel="stylesheet" href="css/page-transition.css">
+  <meta name="theme-color" content="#ff7d3c">
+  <script>
+    try { if (sessionStorage.getItem('page_transition_state')) document.documentElement.classList.add('page-is-transitioning'); } catch (e) { }
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="plain-page wall-page">
+  <div class="page-curtain-transition" id="pageCurtainTransition" aria-hidden="true"></div>
+  <main>
+    <a class="btn dark" href="index.html">Back to the site</a>
+    <h1>The wall</h1>
+    <div class="filters" id="wallFilters" role="group" aria-label="Show"></div>
+    <div class="grid" id="wallGrid"></div>
+    <p id="wallEmpty" hidden>Nothing up here yet. Come back soon.</p>
+  </main>
+  <script src="js/wall.js"></script>
+  <script src="js/page-transition.js"></script>
+</body>
+</html>

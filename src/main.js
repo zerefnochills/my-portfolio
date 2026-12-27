@@ -4,6 +4,7 @@ import { GROUPS } from "./skills.js";
 import { play, PALETTE, doodle, startBugs, toggleBeat, shuffleBeat, drawPlay } from "./play.js";
 import { startBot } from "./bot.js";
 import { startBoard } from "./now.js";
+import { startWall } from "./wall.js";
 
 const $ = id => document.getElementById(id), $$ = (s, r = document) => [...r.querySelectorAll(s)], html = document.documentElement;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, smooth = (v, a = 0, b = 1) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -66,6 +67,7 @@ $$("[data-skill]").forEach(e => { e.addEventListener("pointerenter", () => { if 
    4. Play board
    ========================================================== */
 startBoard($("flapBoard"));
+startWall($("wall"));
 const board = $("board"), bc = board.getContext("2d"), bs = { x: 0, y: 0, down: false, hover: false };
 const bset = e => { const r = board.getBoundingClientRect(); bs.x = (e.clientX - r.left) / r.width * 960; bs.y = (e.clientY - r.top) / r.height * 512; };
 board.addEventListener("pointerdown", e => { bset(e); bs.down = bs.hover = true; board.setPointerCapture(e.pointerId); e.preventDefault(); drawPlay(bc, { ...bs, t: clock, dt: 0 }); });
@@ -93,7 +95,7 @@ form.addEventListener("submit", e => {
 
 // Headings slide up out of their own line, once
 if (!calm && "IntersectionObserver" in window) {
-  $$(".more h2, .about h2, .skills h2, .now h2, .play h2, .contact h2").forEach(h => { h.innerHTML = h.textContent.split(" ").map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(" "); h.classList.add("rise"); new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { h.classList.add("in"); o.disconnect(); } }, { threshold: .3 }).observe(h); });
+  $$(".more h2, .wall h2, .about h2, .skills h2, .now h2, .play h2, .contact h2").forEach(h => { h.innerHTML = h.textContent.split(" ").map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(" "); h.classList.add("rise"); new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { h.classList.add("in"); o.disconnect(); } }, { threshold: .3 }).observe(h); });
   $$("[data-count]").forEach(b => { const end = +b.dataset.count, tail = b.textContent.replace(/\d+/, ""); new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); const t0 = performance.now(); (function tick(t) { const k = clamp((t - t0) / 900); b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + (k === 1 ? tail : ""); if (k < 1) requestAnimationFrame(tick); })(t0); }, { threshold: .6 }).observe(b); });
 }
 
